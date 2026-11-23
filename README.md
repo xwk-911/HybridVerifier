@@ -10,6 +10,31 @@ The executor is distributed as **Linux x86_64 binaries only**. Its implementatio
 source is not included. This repository contains standalone Python tools, agent
 skills, hybrid examples, Rocq libraries, and a mechanized semantics.
 
+## A small example
+
+```c
+int store_pair(int *p, int x, int y)
+/*@ Require y == 1 && data_at(p, int, 0) &&
+            NL("At entry, x equals y.")
+    Ensure __return == 0 && data_at(p@pre, int, 2)
+*/
+{
+  *p = x + 1;
+  return 0;
+}
+```
+
+Memory ownership and the required final value are formal; the relationship
+between `x` and `y` starts in English. During hybrid execution, the updater
+carries this relationship through the assignment. The resulting trace and
+verification conditions expose the reasoning needed to justify storing `2`.
+
+This lets authors inspect a partially formal specification before writing every
+logical assertion. For a final proof, replace the NL clause with `x == y`:
+the [fully formal companion](examples/hybrid/store_pair_verified.c) has
+[explicit Rocq proofs](examples/hybrid/store_pair_verified_check.v) for all four
+exported obligations. Updater output alone is not a proof.
+
 ## Setup
 
 Use Linux x86_64 with glibc 2.34 or later, Python 3.10 or later, GNU Make, and
