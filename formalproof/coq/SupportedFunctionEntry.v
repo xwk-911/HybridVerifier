@@ -1,0 +1,117 @@
+From Coq Require Import List Arith Bool Lia.
+From HybridQCP Require Import Memory Assertions SymbolicState ReadCPS EvalModes BranchCPS PredicateConsume
+ QuantifiedAssertions QuantifiedSupport ProductionBinders MixedAssertions ReadSourceAssertions ReadSourceCases AutomaticReadSourceCases
+ ReadCaseArguments ReadSeedParameters SeededReadCaseExpansion ReadPredicateDeclarations RecursiveReadPredicates PredicateFormulaLocality
+ NLFootprintSupport SupportedPredicateDeclarations ReadDeclarationSyntax SourceExposureCoverage RefiningLoad RefiningArguments
+ ExpressionReadFootprint ArgumentReadFootprint ReadAddressExposure SourceValueReadTrace ReadCaseValueTrace AutomaticSourceReadTrace GuardedResourceViews
+ RefiningContextNL RecursiveSourcePreparation TaggedHeapPartition TaggedHeapRefinement TaggedReadPartition TaggedRecursiveArguments TaggedSeededPreparation TaggedSourcePreparation PredicatePrecision ProduceCPS TaggedMixedConsume TaggedPreparedConsume TaggedSourceConsume MixedMatching AutomaticSeededSource SourceFootprintReflection.
+From HybridQCP Require Import ReadSourceInstantiation ReadInstantiationProperties ReadInstantiationCompilation CertifiedTaggedSourceConsume CertifiedTaggedSourceExit.
+From HybridQCP Require Import TaggedSourceInstantiation.
+From HybridQCP Require Import TaggedSourceContinuation SeededReadCompilation MixedProduction AutomaticSeededProduction.
+From HybridQCP Require Import TaggedPreparedProduction.
+From HybridQCP Require Import PartitionedTaggedSource PartitionedTaggedCall TaggedSourceCallFrame TaggedSourceProduction CallBoundary HybridCallBoundary.
+From HybridQCP Require Import Expressions MemoryFrame PartitionedSourceContractCall TemplateCall ReturnCall WriteCPS WriteBounds CallBounds.
+From HybridQCP Require Import PartitionedSourceReturn FreshCall.
+From HybridQCP Require Import PartitionedSourceTemplateCall CallArguments ConditionalEval.
+From HybridQCP Require Import PartitionedSourceCall ProgramExec MixedProgram AssignmentCPS SourceExec EvalWellFormed.
+From HybridQCP Require Import LoopBackedge WellFormedCPS PartitionedSourceProgram.
+
+From HybridQCP Require Import LoopBodyInterface DeclarationCPS RecursiveLoopPrefixes.
+From HybridQCP Require Import TaggedSourceLoopGuard.
+From HybridQCP Require Import FiniteExecution.
+From HybridQCP Require Import TaggedSourceLoopBody.
+From HybridQCP Require Import TaggedSourceLoopPrefixes LoopControl Havoc.
+From HybridQCP Require Import TaggedSourceLoopEntry.
+From HybridQCP Require Import HavocExit.
+From HybridQCP Require Import TaggedSourceLoopAttempts TaggedSourceLoopExit.
+From HybridQCP Require Import SourceCall TaggedSourceLoopOutcome DeclarationCPS ScopeExitCPS LexicalStack FreshCall FiniteExecution ResourceRewrite PartitionedSourceProgram.
+From HybridQCP Require Import TaggedSourceTree TaggedSourceLoopFrameOutcome.
+Import ListNotations.
+Set Implicit Arguments.
+From HybridQCP Require Import TaggedSourceTreeSoundness TaggedSourceTreeEffects PartitionedSourcePreconditions.
+From HybridQCP Require Import TaggedSourceTreeReadiness TaggedSourceSyntaxResources.
+From HybridQCP Require Import TaggedSourceSyntaxSoundness.
+From HybridQCP Require Import TaggedSourceEntryResources.
+From HybridQCP Require Import CallPrefixSafety TaggedTreePrefixSafety PartitionedSourcePrefixProgram.
+From HybridQCP Require Import PartitionedSourcePrefixReady TaggedSourcePrefixAgreement TaggedSourcePartialTreeInterface.
+From HybridQCP Require Import TaggedSourcePartialTreeSoundness FunctionReturnCleanup FunctionReturnSourcePost ParameterCleanup ParameterCleanupCPS.
+From HybridQCP Require Import FunctionReturnAgreement.
+From HybridQCP Require Import TaggedSourceWellFormed.
+From HybridQCP Require Import TaggedReturningBody TaggedReturningMachine CallMachineReturnBind.
+From HybridQCP Require Import TaggedReturningEntry CPSProgramContractReady TreeContractReady ContractTreeInterface CPSTreeContractReady.
+From HybridQCP Require Import SupportedReturningBody.
+From HybridQCP Require Import SupportedReturningEntry.
+From HybridQCP Require Import SupportedFunctionBody SupportedTreeInterface SupportedProgramReady.
+Definition verify_supported_function_raw demand fuel canonical check table nl cert wu cu du lu specs code config loc bindings slots initial require body expression args post n log :=
+ well_formed_tagged_source fuel canonical check table nl initial args require n loc log
+ (fun next entry ll=>exec_supported_function_body demand fuel canonical check table nl cert wu cu du lu specs code config loc bindings slots entry body expression args post next ll).
+Lemma verify_supported_function_raw_keeps demand fuel canonical check table nl cert wu cu du lu specs code config loc bindings slots initial require body expression args post n log :
+ forall v,In v log ->In v(snd(verify_supported_function_raw demand fuel canonical check table nl cert wu cu du lu specs code config loc bindings slots initial require body expression args post n log)).
+Proof.
+ intros v Member; apply well_formed_tagged_source_keeps; [|exact Member].
+ intros next entry ll u InLog; apply exec_supported_function_body_keeps,InLog.
+Qed.
+Definition verify_supported_function demand fuel canonical check table nl cert wu cu du lu specs code config loc bindings slots initial require body expression args post n checker :=
+ let '(ok,logs):=verify_supported_function_raw demand fuel canonical check table nl cert wu cu du lu specs code config loc bindings slots(State(freeze initial)[])require body expression args post n[]in
+ ok && forallb checker logs.
+
+Section ContractReturnEntry.
+Variable call_pre:nat->list nat->world->Prop.
+Theorem verify_supported_function_raw_sound fuel canonical check table nl cert wu cu du lu specs code config loc bindings slots initial require body expression args post n log final demand checker impl rho w saved logical private :
+ tagged_supported_tree_interfaces call_pre canonical table nl cert check wu cu du lu specs impl demand checker ->
+ tagged_tree_entry_resources(recursive_read_predicates canonical table nl)nl specs check config body ->
+ models(recursive_read_predicates canonical table nl)nl rho initial w ->heap_wf(freeze initial) ->bounded_state n initial ->finite_world w ->
+ below n(tagged_tree_vars specs body) ->below n(cexpr_vars expression) ->below n(cleanup_slot_vars slots) ->
+ below n(flat_map(fun xt=>term_vars(snd xt))bindings) ->env_matches rho bindings saved ->below n(terms_vars args) ->
+ below n(read_formula_vars require) ->below n(read_formula_vars post) ->
+ read_source_meaning(recursive_read_predicates canonical table nl)nl rho(terms_denote rho args)w require logical ->
+ heap_meaning(recursive_read_predicates canonical table nl)rho(h(freeze initial))(wmem w)private ->subperm logical(wperm w) ->subperm private(wperm w) ->disjoint logical private ->
+ verify_supported_function_raw demand fuel canonical check table nl cert wu cu du lu specs code config loc bindings slots initial require body expression args post n log=(true,final) ->
+ log_valid(recursive_read_predicates canonical table nl)nl final ->
+ supported_returning_result call_pre(recursive_read_predicates canonical table nl)nl demand specs impl rho w saved body expression slots args post.
+Proof.
+ intros Interfaces Resources Model Wf Bound Fin BodyVars Expr Slots Bindings Env Args Require Post Pre Heap SubLogical SubPrivate Apart Run Valid.
+ pose proof(tagged_supported_tree_base_interfaces Interfaces)as Base.
+ destruct Base as[Checker Canonical Solver Local Demand Declarations Coverage Policy WU WS CU CS Contracts Precondition Selectors].
+ destruct(@well_formed_tagged_source_sound fuel canonical check table nl demand checker Checker Canonical Solver Local Demand Declarations Coverage
+ rho initial w args require n logical private loc log
+ (fun next entry ll=>exec_supported_function_body demand fuel canonical check table nl cert wu cu du lu specs code config loc bindings slots entry body expression args post next ll)
+ final Model Wf Bound Args Require Pre Heap SubPrivate SubLogical Apart
+ ltac:(intros next entry ll v Member; apply exec_supported_function_body_keeps,Member)Run Valid)
+ as(rho1 & next & entry & ll & lf & Agree & Le & Bound1 & Model1 & Wf1 & Checked & Vl & Vf).
+ eapply(@supported_returning_result_rebase call_pre(recursive_read_predicates canonical table nl)nl demand specs impl rho rho1 w saved body expression slots args post n);
+ [exact Agree|exact BodyVars|exact Expr|exact Slots|exact Args|exact Post|].
+ eapply(@exec_supported_function_body_sound call_pre fuel canonical check table nl cert wu cu du lu specs code config loc bindings slots entry body expression args post next ll lf demand checker impl rho1 w saved);
+ try eassumption.
+ - exact(@below_mono n next _ Le BodyVars).
+ - exact(@below_mono n next _ Le Expr).
+ - exact(@below_mono n next _ Le Slots).
+ - exact(@below_mono n next _ Le Bindings).
+ - eapply saved_bindings_agree; [exact(bounded_agreement Bindings Agree)|exact Env].
+ - exact(@below_mono n next _ Le Args).
+ - exact(@below_mono n next _ Le Post).
+Qed.
+
+Theorem verify_supported_function_sound fuel canonical check table nl cert wu cu du lu specs code config loc bindings slots initial require body expression args post n demand declaration_checker checker impl rho w saved logical private :
+ tagged_supported_tree_interfaces call_pre canonical table nl cert check wu cu du lu specs impl demand declaration_checker ->
+ checker_sound(recursive_read_predicates canonical table nl)nl checker ->
+ tagged_tree_entry_resources(recursive_read_predicates canonical table nl)nl specs check config body ->
+ models(recursive_read_predicates canonical table nl)nl rho initial w ->heap_wf(freeze initial) ->bounded_state n initial ->finite_world w ->
+ below n(tagged_tree_vars specs body) ->below n(cexpr_vars expression) ->below n(cleanup_slot_vars slots) ->
+ below n(flat_map(fun xt=>term_vars(snd xt))bindings) ->env_matches rho bindings saved ->below n(terms_vars args) ->
+ below n(read_formula_vars require) ->below n(read_formula_vars post) ->
+ read_source_meaning(recursive_read_predicates canonical table nl)nl rho(terms_denote rho args)w require logical ->
+ heap_meaning(recursive_read_predicates canonical table nl)rho(h(freeze initial))(wmem w)private ->subperm logical(wperm w) ->subperm private(wperm w) ->disjoint logical private ->
+ verify_supported_function demand fuel canonical check table nl cert wu cu du lu specs code config loc bindings slots initial require body expression args post n checker=true ->
+ supported_returning_result call_pre(recursive_read_predicates canonical table nl)nl demand specs impl rho w saved body expression slots args post.
+Proof.
+ intros Interfaces Checker Resources Model Wf Bound Fin BodyVars Expr Slots Bindings Env Args Require Post Pre Heap SubLogical SubPrivate Apart Accepted.
+ unfold verify_supported_function in Accepted.
+ destruct(verify_supported_function_raw demand fuel canonical check table nl cert wu cu du lu specs code config loc bindings slots(State(freeze initial)[])require body expression args post n[])as[ok logs]eqn:Run.
+ apply andb_true_iff in Accepted as[-> Valid].
+ eapply(@verify_supported_function_raw_sound fuel canonical check table nl cert wu cu du lu specs code config loc bindings slots(State(freeze initial)[])require body expression args post n[]logs demand declaration_checker impl rho w saved logical private);
+ try eassumption.
+ eapply accepted_log_valid; eassumption.
+Qed.
+
+End ContractReturnEntry.

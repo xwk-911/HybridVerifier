@@ -1,0 +1,69 @@
+{
+  "scope": "Selected single-run pilot results; complete function verification and final Coq checking.",
+  "timing": "Real wall time including updater work and waiting; parenthesized net times are not used.",
+  "source_csv": "common-completed-timing.csv",
+  "source_csv_sha256": "198ad4cac7ec720072d48869a58302d4d5af10534078e39843b1102aae6bf914",
+  "limitations": "Runtime revisions and service profiles differ. No aggregate or statistically established speedup is claimed.",
+  "rows": [
+    {
+      "case": "Codeforces/examples_shard00/P087_1513F_swapping_problem",
+      "functions": 3,
+      "qcp_wall_minutes": 33.69,
+      "hybrid_wall_minutes": 26.51,
+      "time_reduction_percent": 21.3,
+      "source_column": "hybrid_wall_minutes-fixed",
+      "qcp_coq_verified": true,
+      "hybrid_coq_verified": true,
+      "qcp_receipt_sha256": "6684a8bdb0f2b9c5ee7740bc63e8651453155f46d85c1cc646ca52a553754ed0",
+      "hybrid_receipt_sha256": "ed661a758597641a6d5964b9216ab60d21a18ca7ad955646d1bae472c88f798c"
+    },
+    {
+      "case": "Codeforces/examples_shard00/P068_1416C_xor_inverse",
+      "functions": 2,
+      "qcp_wall_minutes": 36.84,
+      "hybrid_wall_minutes": 34.16,
+      "time_reduction_percent": 7.3,
+      "source_column": "hybrid_wall_minutes-fixed",
+      "qcp_coq_verified": true,
+      "hybrid_coq_verified": true,
+      "qcp_receipt_sha256": "8e80583b9dbed540c544a408c38c5fecdfd41b629bfe44dc042de89b6875d3b1",
+      "hybrid_receipt_sha256": "cf4dc48a7dbd56f2a738747af61a490eb36ab249535440cd27c5715b9e58ba04"
+    },
+    {
+      "case": "Codeforces/examples_shard01/P090_1027G_x_mouse_in_the_campus",
+      "functions": 6,
+      "qcp_wall_minutes": 37.36,
+      "hybrid_wall_minutes": 35.55,
+      "time_reduction_percent": 4.8,
+      "source_column": "hybrid_wall_minutes-fixed",
+      "qcp_coq_verified": true,
+      "hybrid_coq_verified": true,
+      "qcp_receipt_sha256": "d96856b715bf457a69b2d94dc14629fcfd25d51d740d47575fa52e7c3b6620a5",
+      "hybrid_receipt_sha256": "e5dbb1bd8667a4807832c687fe8bc1b781f97860217e50e79bb02173c8d388e6"
+    },
+    {
+      "case": "Codeforces/examples_shard00/P070_886D_restoration_of_string",
+      "functions": 1,
+      "qcp_wall_minutes": 29.18,
+      "hybrid_wall_minutes": 26.75,
+      "time_reduction_percent": 8.3,
+      "source_column": "hybrid_wall_minutes",
+      "qcp_coq_verified": true,
+      "hybrid_coq_verified": true,
+      "qcp_receipt_sha256": "0f0ffc0da9d4d83f47a97520b901ad48c02dd558a5a9c7fad2e6446e3bece3ec",
+      "hybrid_receipt_sha256": "4219dc25fa6ba85e2fae3464de658724d002eb3ed168b14e9e9f60382e0ab256"
+    },
+    {
+      "case": "Codeforces/examples_shard00/P082_1989E_distance_to_different",
+      "functions": 1,
+      "qcp_wall_minutes": 27.96,
+      "hybrid_wall_minutes": 26.71,
+      "time_reduction_percent": 4.5,
+      "source_column": "hybrid_wall_minutes-fixed",
+      "qcp_coq_verified": true,
+      "hybrid_coq_verified": true,
+      "qcp_receipt_sha256": "d237e519d6c724876e124a2f4c4ef55b41bf0fd8b65e57e672d0f516de072ff7",
+      "hybrid_receipt_sha256": "dfef3efcd52074bee5c49280235f3ce93d413b0c263f580898a411d4180fb339"
+    }
+  ]
+}

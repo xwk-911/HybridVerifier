@@ -1,0 +1,89 @@
+{
+  "format": "HybridVerifier binary distribution",
+  "platform": "Linux x86_64",
+  "engine_source_included": false,
+  "engine_build": {
+    "optimization": "-O2",
+    "assertions": "enabled",
+    "debug_symbols": "removed"
+  },
+  "rocq_version": "8.20.1",
+  "python_runtime_modules": [
+    "adaptive_execution",
+    "boundary_coordinator",
+    "callee_body_reuse",
+    "callee_interface_projection",
+    "check_coq",
+    "condition_edit_continuation",
+    "external_body_graph",
+    "hybrid_boundary_protocol",
+    "hybrid_nl_log",
+    "hybrid_replay_updater",
+    "hybrid_update_protocol",
+    "hybrid_updater",
+    "hybrid_updater_batches",
+    "hybrid_updater_checkpoint",
+    "hybrid_updater_config",
+    "implementation_dependencies",
+    "input_snapshot",
+    "literal_edit_continuation",
+    "native_branch",
+    "native_checkpoint_cache",
+    "native_continuation",
+    "point_cache",
+    "program_structure",
+    "proof_dependencies",
+    "query_program_point",
+    "query_sequence",
+    "run_hybrid_three_bug_demo",
+    "run_symexec",
+    "source_body_dependencies",
+    "statement_edit_continuation",
+    "symexec_parallel",
+    "unexecuted_literal_reuse",
+    "updater_memo",
+    "updater_resume"
+  ],
+  "components": {
+    "executor": "prebuilt binaries",
+    "Rocq": "QCP source libraries",
+    "formalproof": "hybrid semantics and Rocq proofs",
+    ".agents": "verification skills"
+  },
+  "executables_sha256": {
+    "StrategyCheck": "8a1d873d00bf7c873ca12c7331b0bd1434a21220042e11423c09668f74d173b2",
+    "symexec": "d5365b4c07ca3c330e1bb014fcb902b9d82678a2da07d8a27b69dde83b2db643"
+  },
+  "minimum_glibc": "2.34",
+  "validation": {
+    "date": "2026-11-23",
+    "isolation": "Only the distribution copy was mounted; container networking was disabled.",
+    "rocq_libraries": "built with Coq 8.20.1",
+    "formal_example": {
+      "status": "passed",
+      "obligations": 4,
+      "final_interface": "HybridExamples.store_pair_verified_check",
+      "return_proof_assumptions": "Closed under the global context"
+    },
+    "three_bug_diagnostic": {
+      "status": "passed",
+      "updater_requests": 0
+    },
+    "supplemental_updater_models": {
+      "capacity_closed_checks": 7,
+      "branch_closed_checks": 9,
+      "independent_coqchk": "passed"
+    },
+    "python_syntax": "3.10-compatible",
+    "agent_skills": "four skills validated",
+    "external_model_integration": "not exercised during packaging",
+    "default_docker_image_build": "not exercised; documented commands checked in an existing Coq 8.20.1 container",
+    "mechanized_semantics": {
+      "status": "passed",
+      "compiled_modules": 1008,
+      "closed_assumption_checks": 4790,
+      "independent_coqchk": "passed: HybridQCP.Audit",
+      "source_manifest_sha256": "7a90d801944a79c406cc59086b8455c874f99235f9ee8f7873cbd2b8d932b424"
+    }
+  }
+}

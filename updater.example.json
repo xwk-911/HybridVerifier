@@ -1,0 +1,11 @@
+{
+  "schema": "qcp.updater-config.v1",
+  "command": [
+    "your-updater-command",
+    "--schema", "{schema_file}",
+    "--output", "{response_file}"
+  ],
+  "transport": "prompt-stdio",
+  "timeout_seconds": 300,
+  "max_input_chars": 800000
+}

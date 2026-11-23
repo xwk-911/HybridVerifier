@@ -1,0 +1,15 @@
+Component license notices
+=========================
+
+This distribution contains components with separate license notices.
+
+The QCP Rocq libraries and accompanying QCP material retain the notice in
+licenses/QCP-LICENSE. Bundled third-party libraries retain the licenses in
+their own directories; see THIRD_PARTY_NOTICES.md.
+
+The symbolic executor and strategy checker are provided as binaries without
+their implementation source. This repository does not add a license grant
+for that private implementation or apply the QCP source-material notice to
+it by implication.
+
+No repository-wide license is asserted by this notice.
