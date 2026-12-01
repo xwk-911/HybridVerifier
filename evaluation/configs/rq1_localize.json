@@ -1,0 +1,57 @@
+{
+  "schema": "hybrid-eval.rq1.v1",
+  "experiment_name": "rq1_spec_bug_localization",
+  "manifest": "manifests/rq1_cases.example.json",
+  "methods": [
+    "hybrid",
+    "hoareprompt"
+  ],
+  "case_jobs": 2,
+  "repeats": 1,
+  "agent": {
+    "provider": "codex-personal",
+    "model": "gpt-6.2-sol",
+    "display_name": "GPT-6.2 Sol",
+    "reasoning": "high",
+    "timeout_seconds": 600
+  },
+  "prompts": {
+    "hybrid": "prompts/rq1_hybrid.md",
+    "hoareprompt": "prompts/rq1_hoareprompt.md"
+  },
+  "skills": {
+    "hybrid": "skills/hybrid-align/SKILL.md",
+    "hoareprompt": "skills/hoareprompt-align/SKILL.md"
+  },
+  "symexec": {
+    "update_mode": "step",
+    "update_policy": "boundary",
+    "pending_mode": "off",
+    "branch_jobs": 1,
+    "path_updater_jobs": 1,
+    "timeout_seconds": 300
+  },
+  "updater": {
+    "provider": "codex-personal",
+    "model": "gpt-6.2-sol",
+    "display_name": "GPT-6.2 Sol",
+    "reasoning": "high",
+    "timeout_seconds": 300,
+    "checkpoint_resume": true,
+    "max_input_chars": 800000
+  },
+  "account": {
+    "auth_home": "/home/kevinx/.codex-personal",
+    "http_proxy": "http://127.0.0.1:7890",
+    "all_proxy": "socks5h://127.0.0.1:7891"
+  },
+  "container": {
+    "image": "hybridverifier-eval:latest",
+    "cpus": 2,
+    "memory": "4g",
+    "pids_limit": 128,
+    "tmpfs_size": "256m",
+    "network_mode": "none",
+    "read_only_root": true
+  }
+}

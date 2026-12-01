@@ -1,0 +1,11 @@
+runs/
+checks/
+results/
+controller/
+runtime/frozen/
+runtime/experiment-frozen/
+runtime/reference-history/
+*.log
+*.jsonl
+__pycache__/
+*.pyc

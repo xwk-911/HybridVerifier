@@ -1,0 +1,25 @@
+{
+  "schema": "hybrid-eval.rq1-manifest.v1",
+  "description": "Template manifest for RQ1 spec-bug localization. Copy to rq1_cases.json and populate with benchmark cases.",
+  "cases": [
+    {
+      "case_id": "motivating_insertion_sort_detach_bug",
+      "source_file": "dataset/rq1/motivating_insertion_sort_detach_bug.c",
+      "entry_function": "insertion_sort",
+      "bugs": [
+        {
+          "target_function": "detach_head",
+          "clause": "Ensure",
+          "category": "memory_ownership",
+          "description": "Detached node fields are bound to existential h instead of __return."
+        },
+        {
+          "target_function": "insertion",
+          "clause": "Ensure",
+          "category": "pure_logic",
+          "description": "Postcondition omits nondecreasing order preservation."
+        }
+      ]
+    }
+  ]
+}

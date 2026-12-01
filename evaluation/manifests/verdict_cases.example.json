@@ -1,0 +1,13 @@
+{
+  "schema": "hybrid-eval.verdict-manifest.v1",
+  "description": "Template manifest for RQ2/RQ3 end-to-end Verdict evaluation. Copy to verdict_cases.json and populate with multi-function C cases.",
+  "cases": [
+    {
+      "case_id": "example_multifunc_case",
+      "source_file": "dataset/verdict/example_multifunc_case/task.c",
+      "entry_function": "main_entry",
+      "coq_module": "ExampleCase",
+      "category": "multi_function_heap"
+    }
+  ]
+}

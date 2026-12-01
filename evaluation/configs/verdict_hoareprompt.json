@@ -1,0 +1,54 @@
+{
+  "schema": "hybrid-eval.verdict.v1",
+  "mode": "verdict_hoareprompt",
+  "experiment_name": "verdict_hoareprompt_ablation",
+  "manifest": "manifests/verdict_cases.example.json",
+  "case_jobs": 1,
+  "repeats": 1,
+  "concurrency": {
+    "total_worker_slots": 4,
+    "formal_worker_slots": 3,
+    "align_worker_slots": 1
+  },
+  "align_backend": "hoareprompt",
+  "worker": {
+    "provider": "codex-personal",
+    "model": "gpt-6.2-sol",
+    "display_name": "GPT-6.2 Sol",
+    "reasoning": "high",
+    "timeout_seconds": 3600,
+    "prompt": "prompts/verdict_worker.md",
+    "skill": "../.agents/skills/hybrid/SKILL.md"
+  },
+  "aligner": {
+    "provider": "codex-personal",
+    "model": "gpt-6.2-sol",
+    "display_name": "GPT-6.2 Sol",
+    "reasoning": "high",
+    "timeout_seconds": 300,
+    "prompt": "prompts/align_hoareprompt.md",
+    "skill": "skills/hoareprompt-align/SKILL.md",
+    "trigger_on": [
+      "initial_contract",
+      "contract_revision"
+    ]
+  },
+  "reconciliation": {
+    "max_rounds": 12,
+    "require_coqchk": true
+  },
+  "account": {
+    "auth_home": "/home/kevinx/.codex-personal",
+    "http_proxy": "http://127.0.0.1:7890",
+    "all_proxy": "socks5h://127.0.0.1:7891"
+  },
+  "container": {
+    "image": "hybridverifier-eval:latest",
+    "cpus": 2,
+    "memory": "4g",
+    "pids_limit": 128,
+    "tmpfs_size": "256m",
+    "network_mode": "none",
+    "read_only_root": true
+  }
+}

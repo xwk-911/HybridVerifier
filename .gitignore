@@ -22,3 +22,14 @@ formalproof/coq/checked-sources.sha256
 formalproof/quality/coqc.log
 formalproof/quality/coqchk.log
 formalproof/quality/receipt.json
+
+# Evaluation runtime outputs (keep cloud storage light)
+evaluation/runs/
+evaluation/checks/
+evaluation/results/
+evaluation/controller/
+evaluation/runtime/frozen/
+evaluation/runtime/experiment-frozen/
+evaluation/runtime/reference-history/
+evaluation/**/*.log
+evaluation/**/*.jsonl

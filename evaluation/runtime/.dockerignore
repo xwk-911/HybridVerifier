@@ -1,0 +1,13 @@
+evaluation/runs/
+evaluation/checks/
+evaluation/results/
+evaluation/controller/
+evaluation/runtime/frozen/
+evaluation/runtime/experiment-frozen/
+evaluation/runtime/reference-history/
+out/
+.git/
+__pycache__/
+*.pyc
+*.log
+*.jsonl
