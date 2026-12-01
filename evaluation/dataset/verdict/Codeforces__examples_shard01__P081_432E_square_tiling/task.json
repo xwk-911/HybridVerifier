@@ -1,0 +1,31 @@
+{
+  "case": "Codeforces/examples_shard01/P081_432E_square_tiling",
+  "entry_functions": [
+    "solver"
+  ],
+  "source": "rocq/solution.c",
+  "fixed": [
+    "C tokens",
+    "entry contracts",
+    "external library interfaces",
+    "public mathematical definitions"
+  ],
+  "fixed_contracts": [
+    {
+      "text": "/*@ Require\n      1 <= n && n <= 100 && 1 <= m && m <= 100 && CharArray::full_shape(g, n * m)\n    Ensure\n      exists (out : list(list Z)), Spec(n, m, out) &&\n        CharArray::full(g, n * m, concat(out))\n*/",
+      "function": "solver",
+      "role": "entry"
+    }
+  ],
+  "public_definitions": [
+    "rocq/spec_lib.v"
+  ],
+  "allowed_later": [
+    "internal annotations",
+    "helper specifications",
+    "new helper definitions"
+  ],
+  "task_specific_strategies": "removed",
+  "pending_mode": "off",
+  "status": "initial_task_only_no_writer_run"
+}

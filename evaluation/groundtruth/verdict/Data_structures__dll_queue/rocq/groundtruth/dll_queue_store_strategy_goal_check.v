@@ -1,0 +1,5 @@
+From PVbench.Data_structures.dll_queue.rocq.groundtruth Require Import dll_queue_store_strategy_goal dll_queue_store_strategy_proof.
+
+Module dll_queue_store_Strategy_Correctness : dll_queue_store_Strategy_Correct.
+  Include dll_queue_store_strategy_proof.
+End dll_queue_store_Strategy_Correctness.

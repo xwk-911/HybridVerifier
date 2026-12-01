@@ -1,0 +1,19 @@
+{
+  "id": "sll_insertion_sort",
+  "source": {
+    "dataset": "classical_algorithm",
+    "problem_id": "sll_insertion_sort",
+    "title": "Insertion Sort on a Singly Linked List",
+    "tags": [
+      "sort",
+      "insertion",
+      "linked list"
+    ]
+  },
+  "stratification": {
+    "band": "unclassified",
+    "output_mode": "CONSTRUCT",
+    "interactive": false,
+    "multi_test": false
+  }
+}

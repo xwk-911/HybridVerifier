@@ -1,0 +1,31 @@
+{
+  "case": "Codeforces/examples_shard01/P090_1027G_x_mouse_in_the_campus",
+  "entry_functions": [
+    "solver"
+  ],
+  "source": "rocq/solution.c",
+  "fixed": [
+    "C tokens",
+    "entry contracts",
+    "external library interfaces",
+    "public mathematical definitions"
+  ],
+  "fixed_contracts": [
+    {
+      "text": "/*@\n    Require\n      2 <= m && m <= 100000000000000 && 1 <= x && x < m &&\n      Pre(m, x) &&\n      UInt64Array::undef_full(pr, 64) * UInt64Array::undef_full(pe, 64) *\n      has_int_permission(&nf) * has_permission(&x_) * has_permission(&total_)\n    Ensure\n      Spec(m, x, __return) &&\n      exists (factor_count : Z) (base : Z) (accumulator : Z),\n        0 <= factor_count && factor_count <= 64 &&\n        UInt64Array::seg_shape(pr, 0, factor_count) *\n        UInt64Array::undef_seg(pr, factor_count, 64) *\n        UInt64Array::seg_shape(pe, 0, factor_count) *\n        UInt64Array::undef_seg(pe, factor_count, 64) *\n        store_int(&nf, factor_count) * store(&x_, base) * store(&total_, accumulator)\n*/",
+      "function": "solver",
+      "role": "entry"
+    }
+  ],
+  "public_definitions": [
+    "rocq/spec_lib.v"
+  ],
+  "allowed_later": [
+    "internal annotations",
+    "helper specifications",
+    "new helper definitions"
+  ],
+  "task_specific_strategies": "removed",
+  "pending_mode": "off",
+  "status": "initial_task_only_no_writer_run"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "sll_merge_sort",
+  "source": {
+    "dataset": "classical_algorithm",
+    "problem_id": "sll_merge_sort",
+    "title": "Merge Sort on a Singly Linked List",
+    "tags": [
+      "sort",
+      "merge",
+      "linked list"
+    ]
+  },
+  "stratification": {
+    "band": "unclassified",
+    "output_mode": "CONSTRUCT",
+    "interactive": false,
+    "multi_test": false
+  }
+}

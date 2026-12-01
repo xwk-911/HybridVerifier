@@ -1,0 +1,143 @@
+{
+  "id": "llrbt_insert",
+  "source": {
+    "dataset": "AlgoVeri local C adaptation",
+    "problem_id": "llrbt_insert",
+    "upstream_spec_commit": "f08d46801a3af9031747f2c7769cde38f0683fa1",
+    "files": {
+      "llrbt_insert.c": {
+        "path": "algoveri-dafny-verus-lean-c/llrbt_insert/llrbt_insert.c",
+        "sha256": "f85de4de53783dc9cf85aad1e76a5e1f181fcd20d72c142aa5466df20f5eb943"
+      },
+      "problem.txt": {
+        "path": "algoveri-dafny-verus-lean-c/llrbt_insert/problem.txt",
+        "sha256": "fc4dce09db3810b57f926e133357d938482b9f5eab513a7435cb34e9e27def99"
+      },
+      "dafny_spec.dfy": {
+        "path": "algoveri-dafny-verus-lean-c/llrbt_insert/dafny_spec.dfy",
+        "sha256": "e1c92223f2bda042e73553593ef8e074fdd888a610bde27b72589f811a8c0ecf"
+      },
+      "verus_spec.rs": {
+        "path": "algoveri-dafny-verus-lean-c/llrbt_insert/verus_spec.rs",
+        "sha256": "e10893072750bc17a51ed5230b6220be43ca83c87c7b2146b0e6f1245267d9dc"
+      },
+      "lean_spec.lean": {
+        "path": "algoveri-dafny-verus-lean-c/llrbt_insert/lean_spec.lean",
+        "sha256": "f10a8963ffa2188b25fde5dd97262970734fcec7cbd2f41ec4df705065efbd83"
+      }
+    }
+  },
+  "stratification": {
+    "band": "algorithm_extension",
+    "interactive": false,
+    "multi_test": false
+  },
+  "verification": {
+    "status": "qcp_rocq_reference_verified",
+    "symbolic_execution_passed": true,
+    "rocq_proof_checked": true,
+    "frontend_checked": true,
+    "frontend_evidence": {
+      "path": "evaluation/checks/extension-20261114T084655Z-b0f814f5/result.json",
+      "sha256": "884359d76f1bb077684b702cac309077fbade2bffd2d5501ab4c4e6d0dc7f2d1"
+    },
+    "native_export_evidence": {
+      "path": "evaluation/checks/extension-20261114T154106Z-4a59efab/result.json",
+      "sha256": "2a0e1ce63814223e9831f5d3ada9811f558e3c26db61b9f72077d25408fc205c"
+    },
+    "vc_typechecked": true,
+    "vc_typecheck_evidence": {
+      "path": "evaluation/checks/extension-20261114T154106Z-4a59efab/result.json",
+      "sha256": "2a0e1ce63814223e9831f5d3ada9811f558e3c26db61b9f72077d25408fc205c"
+    },
+    "proof_evidence": {
+      "path": "evaluation/checks/extension-20261114T154106Z-4a59efab/result.json",
+      "sha256": "2a0e1ce63814223e9831f5d3ada9811f558e3c26db61b9f72077d25408fc205c"
+    },
+    "proof_scope": "Every native VC interface field, including safety/automatic fields; no admitted task proofs. QCP source-to-VC translation and framework primitives remain trusted.",
+    "framework_assumptions": [
+      "CNotation.eval_addr_expr",
+      "CNotation.sizeof_alias_type",
+      "CNotation.sizeof_enum_type",
+      "CNotation.sizeof_struct_type",
+      "CNotation.sizeof_union_type",
+      "FunctionalExtensionality.functional_extensionality_dep",
+      "PropExtensionality.propositional_extensionality"
+    ]
+  },
+  "entry_functions": [
+    "algoveri_llrbt_insert"
+  ],
+  "reference_progress": {
+    "complete_reference": true,
+    "closed_model_lemmas": 48,
+    "universal_balancing_theorem_checked": true,
+    "native_implementation_proof_checked": true,
+    "partial_mathematical_evidence": {
+      "path": "evaluation/checks/llrbt-insert-reference-20261114/math.json",
+      "sha256": "d6914ba71dd0da98acbb45be846f26e1dc9ec37c9449299db0bbdaafedeeac1c"
+    },
+    "finite_evidence": {
+      "path": "evaluation/checks/llrbt-insert-reference-20261114/finite.json",
+      "sha256": "2661dce1486378b681aeac0b9a3e59945859c4aaf727832aaae73ccaff35d64a"
+    },
+    "model_replay_evidence": {
+      "path": "evaluation/checks/llrbt-insert-reference-20261114/model-replay.json",
+      "sha256": "adb3ae6c75829c1f83225e6831a0662405e2f51030700ccf381639aca81851a5"
+    },
+    "proved_pure_model_properties": [
+      "exact insertion and construction membership",
+      "strict BST order preservation",
+      "rotation/fixup inorder and size preservation",
+      "insertion size bound",
+      "preorder length",
+      "black-height indexed insertion invariant and exact fixup correctness",
+      "arbitrary sequence construction and final insertion preserve full LLRBT validity with a black root"
+    ],
+    "exact_actual_C_model_replay_cases": 251,
+    "remaining": [],
+    "scope": "All 10 unchanged original C bodies exported; all 143 native fields proved and the fresh VC_Correct module checked. Full set insertion, strict BST order, LLRBT balance and black-root guarantees proved.",
+    "partial_native_evidence": {
+      "path": "evaluation/checks/llrbt-insert-reference-20261114/partial.json",
+      "sha256": "82300c2168d763013848414d198a6af9388e450e911f10ab82dcb6ef64f0923a"
+    },
+    "public_task_evidence": {
+      "path": "evaluation/checks/llrbt-insert-reference-20261114/public.json",
+      "sha256": "8bc64ff4537b60800b9b95aeaac79534e450ca114e626540a70634bb5e969aa5"
+    },
+    "all_ten_bodies_exported": true,
+    "native_goal_typechecked": true,
+    "native_interface_field_count": 143,
+    "proved_native_fields": 143,
+    "remaining_native_fields": 0,
+    "fully_proved_helpers": [
+      "new_rb_node",
+      "is_red",
+      "left_of",
+      "rotate_left_rb",
+      "rotate_right_rb",
+      "flip_colors_rb",
+      "fixup_rb",
+      "llrbt_insert_node",
+      "preorder_rb_pairs"
+    ],
+    "fully_proved_functions": [
+      "new_rb_node",
+      "is_red",
+      "left_of",
+      "rotate_left_rb",
+      "rotate_right_rb",
+      "flip_colors_rb",
+      "fixup_rb",
+      "llrbt_insert_node",
+      "preorder_rb_pairs",
+      "algoveri_llrbt_insert"
+    ],
+    "full_evidence": {
+      "path": "evaluation/checks/llrbt-insert-reference-20261114/current-audit.json",
+      "sha256": "eed571861f3a94a9e7431395b252768202b2d82c55fd985d2f518fd93d3f2818"
+    }
+  },
+  "function_count": 10,
+  "vc_interface_field_count": 143
+}

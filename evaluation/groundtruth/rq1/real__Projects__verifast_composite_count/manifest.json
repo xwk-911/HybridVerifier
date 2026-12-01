@@ -1,0 +1,109 @@
+{
+  "source": {
+    "dataset": "VeriFast composite tree with parent links and cached counts",
+    "repository": "https://github.com/verifast/verifast",
+    "commit": "0a83dba42db7ce0b445034ece5298afe980e57dc",
+    "proof_files": [
+      "examples/composite3.c"
+    ],
+    "reference_artifacts": [
+      {
+        "repository": "verifast/verifast",
+        "commit": "0a83dba42db7ce0b445034ece5298afe980e57dc",
+        "source_path": "examples/composite3.c",
+        "url": "https://github.com/verifast/verifast/blob/0a83dba42db7ce0b445034ece5298afe980e57dc/examples/composite3.c",
+        "local_path": "records/project-reference-extra-sources-20261114/VeriFast/examples/composite3.c",
+        "sha256": "ac3892ad4d53c653386d4104b065b55c59983bfb9bae0be9e9b3a8d74e71c0d1",
+        "bytes": 14703
+      }
+    ],
+    "local_reference_manifest": "records/project-reference-extra-sources-20261114/manifest.json"
+  },
+  "dry_c_line_range": [
+    80,
+    120
+  ],
+  "verification": {
+    "status": "symbolic_execution_passed_proof_pending",
+    "symbolic_execution_passed": true,
+    "rocq_proof_checked": false,
+    "native_export_evidence": {
+      "path": "evaluation/checks/extension-20261114T130104Z-b06f0f6f/result.json",
+      "sha256": "0a7ad140928dc11cea64e174f5e303d8c8e99ba6d4a04bcadd7f2e739e657a93"
+    },
+    "vc_typechecked": true,
+    "vc_typecheck_evidence": {
+      "path": "evaluation/checks/extension-20261114T130104Z-b06f0f6f/result.json",
+      "sha256": "0a7ad140928dc11cea64e174f5e303d8c8e99ba6d4a04bcadd7f2e739e657a93"
+    },
+    "proof_policy": "skip_for_project_tasks"
+  },
+  "adaptations": [
+    "Retain cached subtree count access, recursive ancestor repair, left-child insertion, parent navigation and recursive disposal.",
+    "Receive an arbitrary owned tree focused at a node whose left child is empty; retain arbitrary right subtrees, siblings and ancestor directions.",
+    "Above excludes the focused subtree, allowing the changed child count to be threaded up the parent chain while siblings remain framed.",
+    "Record every updated focus-to-root count, then consume the complete tree; no constructor or unrelated navigation helper is added.",
+    "Omit unused proof-only child loads and replace abort-on-allocation-failure with a typed successful-allocation interface.",
+    "Bound the resulting whole tree by10000 nodes so every cached-count addition fits signed int.",
+    "Pinned VeriFast proof annotations are provenance; adapted implementation proofs are intentionally pending."
+  ],
+  "environment_assumptions": [
+    "The input is an exclusively owned finite acyclic tree with consistent parent links and cached subtree counts.",
+    "The focused node has no left child, and adding one node leaves at most10000 nodes in the whole tree.",
+    "The output array is disjoint from all nodes and its length is the number of nodes from focus through root.",
+    "Typed node allocation succeeds on normal-return executions."
+  ],
+  "id": "verifast_composite_count",
+  "entry_functions": [
+    "composite_insert_count_client"
+  ],
+  "function_count": 9,
+  "dry_c_lines": 98,
+  "call_edges": [
+    [
+      "composite_insert_count_client",
+      "tree_add_left"
+    ],
+    [
+      "composite_insert_count_client",
+      "tree_dispose"
+    ],
+    [
+      "composite_insert_count_client",
+      "tree_get_count"
+    ],
+    [
+      "composite_insert_count_client",
+      "tree_get_parent"
+    ],
+    [
+      "composite_insert_count_client",
+      "tree_has_parent"
+    ],
+    [
+      "dispose_node",
+      "dispose_node"
+    ],
+    [
+      "fixup_ancestors",
+      "fixup_ancestors"
+    ],
+    [
+      "fixup_ancestors",
+      "subtree_get_count"
+    ],
+    [
+      "tree_add_left",
+      "fixup_ancestors"
+    ],
+    [
+      "tree_dispose",
+      "dispose_node"
+    ],
+    [
+      "tree_get_count",
+      "subtree_get_count"
+    ]
+  ],
+  "vc_interface_field_count": 79
+}

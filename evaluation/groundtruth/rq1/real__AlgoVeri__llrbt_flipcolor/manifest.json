@@ -1,0 +1,77 @@
+{
+  "id": "llrbt_flipcolor",
+  "source": {
+    "dataset": "AlgoVeri local C adaptation",
+    "problem_id": "llrbt_flipcolor",
+    "upstream_spec_commit": "f08d46801a3af9031747f2c7769cde38f0683fa1",
+    "files": {
+      "llrbt_flipcolor.c": {
+        "path": "algoveri-dafny-verus-lean-c/llrbt_flipcolor/llrbt_flipcolor.c",
+        "sha256": "3d390f3470a9ffb4633e470eecd50ef540237ee5f1aea7e39f93b1bb55381340"
+      },
+      "problem.txt": {
+        "path": "algoveri-dafny-verus-lean-c/llrbt_flipcolor/problem.txt",
+        "sha256": "0af887f12007f7280dce38c06e0ce6307bfcf5a0ce6f773797cf6c32ee51918f"
+      },
+      "dafny_spec.dfy": {
+        "path": "algoveri-dafny-verus-lean-c/llrbt_flipcolor/dafny_spec.dfy",
+        "sha256": "624449e580f718ad02a89655cfc9c8346d8a9573b94a2c1ee2c2f4bb29aa5887"
+      },
+      "verus_spec.rs": {
+        "path": "algoveri-dafny-verus-lean-c/llrbt_flipcolor/verus_spec.rs",
+        "sha256": "e30c7c98c4c8f4ba3f23efd3c73ec6c74627feaf3619a2d4fc1cebec6f53c11d"
+      },
+      "lean_spec.lean": {
+        "path": "algoveri-dafny-verus-lean-c/llrbt_flipcolor/lean_spec.lean",
+        "sha256": "0bad2fb1362565ef2cf93489f121c3584e5464d3c50e55bbc0daa7c62657798f"
+      }
+    }
+  },
+  "stratification": {
+    "band": "algorithm_extension",
+    "interactive": false,
+    "multi_test": false
+  },
+  "verification": {
+    "status": "qcp_rocq_reference_verified",
+    "symbolic_execution_passed": true,
+    "rocq_proof_checked": true,
+    "frontend_checked": true,
+    "frontend_evidence": {
+      "path": "evaluation/checks/extension-20261114T084655Z-b0f814f5/result.json",
+      "sha256": "884359d76f1bb077684b702cac309077fbade2bffd2d5501ab4c4e6d0dc7f2d1"
+    },
+    "native_export_evidence": {
+      "path": "evaluation/checks/extension-20261112T175318Z-e1333939/result.json",
+      "sha256": "10637ac41445c4afb19f4bf226d9bcbb7b5b556d6c6ac19b482a473991f761ce"
+    },
+    "vc_typechecked": true,
+    "vc_typecheck_evidence": {
+      "path": "evaluation/checks/extension-20261112T175318Z-e1333939/result.json",
+      "sha256": "10637ac41445c4afb19f4bf226d9bcbb7b5b556d6c6ac19b482a473991f761ce"
+    },
+    "proof_evidence": {
+      "path": "evaluation/checks/extension-20261112T175318Z-e1333939/result.json",
+      "sha256": "10637ac41445c4afb19f4bf226d9bcbb7b5b556d6c6ac19b482a473991f761ce"
+    },
+    "proof_scope": "Every native VC interface field, including safety/automatic fields; no admitted task proofs. QCP source-to-VC translation and framework primitives remain trusted.",
+    "framework_assumptions": [
+      "CNotation.eval_addr_expr",
+      "CNotation.sizeof_alias_type",
+      "CNotation.sizeof_enum_type",
+      "CNotation.sizeof_struct_type",
+      "CNotation.sizeof_union_type",
+      "FunctionalExtensionality.functional_extensionality_dep"
+    ]
+  },
+  "entry_functions": [
+    "algoveri_llrbt_flipcolor"
+  ],
+  "specification_mapping": {
+    "upstream": "dafny_spec.dfy: indexed adaptation of Node, strict is_bst, set view, black_height and color flip",
+    "c_representation": "finite recursively owned indexed nodes, Empty=-1, live node indices in int range, boolean colors as 0/1",
+    "functional_result": "exact tree and color post-state; inorder sequence and black height preserved; BST truth preserved by flip or strict BST preserved by rotation",
+    "semantic_equivalence": "helper_lib.v: bst_recursive, height_positive, black_height_upstream",
+    "proof_scope": "All 8 native fields, including every safety field and full recursive memory ownership; C body unchanged"
+  }
+}

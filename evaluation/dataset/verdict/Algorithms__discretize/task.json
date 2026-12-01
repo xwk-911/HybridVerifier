@@ -1,0 +1,31 @@
+{
+  "case": "Algorithms/discretize",
+  "entry_functions": [
+    "discretize"
+  ],
+  "source": "rocq/solution.c",
+  "fixed": [
+    "C tokens",
+    "entry contracts",
+    "external library interfaces",
+    "public mathematical definitions"
+  ],
+  "fixed_contracts": [
+    {
+      "text": "/*@ With src_l\n    Require 1 <= n && n <= 50000 &&\n            IntArray::full(src, n, src_l) *\n            IntArray::undef_full(dest_map, n)\n    Ensure exists out_l,\n            discretize_result(src_l, out_l, __return) &&\n            IntArray::full(src, n, src_l) *\n            IntArray::full(dest_map, n, out_l)\n*/",
+      "function": "discretize",
+      "role": "entry"
+    }
+  ],
+  "public_definitions": [
+    "rocq/spec_lib.v"
+  ],
+  "allowed_later": [
+    "internal annotations",
+    "helper specifications",
+    "new helper definitions"
+  ],
+  "task_specific_strategies": "removed",
+  "pending_mode": "off",
+  "status": "initial_task_only_no_writer_run"
+}

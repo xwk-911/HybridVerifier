@@ -1,0 +1,127 @@
+{
+  "case": "Engineering/minisat/vec",
+  "entry_functions": [
+    "veci_new",
+    "veci_delete",
+    "veci_begin",
+    "veci_size",
+    "veci_resize",
+    "veci_push",
+    "vecp_new",
+    "vecp_delete",
+    "vecp_begin",
+    "vecp_size",
+    "vecp_resize",
+    "vecp_push"
+  ],
+  "source": "rocq/solution.c",
+  "fixed": [
+    "C tokens",
+    "entry contracts",
+    "external library interfaces",
+    "public mathematical definitions"
+  ],
+  "fixed_contracts": [
+    {
+      "text": "/*@ malloc_int\n  With (cap : Z)\n  Require\n    0 <= cap &&\n    cap * sizeof(int) <= 4294967295 &&\n    size == cap * sizeof(int)\n  Ensure\n    __return != 0 &&\n    vec_alloc_ok(sizeof(int), cap) &&\n    IntArray::undef_full(__return, cap)\n*/",
+      "function": "malloc",
+      "role": "external_interface"
+    },
+    {
+      "text": "/*@ malloc_ptr\n  With (cap : Z)\n  Require\n    0 <= cap &&\n    cap * sizeof(void *) <= 4294967295 &&\n    size == cap * sizeof(void *)\n  Ensure\n    __return != 0 &&\n    vec_alloc_ok(sizeof(void *), cap) &&\n    PtrArray::undef_full(__return, cap)\n*/",
+      "function": "malloc",
+      "role": "external_interface"
+    },
+    {
+      "text": "/*@ realloc_int\n  With (xs : list Z) (oldcap : Z) (newcap : Z)\n  Require\n    0 <= Zlength(xs) && Zlength(xs) <= oldcap && oldcap <= newcap &&\n    newcap * sizeof(int) <= 4294967295 &&\n    size == newcap * sizeof(int) &&\n    vec_alloc_ok(sizeof(int), newcap) &&\n    IntArray::full(ptr, Zlength(xs), xs) *\n    IntArray::undef_seg(ptr, Zlength(xs), oldcap)\n  Ensure\n    __return != 0 &&\n    vec_alloc_ok(sizeof(int), newcap) &&\n    IntArray::full(__return, Zlength(xs), xs) *\n    IntArray::undef_seg(__return, Zlength(xs), newcap)\n*/",
+      "function": "realloc",
+      "role": "external_interface"
+    },
+    {
+      "text": "/*@ realloc_ptr\n  With (xs : list Z) (oldcap : Z) (newcap : Z)\n  Require\n    0 <= Zlength(xs) && Zlength(xs) <= oldcap && oldcap <= newcap &&\n    newcap * sizeof(void *) <= 4294967295 &&\n    size == newcap * sizeof(void *) &&\n    vec_alloc_ok(sizeof(void *), newcap) &&\n    PtrArray::full(ptr, Zlength(xs), xs) *\n    PtrArray::undef_seg(ptr, Zlength(xs), oldcap)\n  Ensure\n    __return != 0 &&\n    vec_alloc_ok(sizeof(void *), newcap) &&\n    PtrArray::full(__return, Zlength(xs), xs) *\n    PtrArray::undef_seg(__return, Zlength(xs), newcap)\n*/",
+      "function": "realloc",
+      "role": "external_interface"
+    },
+    {
+      "text": "/*@ free_int\n  With (xs : list Z) (cap : Z)\n  Require\n    0 <= Zlength(xs) && Zlength(xs) <= cap &&\n    IntArray::full(ptr, Zlength(xs), xs) *\n    IntArray::undef_seg(ptr, Zlength(xs), cap)\n  Ensure emp\n*/",
+      "function": "free",
+      "role": "external_interface"
+    },
+    {
+      "text": "/*@ free_ptr\n  With (xs : list Z) (cap : Z)\n  Require\n    0 <= Zlength(xs) && Zlength(xs) <= cap &&\n    PtrArray::full(ptr, Zlength(xs), xs) *\n    PtrArray::undef_seg(ptr, Zlength(xs), cap)\n  Ensure emp\n*/",
+      "function": "free",
+      "role": "external_interface"
+    },
+    {
+      "text": "/*@\n  Require veci_shell(v)\n  Ensure exists buf, veci_raw(v, buf, 4, nil)\n*/",
+      "function": "veci_new",
+      "role": "entry"
+    },
+    {
+      "text": "/*@ With (xs : list Z)\n    Require store_veci(v, xs)\n    Ensure veci_shell(v)\n*/",
+      "function": "veci_delete",
+      "role": "entry"
+    },
+    {
+      "text": "/*@ With (xs : list Z)\n    Require store_veci(v, xs)\n    Ensure exists cap, veci_raw(v, __return, cap, xs)\n*/",
+      "function": "veci_begin",
+      "role": "entry"
+    },
+    {
+      "text": "/*@ With (xs : list Z)\n    Require store_veci(v, xs)\n    Ensure __return == Zlength(xs) && store_veci(v, xs)\n*/",
+      "function": "veci_size",
+      "role": "entry"
+    },
+    {
+      "text": "/*@ With (xs : list Z) (buf : Z) (cap : Z)\n    Require\n      0 <= k && k <= Zlength(xs) &&\n      veci_raw(v, buf, cap, xs)\n    Ensure veci_raw(v, buf, cap, sublist(0, k, xs))\n*/",
+      "function": "veci_resize",
+      "role": "entry"
+    },
+    {
+      "text": "/*@ With (xs : list Z) (buf : Z) (cap : Z)\n    Require\n      veci_raw(v, buf, cap, xs) &&\n      Zlength(xs) <= cap &&\n      (Zlength(xs) == cap =>\n        vec_growth_ok(sizeof(int), cap) &&\n        cap <= 1073741823 &&\n        (2 * cap + 1) * sizeof(int) <= 4294967295)\n    Ensure\n      exists buf2 cap2,\n        veci_raw(v, buf2, cap2, app(xs, cons(e, nil))) &&\n        vec_push_result(Zlength(xs), buf, cap, buf2, cap2)\n*/",
+      "function": "veci_push",
+      "role": "entry"
+    },
+    {
+      "text": "/*@\n  Require vecp_shell(v)\n  Ensure exists buf, vecp_raw(v, buf, 4, nil)\n*/",
+      "function": "vecp_new",
+      "role": "entry"
+    },
+    {
+      "text": "/*@ With (xs : list Z)\n    Require store_vecp(v, xs)\n    Ensure vecp_shell(v)\n*/",
+      "function": "vecp_delete",
+      "role": "entry"
+    },
+    {
+      "text": "/*@ With (xs : list Z)\n    Require store_vecp(v, xs)\n    Ensure exists cap, vecp_raw(v, __return, cap, xs)\n*/",
+      "function": "vecp_begin",
+      "role": "entry"
+    },
+    {
+      "text": "/*@ With (xs : list Z)\n    Require store_vecp(v, xs)\n    Ensure __return == Zlength(xs) && store_vecp(v, xs)\n*/",
+      "function": "vecp_size",
+      "role": "entry"
+    },
+    {
+      "text": "/*@ With (xs : list Z) (buf : Z) (cap : Z)\n    Require\n      0 <= k && k <= Zlength(xs) &&\n      vecp_raw(v, buf, cap, xs)\n    Ensure vecp_raw(v, buf, cap, sublist(0, k, xs))\n*/",
+      "function": "vecp_resize",
+      "role": "entry"
+    },
+    {
+      "text": "/*@ With (xs : list Z) (buf : Z) (cap : Z)\n    Require\n      vecp_raw(v, buf, cap, xs) &&\n      Zlength(xs) <= cap &&\n      (Zlength(xs) == cap =>\n        vec_growth_ok(sizeof(void *), cap) &&\n        cap <= 1073741823 &&\n        (2 * cap + 1) * sizeof(void *) <= 4294967295)\n    Ensure\n      exists buf2 cap2,\n        vecp_raw(v, buf2, cap2, app(xs, cons(e, nil))) &&\n        vec_push_result(Zlength(xs), buf, cap, buf2, cap2)\n*/",
+      "function": "vecp_push",
+      "role": "entry"
+    }
+  ],
+  "public_definitions": [
+    "rocq/spec_lib.v"
+  ],
+  "allowed_later": [
+    "internal annotations",
+    "helper specifications",
+    "new helper definitions"
+  ],
+  "task_specific_strategies": "removed",
+  "pending_mode": "off",
+  "status": "initial_task_only_no_writer_run"
+}

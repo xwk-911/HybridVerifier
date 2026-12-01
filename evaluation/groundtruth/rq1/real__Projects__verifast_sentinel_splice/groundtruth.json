@@ -1,0 +1,16 @@
+{
+  "case_id": "real__Projects__verifast_sentinel_splice",
+  "source_subset": "real_first_export",
+  "origin_case": "Projects/verifast_sentinel_splice",
+  "first_export": "call-0007",
+  "bugs": [
+    {
+      "target_function": "queue_splice",
+      "clause": "Inv",
+      "category": "memory_ownership",
+      "description": "Loop invariant owns current sentinel queues but omits first == first@pre, breaking return ownership at first@pre.",
+      "failing_vc": "queue_splice_return_wit_1",
+      "rocq_evidence": "The left side owns the two current sentinel queues, while first_pre is absent from its premises. Choose first_pre=0 on a valid concrete queue splice branch; sentinel_queue first_pre requires a nonzero queue object."
+    }
+  ]
+}

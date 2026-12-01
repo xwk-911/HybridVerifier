@@ -1,0 +1,16 @@
+{
+  "case_id": "real__AlgoVeri__edmond_karp",
+  "source_subset": "real_first_export",
+  "origin_case": "AlgoVeri/edmond_karp",
+  "first_export": "call-0006",
+  "bugs": [
+    {
+      "target_function": "algoveri_edmond_karp",
+      "clause": "Inv",
+      "category": "pure_logic",
+      "description": "Invariant omits source-parent constraint on path array ps, admitting a 2-node counterexample.",
+      "failing_vc": "algoveri_edmond_karp_entail_wit_13_1_split_goal_6",
+      "rocq_evidence": "Frozen call-0006: n=2, s=0, t=y=1, ps=[-1,0], single arc of capacity one. Rocq proves the negation of the split goal. No unsplit spatial resource constrains the missing source parent. The same list can occupy a valid array. Proof trace item at line 31 identifies the missing fact independently. First saved changed C at 129 s; call-0007/inputs/manual skeleton byte-identical to call-0006 native manual skeleton. No authored .v changes observed before repair; 3-s sampling resolution."
+    }
+  ]
+}

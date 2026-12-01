@@ -1,0 +1,16 @@
+{
+  "case_id": "real__AlgoVeri__llrbt_flipcolor",
+  "source_subset": "real_first_export",
+  "origin_case": "AlgoVeri/llrbt_flipcolor",
+  "first_export": "call-0003",
+  "bugs": [
+    {
+      "target_function": "algoveri_llrbt_flipcolor",
+      "clause": "Ensure",
+      "category": "memory_ownership",
+      "description": "Return postcondition demands heap ownership at unconstrained nodes@pre/root@pre.",
+      "failing_vc": "algoveri_llrbt_flipcolor_return_wit_1",
+      "rocq_evidence": "The native return goal constrains the current nodes base and node indices but never mentions nodes_pre or root_pre in its antecedent. A concrete nonempty tree on allocated nodes satisfies the left side. Choose a disjoint entry base: heap ownership required at the entry base in the conclusion is absent. The related tree-rotation cases share this failure mechanism."
+    }
+  ]
+}

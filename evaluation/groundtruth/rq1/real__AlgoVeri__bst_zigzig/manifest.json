@@ -1,0 +1,77 @@
+{
+  "id": "bst_zigzig",
+  "source": {
+    "dataset": "AlgoVeri local C adaptation",
+    "problem_id": "bst_zigzig",
+    "upstream_spec_commit": "f08d46801a3af9031747f2c7769cde38f0683fa1",
+    "files": {
+      "bst_zigzig.c": {
+        "path": "algoveri-dafny-verus-lean-c/bst_zigzig/bst_zigzig.c",
+        "sha256": "0f21a4613a9c09a79f83e36bb181aee4f378f5aa7dd61a5d01bd69cd646beabe"
+      },
+      "problem.txt": {
+        "path": "algoveri-dafny-verus-lean-c/bst_zigzig/problem.txt",
+        "sha256": "7a986d8d363efe5421a929b5d74c4c2ff6ad994531bee93a449d2e9c3f52d4b1"
+      },
+      "dafny_spec.dfy": {
+        "path": "algoveri-dafny-verus-lean-c/bst_zigzig/dafny_spec.dfy",
+        "sha256": "14e746abf780f886ac427a32e08e2bea307c32120c4cec9376721f0518379585"
+      },
+      "verus_spec.rs": {
+        "path": "algoveri-dafny-verus-lean-c/bst_zigzig/verus_spec.rs",
+        "sha256": "226c297552f7108d2cf756a2c8ac84c5c9a52a69b724b9818525c1f964774a94"
+      },
+      "lean_spec.lean": {
+        "path": "algoveri-dafny-verus-lean-c/bst_zigzig/lean_spec.lean",
+        "sha256": "037f4eab3c6087f824d79812c9dd30fb2e007bfd60e285a4ea60dd7402373bbd"
+      }
+    }
+  },
+  "stratification": {
+    "band": "algorithm_extension",
+    "interactive": false,
+    "multi_test": false
+  },
+  "verification": {
+    "status": "qcp_rocq_reference_verified",
+    "symbolic_execution_passed": true,
+    "rocq_proof_checked": true,
+    "frontend_checked": true,
+    "frontend_evidence": {
+      "path": "evaluation/checks/extension-20261114T084655Z-b0f814f5/result.json",
+      "sha256": "884359d76f1bb077684b702cac309077fbade2bffd2d5501ab4c4e6d0dc7f2d1"
+    },
+    "native_export_evidence": {
+      "path": "evaluation/checks/extension-20261112T174426Z-c65a43f1/result.json",
+      "sha256": "b3eb339e76bade6d264d9e8eaf46535915162237f710cca7ae1d3ab25c448e9c"
+    },
+    "vc_typechecked": true,
+    "vc_typecheck_evidence": {
+      "path": "evaluation/checks/extension-20261112T174426Z-c65a43f1/result.json",
+      "sha256": "b3eb339e76bade6d264d9e8eaf46535915162237f710cca7ae1d3ab25c448e9c"
+    },
+    "proof_evidence": {
+      "path": "evaluation/checks/extension-20261112T174426Z-c65a43f1/result.json",
+      "sha256": "b3eb339e76bade6d264d9e8eaf46535915162237f710cca7ae1d3ab25c448e9c"
+    },
+    "proof_scope": "Every native VC interface field, including safety/automatic fields; no admitted task proofs. QCP source-to-VC translation and framework primitives remain trusted.",
+    "framework_assumptions": [
+      "CNotation.eval_addr_expr",
+      "CNotation.sizeof_alias_type",
+      "CNotation.sizeof_enum_type",
+      "CNotation.sizeof_struct_type",
+      "CNotation.sizeof_union_type",
+      "FunctionalExtensionality.functional_extensionality_dep"
+    ]
+  },
+  "entry_functions": [
+    "algoveri_bst_zigzig"
+  ],
+  "specification_mapping": {
+    "upstream": "dafny_spec.dfy: strict BST, set-valued view and left-left zig-zig",
+    "c_representation": "recursive finite indexed-node ownership, Empty=-1, live indices in int range; same tree model as bst_zig, independently compiled in this case",
+    "functional_result": "exact grandchild-rooted tree after two right rotations; full inorder sequence and strict BST preserved",
+    "proof_scope": "All five native fields for both implemented functions, including call-interface composition; no assumed helper implementation; unchanged C body",
+    "ordering_equivalence": "helper_lib.v: bst_recursive proves strict inorder StronglySorted iff recursive left/right BST plus all-left-key<node<all-right-key"
+  }
+}

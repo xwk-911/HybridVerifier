@@ -1,7 +1,7 @@
 {
   "schema": "hybrid-eval.rq1.v1",
   "experiment_name": "rq1_spec_bug_localization",
-  "manifest": "manifests/rq1_cases.example.json",
+  "manifest": "manifests/rq1_cases.json",
   "methods": [
     "hybrid",
     "hoareprompt"

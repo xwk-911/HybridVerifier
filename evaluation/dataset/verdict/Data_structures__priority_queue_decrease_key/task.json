@@ -1,0 +1,61 @@
+{
+  "case": "Data_structures/priority_queue_decrease_key",
+  "entry_functions": [
+    "pqdk_sift_up",
+    "pqdk_sift_down",
+    "pqdk_push",
+    "pqdk_decrease_key",
+    "pqdk_update_or_push",
+    "pqdk_pop"
+  ],
+  "source": "rocq/solution.c",
+  "fixed": [
+    "C tokens",
+    "entry contracts",
+    "external library interfaces",
+    "public mathematical definitions"
+  ],
+  "fixed_contracts": [
+    {
+      "text": "/*@ With (M : partial_map) (capacity : Z)\n    Require\n      0 <= idx && idx < n &&\n      n <= capacity && capacity <= heap_capacity &&\n      store_sift_up(\n        key, data, pos, data_bound, capacity, M, n, idx\n      )\n    Ensure\n      store_heap(\n        key, data, pos, data_bound, capacity, M, n\n      )\n */",
+      "function": "pqdk_sift_up",
+      "role": "entry"
+    },
+    {
+      "text": "/*@ With (M : partial_map) (capacity : Z)\n    Require\n      0 <= idx && idx < n &&\n      n <= capacity && capacity <= heap_capacity &&\n      store_sift_down(\n        key, data, pos, data_bound, capacity, M, n, idx\n      )\n    Ensure\n      store_heap(\n        key, data, pos, data_bound, capacity, M, n\n      )\n */",
+      "function": "pqdk_sift_down",
+      "role": "entry"
+    },
+    {
+      "text": "/*@ With (M_before : partial_map) (n capacity : Z)\n    Require\n      0 <= n && n < capacity && capacity <= heap_capacity &&\n      0 <= data_x && data_x < data_bound &&\n      partial_map_absent(M_before, data_x) &&\n      store(size, int, n) *\n      store_heap(\n        key, data, pos, data_bound, capacity, M_before, n\n      )\n    Ensure\n      store(size, int, n + 1) *\n      store_heap(\n        key, data, pos, data_bound, capacity,\n        partial_map_add(M_before, data_x, key_x), n + 1\n      )\n */",
+      "function": "pqdk_push",
+      "role": "entry"
+    },
+    {
+      "text": "/*@ With (M_before : partial_map) (n capacity : Z)\n    Require\n      0 <= n && n <= capacity && capacity <= heap_capacity &&\n      0 <= data_x && data_x < data_bound &&\n      partial_map_decrease_key_pre(\n        M_before, data_x, key_x\n      ) &&\n      store(size, int, n) *\n      store_heap(\n        key, data, pos, data_bound, capacity, M_before, n\n      )\n    Ensure\n      store(size, int, n) *\n      store_heap(\n        key, data, pos, data_bound, capacity,\n        partial_map_update(M_before, data_x, key_x), n\n      )\n */",
+      "function": "pqdk_decrease_key",
+      "role": "entry"
+    },
+    {
+      "text": "/*@ With (M_before : partial_map) (n capacity : Z)\n    Require\n      0 <= n && n < capacity && capacity <= heap_capacity &&\n      0 <= data_x && data_x < data_bound &&\n      partial_map_update_or_add_pre(\n        M_before, data_x, key_x\n      ) &&\n      store(size, int, n) *\n      store_heap(\n        key, data, pos, data_bound, capacity, M_before, n\n      )\n    Ensure exists n_after,\n      partial_map_update_or_add_size(\n        M_before, n, n_after, data_x, key_x\n      ) &&\n      store(size, int, n_after) *\n      store_heap(\n        key, data, pos, data_bound, capacity,\n        partial_map_update_or_add(M_before, data_x, key_x), n_after\n      )\n */",
+      "function": "pqdk_update_or_push",
+      "role": "entry"
+    },
+    {
+      "text": "/*@ With (M_before : partial_map) (n capacity : Z)\n    Require\n      1 <= n && n <= capacity && capacity <= heap_capacity &&\n      store(size, int, n) *\n      store_heap(\n        key, data, pos, data_bound, capacity, M_before, n\n      ) *\n      has_int_permission(data_out) *\n      has_int_permission(key_out)\n    Ensure exists popped,\n      *key_out == item_key(popped) &&\n      *data_out == item_data(popped) &&\n      partial_map_minimum(M_before, popped) &&\n      store(size, int, n - 1) *\n      store_heap(\n        key, data, pos, data_bound, capacity,\n        partial_map_remove(M_before, item_data(popped)), n - 1\n      )\n */",
+      "function": "pqdk_pop",
+      "role": "entry"
+    }
+  ],
+  "public_definitions": [
+    "rocq/spec_lib.v"
+  ],
+  "allowed_later": [
+    "internal annotations",
+    "helper specifications",
+    "new helper definitions"
+  ],
+  "task_specific_strategies": "removed",
+  "pending_mode": "off",
+  "status": "initial_task_only_no_writer_run"
+}

@@ -2,7 +2,7 @@
   "schema": "hybrid-eval.verdict.v1",
   "mode": "verdict_hybrid",
   "experiment_name": "verdict_hybrid_ours",
-  "manifest": "manifests/verdict_cases.example.json",
+  "manifest": "manifests/verdict_cases.json",
   "case_jobs": 1,
   "repeats": 1,
   "concurrency": {

@@ -1,0 +1,16 @@
+{
+  "case_id": "real__Algorithms__prim_adjacency_matrix_return_matrix",
+  "source_subset": "real_first_export",
+  "origin_case": "Algorithms/prim_adjacency_matrix_return_matrix",
+  "first_export": "call-0014",
+  "bugs": [
+    {
+      "target_function": "prim_adjacency_matrix_return_matrix",
+      "clause": "Inv",
+      "category": "memory_ownership",
+      "description": "Missing 0 <= i < n guard allows empty segment i == n while demanding an owned pointer cell at mst + i * sizeof(PTR).",
+      "failing_vc": "prim_adjacency_matrix_return_matrix_which_implies_wit_1",
+      "rocq_evidence": "Set i=n=1. The only precondition is PtrArray.undef_seg mst i n, the empty segment. Both alternatives in the native entailment require an owned pointer cell at mst+i*sizeof(PTR). The empty heap refutes them. The blind worker added 0<=i and i<n at its first re-export. All 30 pre-edit proof lines were still present at the last sample."
+    }
+  ]
+}

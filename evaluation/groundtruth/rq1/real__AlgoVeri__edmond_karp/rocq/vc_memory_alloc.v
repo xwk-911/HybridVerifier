@@ -1,0 +1,43 @@
+Require Import Coq.ZArith.ZArith Coq.micromega.Lia.
+From AUXLib Require Import int_auto ListLib.
+From SimpleC.SL Require Import Mem SeparationLogic.
+Require Import Logic.LogicGenerator.demo932.Interface.
+From PVbenchAlgoVeri.AlgoVeri.edmond_karp.rocq Require Import helper_lib.
+From PVbenchAlgoVeri.AlgoVeri.edmond_karp.rocq.groundtruth Require Import solution_goal.
+Import naive_C_Rules.
+Local Open Scope Z_scope.
+Local Open Scope sac.
+Local Opaque IntArray.full IntArray.missing_i IntArray.undef_full IntArray.undef_seg.
+Local Opaque Int64Array.full Int64Array.missing_i Int64Array.undef_full Int64Array.undef_seg.
+
+Lemma proof_of_algoveri_edmond_karp_partial_solve_wit_1:algoveri_edmond_karp_partial_solve_wit_1.
+Proof. unfold algoveri_edmond_karp_partial_solve_wit_1, algoveri_edmond_karp_partial_solve_wit_1_aux;intros;entailer!;nia. Qed.
+Print Assumptions proof_of_algoveri_edmond_karp_partial_solve_wit_1.
+
+Lemma proof_of_algoveri_edmond_karp_partial_solve_wit_7:algoveri_edmond_karp_partial_solve_wit_7.
+Proof. unfold algoveri_edmond_karp_partial_solve_wit_7, algoveri_edmond_karp_partial_solve_wit_7_aux;intros;entailer!;nia. Qed.
+Print Assumptions proof_of_algoveri_edmond_karp_partial_solve_wit_7.
+
+Lemma proof_of_algoveri_edmond_karp_partial_solve_wit_8:algoveri_edmond_karp_partial_solve_wit_8.
+Proof. unfold algoveri_edmond_karp_partial_solve_wit_8, algoveri_edmond_karp_partial_solve_wit_8_aux;intros;entailer!;nia. Qed.
+Print Assumptions proof_of_algoveri_edmond_karp_partial_solve_wit_8.
+
+Lemma proof_of_algoveri_edmond_karp_partial_solve_wit_20:algoveri_edmond_karp_partial_solve_wit_20.
+Proof. unfold algoveri_edmond_karp_partial_solve_wit_20, algoveri_edmond_karp_partial_solve_wit_20_aux;intros;entailer!;nia. Qed.
+Print Assumptions proof_of_algoveri_edmond_karp_partial_solve_wit_20.
+
+Lemma proof_of_algoveri_edmond_karp_partial_solve_wit_21:algoveri_edmond_karp_partial_solve_wit_21.
+Proof. unfold algoveri_edmond_karp_partial_solve_wit_21, algoveri_edmond_karp_partial_solve_wit_21_aux;intros;entailer!;nia. Qed.
+Print Assumptions proof_of_algoveri_edmond_karp_partial_solve_wit_21.
+
+Lemma proof_of_algoveri_edmond_karp_partial_solve_wit_35:algoveri_edmond_karp_partial_solve_wit_35.
+Proof. unfold algoveri_edmond_karp_partial_solve_wit_35, algoveri_edmond_karp_partial_solve_wit_35_aux;intros;entailer!;nia. Qed.
+Print Assumptions proof_of_algoveri_edmond_karp_partial_solve_wit_35.
+
+Lemma proof_of_algoveri_edmond_karp_partial_solve_wit_36:algoveri_edmond_karp_partial_solve_wit_36.
+Proof. unfold algoveri_edmond_karp_partial_solve_wit_36, algoveri_edmond_karp_partial_solve_wit_36_aux;intros;entailer!;nia. Qed.
+Print Assumptions proof_of_algoveri_edmond_karp_partial_solve_wit_36.
+
+Lemma proof_of_algoveri_edmond_karp_partial_solve_wit_37:algoveri_edmond_karp_partial_solve_wit_37.
+Proof. unfold algoveri_edmond_karp_partial_solve_wit_37, algoveri_edmond_karp_partial_solve_wit_37_aux;intros;entailer!;nia. Qed.
+Print Assumptions proof_of_algoveri_edmond_karp_partial_solve_wit_37.

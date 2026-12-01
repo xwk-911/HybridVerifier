@@ -1,0 +1,644 @@
+{
+  "schema": "hybrid-eval.verdict-manifest.v1",
+  "description": "20 verified multi-function C benchmarks with cleaned initial tasks and host-side Rocq ground truth.",
+  "total_cases": 20,
+  "cases": [
+    {
+      "case_id": "Data_structures__singly_linked_list",
+      "origin_case": "Data_structures/singly_linked_list",
+      "category": "data_structure_heap",
+      "source_file": "dataset/verdict/Data_structures__singly_linked_list/rocq/solution.c",
+      "spec_lib": "dataset/verdict/Data_structures__singly_linked_list/rocq/spec_lib.v",
+      "entry_functions": [
+        "length",
+        "reverse",
+        "append"
+      ],
+      "function_count": 3,
+      "functions": [
+        "length",
+        "reverse",
+        "append"
+      ],
+      "call_graph": {
+        "length": [],
+        "reverse": [],
+        "append": []
+      },
+      "groundtruth_dir": "groundtruth/verdict/Data_structures__singly_linked_list",
+      "groundtruth_spec": "groundtruth/verdict/Data_structures__singly_linked_list/rocq/solution_spec.c",
+      "groundtruth_annotated": "groundtruth/verdict/Data_structures__singly_linked_list/rocq/solution_annotated.c"
+    },
+    {
+      "case_id": "Data_structures__sll_queue",
+      "origin_case": "Data_structures/sll_queue",
+      "category": "data_structure_heap",
+      "source_file": "dataset/verdict/Data_structures__sll_queue/rocq/solution.c",
+      "spec_lib": "dataset/verdict/Data_structures__sll_queue/rocq/spec_lib.v",
+      "entry_functions": [
+        "enqueue",
+        "dequeue",
+        "init_empty_queue"
+      ],
+      "function_count": 3,
+      "functions": [
+        "enqueue",
+        "dequeue",
+        "init_empty_queue"
+      ],
+      "call_graph": {
+        "enqueue": [],
+        "dequeue": [],
+        "init_empty_queue": []
+      },
+      "groundtruth_dir": "groundtruth/verdict/Data_structures__sll_queue",
+      "groundtruth_spec": "groundtruth/verdict/Data_structures__sll_queue/rocq/solution_spec.c",
+      "groundtruth_annotated": "groundtruth/verdict/Data_structures__sll_queue/rocq/solution_annotated.c"
+    },
+    {
+      "case_id": "Data_structures__dll_queue",
+      "origin_case": "Data_structures/dll_queue",
+      "category": "data_structure_heap",
+      "source_file": "dataset/verdict/Data_structures__dll_queue/rocq/solution.c",
+      "spec_lib": "dataset/verdict/Data_structures__dll_queue/rocq/spec_lib.v",
+      "entry_functions": [
+        "enqueue",
+        "dequeue"
+      ],
+      "function_count": 2,
+      "functions": [
+        "enqueue",
+        "dequeue"
+      ],
+      "call_graph": {
+        "enqueue": [],
+        "dequeue": []
+      },
+      "groundtruth_dir": "groundtruth/verdict/Data_structures__dll_queue",
+      "groundtruth_spec": "groundtruth/verdict/Data_structures__dll_queue/rocq/solution_spec.c",
+      "groundtruth_annotated": "groundtruth/verdict/Data_structures__dll_queue/rocq/solution_annotated.c"
+    },
+    {
+      "case_id": "Data_structures__functional_queue",
+      "origin_case": "Data_structures/functional_queue",
+      "category": "data_structure_heap",
+      "source_file": "dataset/verdict/Data_structures__functional_queue/rocq/solution.c",
+      "spec_lib": "dataset/verdict/Data_structures__functional_queue/rocq/spec_lib.v",
+      "entry_functions": [
+        "enqueue",
+        "dequeue"
+      ],
+      "function_count": 5,
+      "functions": [
+        "reverse",
+        "push",
+        "pop",
+        "enqueue",
+        "dequeue"
+      ],
+      "call_graph": {
+        "reverse": [],
+        "push": [],
+        "pop": [],
+        "enqueue": [
+          "push"
+        ],
+        "dequeue": [
+          "pop",
+          "reverse"
+        ]
+      },
+      "groundtruth_dir": "groundtruth/verdict/Data_structures__functional_queue",
+      "groundtruth_spec": "groundtruth/verdict/Data_structures__functional_queue/rocq/solution_spec.c",
+      "groundtruth_annotated": "groundtruth/verdict/Data_structures__functional_queue/rocq/solution_annotated.c"
+    },
+    {
+      "case_id": "Data_structures__stack",
+      "origin_case": "Data_structures/stack",
+      "category": "data_structure_heap",
+      "source_file": "dataset/verdict/Data_structures__stack/rocq/solution.c",
+      "spec_lib": "dataset/verdict/Data_structures__stack/rocq/spec_lib.v",
+      "entry_functions": [
+        "push",
+        "pop",
+        "build"
+      ],
+      "function_count": 3,
+      "functions": [
+        "push",
+        "pop",
+        "build"
+      ],
+      "call_graph": {
+        "push": [],
+        "pop": [],
+        "build": [
+          "push"
+        ]
+      },
+      "groundtruth_dir": "groundtruth/verdict/Data_structures__stack",
+      "groundtruth_spec": "groundtruth/verdict/Data_structures__stack/rocq/solution_spec.c",
+      "groundtruth_annotated": "groundtruth/verdict/Data_structures__stack/rocq/solution_annotated.c"
+    },
+    {
+      "case_id": "Data_structures__priority_queue",
+      "origin_case": "Data_structures/priority_queue",
+      "category": "data_structure_heap",
+      "source_file": "dataset/verdict/Data_structures__priority_queue/rocq/solution.c",
+      "spec_lib": "dataset/verdict/Data_structures__priority_queue/rocq/spec_lib.v",
+      "entry_functions": [
+        "push",
+        "build",
+        "pop",
+        "heap_sort"
+      ],
+      "function_count": 4,
+      "functions": [
+        "push",
+        "build",
+        "pop",
+        "heap_sort"
+      ],
+      "call_graph": {
+        "push": [],
+        "build": [
+          "push"
+        ],
+        "pop": [],
+        "heap_sort": [
+          "build",
+          "pop"
+        ]
+      },
+      "groundtruth_dir": "groundtruth/verdict/Data_structures__priority_queue",
+      "groundtruth_spec": "groundtruth/verdict/Data_structures__priority_queue/rocq/solution_spec.c",
+      "groundtruth_annotated": "groundtruth/verdict/Data_structures__priority_queue/rocq/solution_annotated.c"
+    },
+    {
+      "case_id": "Data_structures__priority_queue_decrease_key",
+      "origin_case": "Data_structures/priority_queue_decrease_key",
+      "category": "data_structure_heap",
+      "source_file": "dataset/verdict/Data_structures__priority_queue_decrease_key/rocq/solution.c",
+      "spec_lib": "dataset/verdict/Data_structures__priority_queue_decrease_key/rocq/spec_lib.v",
+      "entry_functions": [
+        "pqdk_sift_up",
+        "pqdk_sift_down",
+        "pqdk_push",
+        "pqdk_decrease_key",
+        "pqdk_update_or_push",
+        "pqdk_pop"
+      ],
+      "function_count": 6,
+      "functions": [
+        "pqdk_sift_up",
+        "pqdk_sift_down",
+        "pqdk_push",
+        "pqdk_decrease_key",
+        "pqdk_update_or_push",
+        "pqdk_pop"
+      ],
+      "call_graph": {
+        "pqdk_sift_up": [],
+        "pqdk_sift_down": [],
+        "pqdk_push": [
+          "pqdk_sift_up"
+        ],
+        "pqdk_decrease_key": [
+          "pqdk_sift_up"
+        ],
+        "pqdk_update_or_push": [
+          "pqdk_decrease_key",
+          "pqdk_push"
+        ],
+        "pqdk_pop": [
+          "pqdk_sift_down"
+        ]
+      },
+      "groundtruth_dir": "groundtruth/verdict/Data_structures__priority_queue_decrease_key",
+      "groundtruth_spec": "groundtruth/verdict/Data_structures__priority_queue_decrease_key/rocq/solution_spec.c",
+      "groundtruth_annotated": "groundtruth/verdict/Data_structures__priority_queue_decrease_key/rocq/solution_annotated.c"
+    },
+    {
+      "case_id": "Data_structures__binary_indexed_tree",
+      "origin_case": "Data_structures/binary_indexed_tree",
+      "category": "data_structure_array",
+      "source_file": "dataset/verdict/Data_structures__binary_indexed_tree/rocq/solution.c",
+      "spec_lib": "dataset/verdict/Data_structures__binary_indexed_tree/rocq/spec_lib.v",
+      "entry_functions": [
+        "lowbit",
+        "add",
+        "query"
+      ],
+      "function_count": 3,
+      "functions": [
+        "lowbit",
+        "add",
+        "query"
+      ],
+      "call_graph": {
+        "lowbit": [],
+        "add": [
+          "lowbit"
+        ],
+        "query": [
+          "lowbit"
+        ]
+      },
+      "groundtruth_dir": "groundtruth/verdict/Data_structures__binary_indexed_tree",
+      "groundtruth_spec": "groundtruth/verdict/Data_structures__binary_indexed_tree/rocq/solution_spec.c",
+      "groundtruth_annotated": "groundtruth/verdict/Data_structures__binary_indexed_tree/rocq/solution_annotated.c"
+    },
+    {
+      "case_id": "Engineering__minisat__vec",
+      "origin_case": "Engineering/minisat/vec",
+      "category": "engineering_heap",
+      "source_file": "dataset/verdict/Engineering__minisat__vec/rocq/solution.c",
+      "spec_lib": "dataset/verdict/Engineering__minisat__vec/rocq/spec_lib.v",
+      "entry_functions": [
+        "veci_new",
+        "veci_delete",
+        "veci_begin",
+        "veci_size",
+        "veci_resize",
+        "veci_push",
+        "vecp_new",
+        "vecp_delete",
+        "vecp_begin",
+        "vecp_size",
+        "vecp_resize",
+        "vecp_push"
+      ],
+      "function_count": 12,
+      "functions": [
+        "veci_new",
+        "veci_delete",
+        "veci_begin",
+        "veci_size",
+        "veci_resize",
+        "veci_push",
+        "vecp_new",
+        "vecp_delete",
+        "vecp_begin",
+        "vecp_size",
+        "vecp_resize",
+        "vecp_push"
+      ],
+      "call_graph": {
+        "veci_new": [],
+        "veci_delete": [],
+        "veci_begin": [],
+        "veci_size": [],
+        "veci_resize": [],
+        "veci_push": [],
+        "vecp_new": [],
+        "vecp_delete": [],
+        "vecp_begin": [],
+        "vecp_size": [],
+        "vecp_resize": [],
+        "vecp_push": []
+      },
+      "groundtruth_dir": "groundtruth/verdict/Engineering__minisat__vec",
+      "groundtruth_spec": "groundtruth/verdict/Engineering__minisat__vec/rocq/solution_spec.c",
+      "groundtruth_annotated": "groundtruth/verdict/Engineering__minisat__vec/rocq/solution_annotated.c"
+    },
+    {
+      "case_id": "Projects__H_two_way_problem",
+      "origin_case": "Projects/H_two_way_problem",
+      "category": "project_multi_func",
+      "source_file": "dataset/verdict/Projects__H_two_way_problem/rocq/solution.c",
+      "spec_lib": "dataset/verdict/Projects__H_two_way_problem/rocq/spec_lib.v",
+      "entry_functions": [
+        "twoway_strstr"
+      ],
+      "function_count": 1,
+      "functions": [
+        "twoway_strstr"
+      ],
+      "call_graph": {
+        "twoway_strstr": []
+      },
+      "groundtruth_dir": "groundtruth/verdict/Projects__H_two_way_problem",
+      "groundtruth_spec": "groundtruth/verdict/Projects__H_two_way_problem/rocq/solution_spec.c",
+      "groundtruth_annotated": "groundtruth/verdict/Projects__H_two_way_problem/rocq/solution_annotated.c"
+    },
+    {
+      "case_id": "Algorithms__sll_insertion_sort",
+      "origin_case": "Algorithms/sll_insertion_sort",
+      "category": "algorithm_heap",
+      "source_file": "dataset/verdict/Algorithms__sll_insertion_sort/rocq/solution.c",
+      "spec_lib": "dataset/verdict/Algorithms__sll_insertion_sort/rocq/spec_lib.v",
+      "entry_functions": [
+        "insertion_sort"
+      ],
+      "function_count": 2,
+      "functions": [
+        "insertion",
+        "insertion_sort"
+      ],
+      "call_graph": {
+        "insertion": [],
+        "insertion_sort": [
+          "insertion"
+        ]
+      },
+      "groundtruth_dir": "groundtruth/verdict/Algorithms__sll_insertion_sort",
+      "groundtruth_spec": "groundtruth/verdict/Algorithms__sll_insertion_sort/rocq/solution_spec.c",
+      "groundtruth_annotated": "groundtruth/verdict/Algorithms__sll_insertion_sort/rocq/solution_annotated.c"
+    },
+    {
+      "case_id": "Algorithms__sll_merge_sort",
+      "origin_case": "Algorithms/sll_merge_sort",
+      "category": "algorithm_heap",
+      "source_file": "dataset/verdict/Algorithms__sll_merge_sort/rocq/solution.c",
+      "spec_lib": "dataset/verdict/Algorithms__sll_merge_sort/rocq/spec_lib.v",
+      "entry_functions": [
+        "merge_sort"
+      ],
+      "function_count": 3,
+      "functions": [
+        "merge",
+        "split_rec",
+        "merge_sort"
+      ],
+      "call_graph": {
+        "merge": [],
+        "split_rec": [],
+        "merge_sort": [
+          "merge",
+          "split_rec"
+        ]
+      },
+      "groundtruth_dir": "groundtruth/verdict/Algorithms__sll_merge_sort",
+      "groundtruth_spec": "groundtruth/verdict/Algorithms__sll_merge_sort/rocq/solution_spec.c",
+      "groundtruth_annotated": "groundtruth/verdict/Algorithms__sll_merge_sort/rocq/solution_annotated.c"
+    },
+    {
+      "case_id": "Algorithms__kosaraju",
+      "origin_case": "Algorithms/kosaraju",
+      "category": "algorithm_graph",
+      "source_file": "dataset/verdict/Algorithms__kosaraju/rocq/solution.c",
+      "spec_lib": "dataset/verdict/Algorithms__kosaraju/rocq/spec_lib.v",
+      "entry_functions": [
+        "kosaraju"
+      ],
+      "function_count": 2,
+      "functions": [
+        "transpose",
+        "kosaraju"
+      ],
+      "call_graph": {
+        "transpose": [],
+        "kosaraju": []
+      },
+      "groundtruth_dir": "groundtruth/verdict/Algorithms__kosaraju",
+      "groundtruth_spec": "groundtruth/verdict/Algorithms__kosaraju/rocq/solution_spec.c",
+      "groundtruth_annotated": "groundtruth/verdict/Algorithms__kosaraju/rocq/solution_annotated.c"
+    },
+    {
+      "case_id": "Algorithms__kruskal_union_find",
+      "origin_case": "Algorithms/kruskal_union_find",
+      "category": "algorithm_graph",
+      "source_file": "dataset/verdict/Algorithms__kruskal_union_find/rocq/solution.c",
+      "spec_lib": "dataset/verdict/Algorithms__kruskal_union_find/rocq/spec_lib.v",
+      "entry_functions": [
+        "kruskal"
+      ],
+      "function_count": 6,
+      "functions": [
+        "swap_int",
+        "swap_edge",
+        "partitionByWeight",
+        "quickByWeightRange",
+        "quickByWeight",
+        "kruskal"
+      ],
+      "call_graph": {
+        "swap_int": [],
+        "swap_edge": [
+          "swap_int"
+        ],
+        "partitionByWeight": [
+          "swap_edge"
+        ],
+        "quickByWeightRange": [
+          "partitionByWeight"
+        ],
+        "quickByWeight": [
+          "quickByWeightRange"
+        ],
+        "kruskal": [
+          "quickByWeight"
+        ]
+      },
+      "groundtruth_dir": "groundtruth/verdict/Algorithms__kruskal_union_find",
+      "groundtruth_spec": "groundtruth/verdict/Algorithms__kruskal_union_find/rocq/solution_spec.c",
+      "groundtruth_annotated": "groundtruth/verdict/Algorithms__kruskal_union_find/rocq/solution_annotated.c"
+    },
+    {
+      "case_id": "Algorithms__non_overlapping_intervals",
+      "origin_case": "Algorithms/non_overlapping_intervals",
+      "category": "algorithm_multi_func",
+      "source_file": "dataset/verdict/Algorithms__non_overlapping_intervals/rocq/solution.c",
+      "spec_lib": "dataset/verdict/Algorithms__non_overlapping_intervals/rocq/spec_lib.v",
+      "entry_functions": [
+        "eraseOverlapIntervals"
+      ],
+      "function_count": 5,
+      "functions": [
+        "swap_intervals",
+        "partition_intervals",
+        "quicksort_intervals_range",
+        "quicksort_intervals",
+        "eraseOverlapIntervals"
+      ],
+      "call_graph": {
+        "swap_intervals": [],
+        "partition_intervals": [
+          "swap_intervals"
+        ],
+        "quicksort_intervals_range": [
+          "partition_intervals"
+        ],
+        "quicksort_intervals": [
+          "quicksort_intervals_range"
+        ],
+        "eraseOverlapIntervals": [
+          "quicksort_intervals"
+        ]
+      },
+      "groundtruth_dir": "groundtruth/verdict/Algorithms__non_overlapping_intervals",
+      "groundtruth_spec": "groundtruth/verdict/Algorithms__non_overlapping_intervals/rocq/solution_spec.c",
+      "groundtruth_annotated": "groundtruth/verdict/Algorithms__non_overlapping_intervals/rocq/solution_annotated.c"
+    },
+    {
+      "case_id": "Algorithms__discretize",
+      "origin_case": "Algorithms/discretize",
+      "category": "algorithm_multi_func",
+      "source_file": "dataset/verdict/Algorithms__discretize/rocq/solution.c",
+      "spec_lib": "dataset/verdict/Algorithms__discretize/rocq/spec_lib.v",
+      "entry_functions": [
+        "discretize"
+      ],
+      "function_count": 6,
+      "functions": [
+        "swap",
+        "partition",
+        "quicksort_range",
+        "int_array_quicksort",
+        "discretize",
+        "query_forward"
+      ],
+      "call_graph": {
+        "swap": [],
+        "partition": [
+          "swap"
+        ],
+        "quicksort_range": [
+          "partition"
+        ],
+        "int_array_quicksort": [
+          "quicksort_range"
+        ],
+        "discretize": [
+          "int_array_quicksort"
+        ],
+        "query_forward": []
+      },
+      "groundtruth_dir": "groundtruth/verdict/Algorithms__discretize",
+      "groundtruth_spec": "groundtruth/verdict/Algorithms__discretize/rocq/solution_spec.c",
+      "groundtruth_annotated": "groundtruth/verdict/Algorithms__discretize/rocq/solution_annotated.c"
+    },
+    {
+      "case_id": "Codeforces__examples_shard00__P087_1513F_swapping_problem",
+      "origin_case": "Codeforces/examples_shard00/P087_1513F_swapping_problem",
+      "category": "codeforces_multi_func",
+      "source_file": "dataset/verdict/Codeforces__examples_shard00__P087_1513F_swapping_problem/rocq/solution.c",
+      "spec_lib": "dataset/verdict/Codeforces__examples_shard00__P087_1513F_swapping_problem/rocq/spec_lib.v",
+      "entry_functions": [
+        "solver"
+      ],
+      "function_count": 3,
+      "functions": [
+        "cmp",
+        "overlap",
+        "solver"
+      ],
+      "call_graph": {
+        "cmp": [],
+        "overlap": [],
+        "solver": [
+          "overlap"
+        ]
+      },
+      "groundtruth_dir": "groundtruth/verdict/Codeforces__examples_shard00__P087_1513F_swapping_problem",
+      "groundtruth_spec": "groundtruth/verdict/Codeforces__examples_shard00__P087_1513F_swapping_problem/rocq/solution_spec.c",
+      "groundtruth_annotated": "groundtruth/verdict/Codeforces__examples_shard00__P087_1513F_swapping_problem/rocq/solution_annotated.c"
+    },
+    {
+      "case_id": "Codeforces__examples_shard01__P081_432E_square_tiling",
+      "origin_case": "Codeforces/examples_shard01/P081_432E_square_tiling",
+      "category": "codeforces_multi_func",
+      "source_file": "dataset/verdict/Codeforces__examples_shard01__P081_432E_square_tiling/rocq/solution.c",
+      "spec_lib": "dataset/verdict/Codeforces__examples_shard01__P081_432E_square_tiling/rocq/spec_lib.v",
+      "entry_functions": [
+        "solver"
+      ],
+      "function_count": 4,
+      "functions": [
+        "conflicts",
+        "cell_colour",
+        "can_place",
+        "solver"
+      ],
+      "call_graph": {
+        "conflicts": [],
+        "cell_colour": [
+          "conflicts"
+        ],
+        "can_place": [],
+        "solver": [
+          "can_place",
+          "cell_colour"
+        ]
+      },
+      "groundtruth_dir": "groundtruth/verdict/Codeforces__examples_shard01__P081_432E_square_tiling",
+      "groundtruth_spec": "groundtruth/verdict/Codeforces__examples_shard01__P081_432E_square_tiling/rocq/solution_spec.c",
+      "groundtruth_annotated": "groundtruth/verdict/Codeforces__examples_shard01__P081_432E_square_tiling/rocq/solution_annotated.c"
+    },
+    {
+      "case_id": "Codeforces__examples_shard01__P085_498D_traffic_jams_in_the_land",
+      "origin_case": "Codeforces/examples_shard01/P085_498D_traffic_jams_in_the_land",
+      "category": "codeforces_multi_func",
+      "source_file": "dataset/verdict/Codeforces__examples_shard01__P085_498D_traffic_jams_in_the_land/rocq/solution.c",
+      "spec_lib": "dataset/verdict/Codeforces__examples_shard01__P085_498D_traffic_jams_in_the_land/rocq/spec_lib.v",
+      "entry_functions": [
+        "solver"
+      ],
+      "function_count": 5,
+      "functions": [
+        "pull",
+        "build",
+        "update",
+        "query",
+        "solver"
+      ],
+      "call_graph": {
+        "pull": [],
+        "build": [
+          "pull"
+        ],
+        "update": [
+          "pull"
+        ],
+        "query": [],
+        "solver": [
+          "build",
+          "query",
+          "update"
+        ]
+      },
+      "groundtruth_dir": "groundtruth/verdict/Codeforces__examples_shard01__P085_498D_traffic_jams_in_the_land",
+      "groundtruth_spec": "groundtruth/verdict/Codeforces__examples_shard01__P085_498D_traffic_jams_in_the_land/rocq/solution_spec.c",
+      "groundtruth_annotated": "groundtruth/verdict/Codeforces__examples_shard01__P085_498D_traffic_jams_in_the_land/rocq/solution_annotated.c"
+    },
+    {
+      "case_id": "Codeforces__examples_shard01__P090_1027G_x_mouse_in_the_campus",
+      "origin_case": "Codeforces/examples_shard01/P090_1027G_x_mouse_in_the_campus",
+      "category": "codeforces_multi_func",
+      "source_file": "dataset/verdict/Codeforces__examples_shard01__P090_1027G_x_mouse_in_the_campus/rocq/solution.c",
+      "spec_lib": "dataset/verdict/Codeforces__examples_shard01__P090_1027G_x_mouse_in_the_campus/rocq/spec_lib.v",
+      "entry_functions": [
+        "solver"
+      ],
+      "function_count": 6,
+      "functions": [
+        "mulmod",
+        "powmod",
+        "gcd_",
+        "order",
+        "walk",
+        "solver"
+      ],
+      "call_graph": {
+        "mulmod": [],
+        "powmod": [
+          "mulmod"
+        ],
+        "gcd_": [],
+        "order": [
+          "powmod"
+        ],
+        "walk": [
+          "gcd_",
+          "order"
+        ],
+        "solver": [
+          "walk"
+        ]
+      },
+      "groundtruth_dir": "groundtruth/verdict/Codeforces__examples_shard01__P090_1027G_x_mouse_in_the_campus",
+      "groundtruth_spec": "groundtruth/verdict/Codeforces__examples_shard01__P090_1027G_x_mouse_in_the_campus/rocq/solution_spec.c",
+      "groundtruth_annotated": "groundtruth/verdict/Codeforces__examples_shard01__P090_1027G_x_mouse_in_the_campus/rocq/solution_annotated.c"
+    }
+  ]
+}

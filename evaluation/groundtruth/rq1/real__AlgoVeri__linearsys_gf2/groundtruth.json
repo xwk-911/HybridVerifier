@@ -1,0 +1,16 @@
+{
+  "case_id": "real__AlgoVeri__linearsys_gf2",
+  "source_subset": "real_first_export",
+  "origin_case": "AlgoVeri/linearsys_gf2",
+  "first_export": "call-0003",
+  "bugs": [
+    {
+      "target_function": "algoveri_linearsys_gf2",
+      "clause": "Ensure",
+      "category": "memory_ownership",
+      "description": "Return goals quantify over unlinked current array pointers and entry pointers, failing to return ownership at entry addresses.",
+      "failing_vc": "algoveri_linearsys_gf2_return_wit_1 and _2",
+      "rocq_evidence": "Both return goals quantify over unlinked current pointers/dimensions and the entry values of Ensure. Arrays owned through the current pointers alone cannot return ownership at arbitrary distinct entry pointers. The blind writer diagnosed this at proof.jsonl line 34. No authored .v changes in call-0005 inputs."
+    }
+  ]
+}

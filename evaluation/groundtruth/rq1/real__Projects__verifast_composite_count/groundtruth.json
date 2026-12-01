@@ -1,0 +1,16 @@
+{
+  "case_id": "real__Projects__verifast_composite_count",
+  "source_subset": "real_first_export",
+  "origin_case": "Projects/verifast_composite_count",
+  "first_export": "call-0004",
+  "bugs": [
+    {
+      "target_function": "subtree_get_count",
+      "clause": "Ensure",
+      "category": "pure_logic",
+      "description": "Helper return contract mismatches count/tree relation on a 1-node tree.",
+      "failing_vc": "subtree_get_count_return_wit_2",
+      "rocq_evidence": "Let t be a one-node tree whose allocated node address is nonzero, both children empty, count one, and let node_pre=0. The unfolded current node fields satisfy the antecedent. The postcondition requires a nonempty Subtree at address zero."
+    }
+  ]
+}

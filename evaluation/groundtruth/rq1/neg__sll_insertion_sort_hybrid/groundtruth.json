@@ -1,0 +1,5 @@
+{
+  "case_id": "neg__sll_insertion_sort_hybrid",
+  "source_subset": "clean_hybrid_negative",
+  "bugs": []
+}

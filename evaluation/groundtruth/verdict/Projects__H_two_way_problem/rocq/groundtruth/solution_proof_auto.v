@@ -1,0 +1,234 @@
+(* Complete native-field aliases; proofs remain in the case-local modules. *)
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_partial.p1.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_partial.p10.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_partial.p11.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_partial.p12.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_partial.p13.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_partial.p14.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_partial.p15.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_partial.p16.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_partial.p17.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_partial.p18.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_partial.p19.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_partial.p2.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_partial.p20.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_partial.p20_pure.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_partial.p21.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_partial.p21_pure.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_partial.p22.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_partial.p23.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_partial.p24.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_partial.p25.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_partial.p26.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_partial.p27.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_partial.p28.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_partial.p29.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_partial.p3.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_partial.p30.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_partial.p31.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_partial.p32.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_partial.p33.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_partial.p4.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_partial.p5.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_partial.p6.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_partial.p7.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_partial.p8.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_partial.p9.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s1.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s10.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s11.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s12.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s13.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s14.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s15.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s16.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s17.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s18.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s19.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s2.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s20.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s21.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s22.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s23.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s24.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s25.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s26.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s27.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s28.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s29.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s3.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s30.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s31.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s32.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s33.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s34.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s35.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s36.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s37.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s38.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s39.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s4.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s40.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s41.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s42.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s43.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s44.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s45.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s46.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s47.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s48.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s49.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s5.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s50.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s51.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s52.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s53.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s54.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s55.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s56.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s57.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s58.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s59.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s6.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s60.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s61.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s62.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s63.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s64.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s65.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s66.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s67.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s68.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s69.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s7.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s70.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s71.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s72.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s73.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s74.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s75.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s76.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s77.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s78.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s79.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s8.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s80.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s81.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_safety.s9.
+From PVbench.Projects.H_two_way_problem.rocq Require Export period_model.
+Definition proof_of_twoway_strstr_safety_wit_1 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s1.proof_of_twoway_strstr_safety_wit_1.
+Definition proof_of_twoway_strstr_safety_wit_2 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s2.proof_of_twoway_strstr_safety_wit_2.
+Definition proof_of_twoway_strstr_safety_wit_3 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s3.proof_of_twoway_strstr_safety_wit_3.
+Definition proof_of_twoway_strstr_safety_wit_4 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s4.proof_of_twoway_strstr_safety_wit_4.
+Definition proof_of_twoway_strstr_safety_wit_5 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s5.proof_of_twoway_strstr_safety_wit_5.
+Definition proof_of_twoway_strstr_safety_wit_6 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s6.proof_of_twoway_strstr_safety_wit_6.
+Definition proof_of_twoway_strstr_safety_wit_7 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s7.proof_of_twoway_strstr_safety_wit_7.
+Definition proof_of_twoway_strstr_safety_wit_8 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s8.proof_of_twoway_strstr_safety_wit_8.
+Definition proof_of_twoway_strstr_safety_wit_9 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s9.proof_of_twoway_strstr_safety_wit_9.
+Definition proof_of_twoway_strstr_safety_wit_10 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s10.proof_of_twoway_strstr_safety_wit_10.
+Definition proof_of_twoway_strstr_safety_wit_11 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s11.proof_of_twoway_strstr_safety_wit_11.
+Definition proof_of_twoway_strstr_safety_wit_12 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s12.proof_of_twoway_strstr_safety_wit_12.
+Definition proof_of_twoway_strstr_safety_wit_13 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s13.proof_of_twoway_strstr_safety_wit_13.
+Definition proof_of_twoway_strstr_safety_wit_14 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s14.proof_of_twoway_strstr_safety_wit_14.
+Definition proof_of_twoway_strstr_safety_wit_15 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s15.proof_of_twoway_strstr_safety_wit_15.
+Definition proof_of_twoway_strstr_safety_wit_16 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s16.proof_of_twoway_strstr_safety_wit_16.
+Definition proof_of_twoway_strstr_safety_wit_17 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s17.proof_of_twoway_strstr_safety_wit_17.
+Definition proof_of_twoway_strstr_safety_wit_18 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s18.proof_of_twoway_strstr_safety_wit_18.
+Definition proof_of_twoway_strstr_safety_wit_19 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s19.proof_of_twoway_strstr_safety_wit_19.
+Definition proof_of_twoway_strstr_safety_wit_20 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s20.proof_of_twoway_strstr_safety_wit_20.
+Definition proof_of_twoway_strstr_safety_wit_21 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s21.proof_of_twoway_strstr_safety_wit_21.
+Definition proof_of_twoway_strstr_safety_wit_22 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s22.proof_of_twoway_strstr_safety_wit_22.
+Definition proof_of_twoway_strstr_safety_wit_23 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s23.proof_of_twoway_strstr_safety_wit_23.
+Definition proof_of_twoway_strstr_safety_wit_24 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s24.proof_of_twoway_strstr_safety_wit_24.
+Definition proof_of_twoway_strstr_safety_wit_25 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s25.proof_of_twoway_strstr_safety_wit_25.
+Definition proof_of_twoway_strstr_safety_wit_26 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s26.proof_of_twoway_strstr_safety_wit_26.
+Definition proof_of_twoway_strstr_safety_wit_27 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s27.proof_of_twoway_strstr_safety_wit_27.
+Definition proof_of_twoway_strstr_safety_wit_28 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s28.proof_of_twoway_strstr_safety_wit_28.
+Definition proof_of_twoway_strstr_safety_wit_29 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s29.proof_of_twoway_strstr_safety_wit_29.
+Definition proof_of_twoway_strstr_safety_wit_30 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s30.proof_of_twoway_strstr_safety_wit_30.
+Definition proof_of_twoway_strstr_safety_wit_31 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s31.proof_of_twoway_strstr_safety_wit_31.
+Definition proof_of_twoway_strstr_safety_wit_32 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s32.proof_of_twoway_strstr_safety_wit_32.
+Definition proof_of_twoway_strstr_safety_wit_33 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s33.proof_of_twoway_strstr_safety_wit_33.
+Definition proof_of_twoway_strstr_safety_wit_34 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s34.proof_of_twoway_strstr_safety_wit_34.
+Definition proof_of_twoway_strstr_safety_wit_35 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s35.proof_of_twoway_strstr_safety_wit_35.
+Definition proof_of_twoway_strstr_safety_wit_36 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s36.proof_of_twoway_strstr_safety_wit_36.
+Definition proof_of_twoway_strstr_safety_wit_37 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s37.proof_of_twoway_strstr_safety_wit_37.
+Definition proof_of_twoway_strstr_safety_wit_38 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s38.proof_of_twoway_strstr_safety_wit_38.
+Definition proof_of_twoway_strstr_safety_wit_39 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s39.proof_of_twoway_strstr_safety_wit_39.
+Definition proof_of_twoway_strstr_safety_wit_40 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s40.proof_of_twoway_strstr_safety_wit_40.
+Definition proof_of_twoway_strstr_safety_wit_41 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s41.proof_of_twoway_strstr_safety_wit_41.
+Definition proof_of_twoway_strstr_safety_wit_42 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s42.proof_of_twoway_strstr_safety_wit_42.
+Definition proof_of_twoway_strstr_safety_wit_43 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s43.proof_of_twoway_strstr_safety_wit_43.
+Definition proof_of_twoway_strstr_safety_wit_44 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s44.proof_of_twoway_strstr_safety_wit_44.
+Definition proof_of_twoway_strstr_safety_wit_45 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s45.proof_of_twoway_strstr_safety_wit_45.
+Definition proof_of_twoway_strstr_safety_wit_46 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s46.proof_of_twoway_strstr_safety_wit_46.
+Definition proof_of_twoway_strstr_safety_wit_47 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s47.proof_of_twoway_strstr_safety_wit_47.
+Definition proof_of_twoway_strstr_safety_wit_48 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s48.proof_of_twoway_strstr_safety_wit_48.
+Definition proof_of_twoway_strstr_safety_wit_49 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s49.proof_of_twoway_strstr_safety_wit_49.
+Definition proof_of_twoway_strstr_safety_wit_50 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s50.proof_of_twoway_strstr_safety_wit_50.
+Definition proof_of_twoway_strstr_safety_wit_51 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s51.proof_of_twoway_strstr_safety_wit_51.
+Definition proof_of_twoway_strstr_safety_wit_52 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s52.proof_of_twoway_strstr_safety_wit_52.
+Definition proof_of_twoway_strstr_safety_wit_53 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s53.proof_of_twoway_strstr_safety_wit_53.
+Definition proof_of_twoway_strstr_safety_wit_54 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s54.proof_of_twoway_strstr_safety_wit_54.
+Definition proof_of_twoway_strstr_safety_wit_55 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s55.proof_of_twoway_strstr_safety_wit_55.
+Definition proof_of_twoway_strstr_safety_wit_56 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s56.proof_of_twoway_strstr_safety_wit_56.
+Definition proof_of_twoway_strstr_safety_wit_57 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s57.proof_of_twoway_strstr_safety_wit_57.
+Definition proof_of_twoway_strstr_safety_wit_58 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s58.proof_of_twoway_strstr_safety_wit_58.
+Definition proof_of_twoway_strstr_safety_wit_59 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s59.proof_of_twoway_strstr_safety_wit_59.
+Definition proof_of_twoway_strstr_safety_wit_60 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s60.proof_of_twoway_strstr_safety_wit_60.
+Definition proof_of_twoway_strstr_safety_wit_61 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s61.proof_of_twoway_strstr_safety_wit_61.
+Definition proof_of_twoway_strstr_safety_wit_62 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s62.proof_of_twoway_strstr_safety_wit_62.
+Definition proof_of_twoway_strstr_safety_wit_63 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s63.proof_of_twoway_strstr_safety_wit_63.
+Definition proof_of_twoway_strstr_safety_wit_64 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s64.proof_of_twoway_strstr_safety_wit_64.
+Definition proof_of_twoway_strstr_safety_wit_65 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s65.proof_of_twoway_strstr_safety_wit_65.
+Definition proof_of_twoway_strstr_safety_wit_66 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s66.proof_of_twoway_strstr_safety_wit_66.
+Definition proof_of_twoway_strstr_safety_wit_67 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s67.proof_of_twoway_strstr_safety_wit_67.
+Definition proof_of_twoway_strstr_safety_wit_68 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s68.proof_of_twoway_strstr_safety_wit_68.
+Definition proof_of_twoway_strstr_safety_wit_69 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s69.proof_of_twoway_strstr_safety_wit_69.
+Definition proof_of_twoway_strstr_safety_wit_70 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s70.proof_of_twoway_strstr_safety_wit_70.
+Definition proof_of_twoway_strstr_safety_wit_71 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s71.proof_of_twoway_strstr_safety_wit_71.
+Definition proof_of_twoway_strstr_safety_wit_72 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s72.proof_of_twoway_strstr_safety_wit_72.
+Definition proof_of_twoway_strstr_safety_wit_73 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s73.proof_of_twoway_strstr_safety_wit_73.
+Definition proof_of_twoway_strstr_safety_wit_74 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s74.proof_of_twoway_strstr_safety_wit_74.
+Definition proof_of_twoway_strstr_safety_wit_75 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s75.proof_of_twoway_strstr_safety_wit_75.
+Definition proof_of_twoway_strstr_safety_wit_76 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s76.proof_of_twoway_strstr_safety_wit_76.
+Definition proof_of_twoway_strstr_safety_wit_77 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s77.proof_of_twoway_strstr_safety_wit_77.
+Definition proof_of_twoway_strstr_safety_wit_78 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s78.proof_of_twoway_strstr_safety_wit_78.
+Definition proof_of_twoway_strstr_safety_wit_79 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s79.proof_of_twoway_strstr_safety_wit_79.
+Definition proof_of_twoway_strstr_safety_wit_80 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s80.proof_of_twoway_strstr_safety_wit_80.
+Definition proof_of_twoway_strstr_safety_wit_81 := PVbench.Projects.H_two_way_problem.rocq.native_safety.s81.proof_of_twoway_strstr_safety_wit_81.
+Definition proof_of_twoway_strstr_partial_solve_wit_1 := PVbench.Projects.H_two_way_problem.rocq.native_partial.p1.proof_of_twoway_strstr_partial_solve_wit_1.
+Definition proof_of_twoway_strstr_partial_solve_wit_2 := PVbench.Projects.H_two_way_problem.rocq.native_partial.p2.proof_of_twoway_strstr_partial_solve_wit_2.
+Definition proof_of_twoway_strstr_partial_solve_wit_3 := PVbench.Projects.H_two_way_problem.rocq.native_partial.p3.proof_of_twoway_strstr_partial_solve_wit_3.
+Definition proof_of_twoway_strstr_partial_solve_wit_4 := PVbench.Projects.H_two_way_problem.rocq.native_partial.p4.proof_of_twoway_strstr_partial_solve_wit_4.
+Definition proof_of_twoway_strstr_partial_solve_wit_5 := PVbench.Projects.H_two_way_problem.rocq.native_partial.p5.proof_of_twoway_strstr_partial_solve_wit_5.
+Definition proof_of_twoway_strstr_partial_solve_wit_6 := PVbench.Projects.H_two_way_problem.rocq.native_partial.p6.proof_of_twoway_strstr_partial_solve_wit_6.
+Definition proof_of_twoway_strstr_partial_solve_wit_7 := PVbench.Projects.H_two_way_problem.rocq.native_partial.p7.proof_of_twoway_strstr_partial_solve_wit_7.
+Definition proof_of_twoway_strstr_partial_solve_wit_8 := PVbench.Projects.H_two_way_problem.rocq.native_partial.p8.proof_of_twoway_strstr_partial_solve_wit_8.
+Definition proof_of_twoway_strstr_partial_solve_wit_9 := PVbench.Projects.H_two_way_problem.rocq.native_partial.p9.proof_of_twoway_strstr_partial_solve_wit_9.
+Definition proof_of_twoway_strstr_partial_solve_wit_10 := PVbench.Projects.H_two_way_problem.rocq.native_partial.p10.proof_of_twoway_strstr_partial_solve_wit_10.
+Definition proof_of_twoway_strstr_partial_solve_wit_11 := PVbench.Projects.H_two_way_problem.rocq.native_partial.p11.proof_of_twoway_strstr_partial_solve_wit_11.
+Definition proof_of_twoway_strstr_partial_solve_wit_12 := PVbench.Projects.H_two_way_problem.rocq.native_partial.p12.proof_of_twoway_strstr_partial_solve_wit_12.
+Definition proof_of_twoway_strstr_partial_solve_wit_13 := PVbench.Projects.H_two_way_problem.rocq.native_partial.p13.proof_of_twoway_strstr_partial_solve_wit_13.
+Definition proof_of_twoway_strstr_partial_solve_wit_14 := PVbench.Projects.H_two_way_problem.rocq.native_partial.p14.proof_of_twoway_strstr_partial_solve_wit_14.
+Definition proof_of_twoway_strstr_partial_solve_wit_15 := PVbench.Projects.H_two_way_problem.rocq.native_partial.p15.proof_of_twoway_strstr_partial_solve_wit_15.
+Definition proof_of_twoway_strstr_partial_solve_wit_16 := PVbench.Projects.H_two_way_problem.rocq.native_partial.p16.proof_of_twoway_strstr_partial_solve_wit_16.
+Definition proof_of_twoway_strstr_partial_solve_wit_17 := PVbench.Projects.H_two_way_problem.rocq.native_partial.p17.proof_of_twoway_strstr_partial_solve_wit_17.
+Definition proof_of_twoway_strstr_partial_solve_wit_18 := PVbench.Projects.H_two_way_problem.rocq.native_partial.p18.proof_of_twoway_strstr_partial_solve_wit_18.
+Definition proof_of_twoway_strstr_partial_solve_wit_19 := PVbench.Projects.H_two_way_problem.rocq.native_partial.p19.proof_of_twoway_strstr_partial_solve_wit_19.
+Definition proof_of_twoway_strstr_partial_solve_wit_20_pure := PVbench.Projects.H_two_way_problem.rocq.native_partial.p20_pure.proof_of_twoway_strstr_partial_solve_wit_20_pure.
+Definition proof_of_twoway_strstr_partial_solve_wit_20 := PVbench.Projects.H_two_way_problem.rocq.native_partial.p20.proof_of_twoway_strstr_partial_solve_wit_20.
+Definition proof_of_twoway_strstr_partial_solve_wit_21_pure := PVbench.Projects.H_two_way_problem.rocq.native_partial.p21_pure.proof_of_twoway_strstr_partial_solve_wit_21_pure.
+Definition proof_of_twoway_strstr_partial_solve_wit_21 := PVbench.Projects.H_two_way_problem.rocq.native_partial.p21.proof_of_twoway_strstr_partial_solve_wit_21.
+Definition proof_of_twoway_strstr_partial_solve_wit_22 := PVbench.Projects.H_two_way_problem.rocq.native_partial.p22.proof_of_twoway_strstr_partial_solve_wit_22.
+Definition proof_of_twoway_strstr_partial_solve_wit_23 := PVbench.Projects.H_two_way_problem.rocq.native_partial.p23.proof_of_twoway_strstr_partial_solve_wit_23.
+Definition proof_of_twoway_strstr_partial_solve_wit_24 := PVbench.Projects.H_two_way_problem.rocq.native_partial.p24.proof_of_twoway_strstr_partial_solve_wit_24.
+Definition proof_of_twoway_strstr_partial_solve_wit_25 := PVbench.Projects.H_two_way_problem.rocq.native_partial.p25.proof_of_twoway_strstr_partial_solve_wit_25.
+Definition proof_of_twoway_strstr_partial_solve_wit_26 := PVbench.Projects.H_two_way_problem.rocq.native_partial.p26.proof_of_twoway_strstr_partial_solve_wit_26.
+Definition proof_of_twoway_strstr_partial_solve_wit_27 := PVbench.Projects.H_two_way_problem.rocq.native_partial.p27.proof_of_twoway_strstr_partial_solve_wit_27.
+Definition proof_of_twoway_strstr_partial_solve_wit_28 := PVbench.Projects.H_two_way_problem.rocq.native_partial.p28.proof_of_twoway_strstr_partial_solve_wit_28.
+Definition proof_of_twoway_strstr_partial_solve_wit_29 := PVbench.Projects.H_two_way_problem.rocq.native_partial.p29.proof_of_twoway_strstr_partial_solve_wit_29.
+Definition proof_of_twoway_strstr_partial_solve_wit_30 := PVbench.Projects.H_two_way_problem.rocq.native_partial.p30.proof_of_twoway_strstr_partial_solve_wit_30.
+Definition proof_of_twoway_strstr_partial_solve_wit_31 := PVbench.Projects.H_two_way_problem.rocq.native_partial.p31.proof_of_twoway_strstr_partial_solve_wit_31.
+Definition proof_of_twoway_strstr_partial_solve_wit_32 := PVbench.Projects.H_two_way_problem.rocq.native_partial.p32.proof_of_twoway_strstr_partial_solve_wit_32.
+Definition proof_of_twoway_strstr_partial_solve_wit_33 := PVbench.Projects.H_two_way_problem.rocq.native_partial.p33.proof_of_twoway_strstr_partial_solve_wit_33.

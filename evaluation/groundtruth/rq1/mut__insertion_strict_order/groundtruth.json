@@ -1,0 +1,12 @@
+{
+  "case_id": "mut__insertion_strict_order",
+  "source_subset": "controlled_hybrid_mutation",
+  "bugs": [
+    {
+      "target_function": "insertion",
+      "clause": "Ensure",
+      "category": "pure_logic",
+      "description": "Ensure falsely claims strict ordering (<), refuted when inserting duplicate values (e.g., 1 into [1])."
+    }
+  ]
+}

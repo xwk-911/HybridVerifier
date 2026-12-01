@@ -1,0 +1,18 @@
+{
+  "case_id": "mut__motivating_insertion_sort_detach",
+  "source_subset": "controlled_hybrid_mutation",
+  "bugs": [
+    {
+      "target_function": "detach_head",
+      "clause": "Ensure",
+      "category": "memory_ownership",
+      "description": "Detached node fields are bound to existential h instead of __return."
+    },
+    {
+      "target_function": "insertion",
+      "clause": "Ensure",
+      "category": "pure_logic",
+      "description": "Postcondition omits sortedness preservation (increasing(R) => increasing(T))."
+    }
+  ]
+}

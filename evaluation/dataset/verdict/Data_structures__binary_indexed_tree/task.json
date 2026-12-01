@@ -1,0 +1,43 @@
+{
+  "case": "Data_structures/binary_indexed_tree",
+  "entry_functions": [
+    "lowbit",
+    "add",
+    "query"
+  ],
+  "source": "rocq/solution.c",
+  "fixed": [
+    "C tokens",
+    "entry contracts",
+    "external library interfaces",
+    "public mathematical definitions"
+  ],
+  "fixed_contracts": [
+    {
+      "text": "/*@ Require 1 <= x && x <= INT_MAX\n    Ensure\n      __return == FenwickLowbit(x) &&\n      1 <= __return && __return <= x\n */",
+      "function": "lowbit",
+      "role": "entry"
+    },
+    {
+      "text": "/*@ With (a : list Z) (bit_l : list Z)\n    Require\n      1 <= n && 2 * n <= INT_MAX &&\n      1 <= pos && pos <= n &&\n      FenwickRep(a, bit_l, n) &&\n      FenwickIntervalsIntSafe(a, n) &&\n      FenwickIntervalsIntSafe(FenwickAddArray(a, pos, delta), n) &&\n      IntArray::full(bit, n + 1, bit_l)\n    Ensure\n      exists bit_l1,\n        FenwickRep(FenwickAddArray(a, pos, delta), bit_l1, n) &&\n        Znth(0, bit_l1, 0) == Znth(0, bit_l, 0) &&\n        IntArray::full(bit, n + 1, bit_l1)\n */",
+      "function": "add",
+      "role": "entry"
+    },
+    {
+      "text": "/*@ With (a : list Z) (bit_l : list Z) (n : Z)\n    Require\n      1 <= n && n <= INT_MAX &&\n      0 <= pos && pos <= n &&\n      FenwickRep(a, bit_l, n) &&\n      FenwickIntervalsIntSafe(a, n) &&\n      IntArray::full(bit, n + 1, bit_l)\n    Ensure\n      __return == FenwickPrefixSum(a, pos) &&\n      IntArray::full(bit, n + 1, bit_l)\n */",
+      "function": "query",
+      "role": "entry"
+    }
+  ],
+  "public_definitions": [
+    "rocq/spec_lib.v"
+  ],
+  "allowed_later": [
+    "internal annotations",
+    "helper specifications",
+    "new helper definitions"
+  ],
+  "task_specific_strategies": "removed",
+  "pending_mode": "off",
+  "status": "initial_task_only_no_writer_run"
+}

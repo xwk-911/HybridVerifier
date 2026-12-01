@@ -1,0 +1,31 @@
+{
+  "case": "Codeforces/examples_shard01/P085_498D_traffic_jams_in_the_land",
+  "entry_functions": [
+    "solver"
+  ],
+  "source": "rocq/solution.c",
+  "fixed": [
+    "C tokens",
+    "entry contracts",
+    "external library interfaces",
+    "public mathematical definitions"
+  ],
+  "fixed_contracts": [
+    {
+      "text": "/*@ With (periods : list Z) (kinds : list Z) (xs : list Z) (ys : list Z)\n         (queries : list (Z * Z * Z))\n    Require\n      1 <= n && n <= 100000 && n == Zlength(periods) &&\n      1 <= q && q <= 100000 && q == Zlength(kinds) &&\n      Zlength(xs) == q && Zlength(ys) == q && Zlength(queries) == q &&\n      (forall i, (0 <= i && i < n) => (2 <= periods[i] && periods[i] <= 6)) &&\n      (forall i, (0 <= i && i < q) =>\n        Znth(i, queries, pair(pair(0, 0), 0)) ==\n          pair(pair(kinds[i], xs[i]), ys[i])) &&\n      (forall i, (0 <= i && i < q) =>\n        ((kinds[i] == 65 && 1 <= xs[i] && xs[i] < ys[i] && ys[i] <= n + 1) ||\n         (kinds[i] == 67 && 1 <= xs[i] && xs[i] <= n &&\n          2 <= ys[i] && ys[i] <= 6))) &&\n      IntArray::seg(a, 1, n + 1, periods) * CharArray::full(type, q, kinds) *\n      IntArray::full(qx, q, xs) * IntArray::full(qy, q, ys) *\n      IntArray::undef_full(out, q) * IntArray::undef_seg(a_, 1, n + 1) *\n      IntArray2::undef_full(seg, 400020, 60)\n    Ensure\n      exists (answers : list Z) (cells : list (list (option Z))),\n        Spec(periods, queries, answers) &&\n        __return == Zlength(answers) &&\n        Zlength(cells) == 400020 &&\n        (forall i, (0 <= i && i < 400020) =>\n          Zlength(Znth(i, cells, nil)) == 60) &&\n        IntArray::seg(a, 1, n + 1, periods) * CharArray::full(type, q, kinds) *\n        IntArray::full(qx, q, xs) * IntArray::full(qy, q, ys) *\n        IntArray::full(out, __return, answers) *\n        IntArray::undef_seg(out, __return, q) *\n        IntArray::seg_shape(a_, 1, n + 1) *\n        IntArray2::mixed_full(seg, 400020, 60, cells)\n*/",
+      "function": "solver",
+      "role": "entry"
+    }
+  ],
+  "public_definitions": [
+    "rocq/spec_lib.v"
+  ],
+  "allowed_later": [
+    "internal annotations",
+    "helper specifications",
+    "new helper definitions"
+  ],
+  "task_specific_strategies": "removed",
+  "pending_mode": "off",
+  "status": "initial_task_only_no_writer_run"
+}

@@ -1,0 +1,111 @@
+(* Complete native-field aliases; proofs remain in the case-local modules. *)
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e1.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e10.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e11_1.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e11_2.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e11_3.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e11_4.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e12_1.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e12_2.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e13_1.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e13_2.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e14_1.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e14_2.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e15_1.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e15_2.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e15_3.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e16.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e17.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e18_1.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e18_2.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e19_1.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e19_2.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e2.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e20_1.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e20_2.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e20_3.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e20_4.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e21_1.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e21_2.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e22.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e23_1.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e23_2.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e24_1.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e24_2.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e25.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e26.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e27_1.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e27_2.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e27_3.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e27_4.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e27_5.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e3.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e4_1.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e4_2.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e5_1.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e5_2.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e6.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e7.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e8_1.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e8_2.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e8_3.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e8_4.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_e9.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_r1.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_r2.
+Require Export PVbench.Projects.H_two_way_problem.rocq.native_r3.
+Definition proof_of_twoway_strstr_entail_wit_1 := PVbench.Projects.H_two_way_problem.rocq.native_e1.proof_of_twoway_strstr_entail_wit_1.
+Definition proof_of_twoway_strstr_entail_wit_2 := PVbench.Projects.H_two_way_problem.rocq.native_e2.proof_of_twoway_strstr_entail_wit_2.
+Definition proof_of_twoway_strstr_entail_wit_3 := PVbench.Projects.H_two_way_problem.rocq.native_e3.proof_of_twoway_strstr_entail_wit_3.
+Definition proof_of_twoway_strstr_entail_wit_4_1 := PVbench.Projects.H_two_way_problem.rocq.native_e4_1.proof_of_twoway_strstr_entail_wit_4_1.
+Definition proof_of_twoway_strstr_entail_wit_4_2 := PVbench.Projects.H_two_way_problem.rocq.native_e4_2.proof_of_twoway_strstr_entail_wit_4_2.
+Definition proof_of_twoway_strstr_entail_wit_5_1 := PVbench.Projects.H_two_way_problem.rocq.native_e5_1.proof_of_twoway_strstr_entail_wit_5_1.
+Definition proof_of_twoway_strstr_entail_wit_5_2 := PVbench.Projects.H_two_way_problem.rocq.native_e5_2.proof_of_twoway_strstr_entail_wit_5_2.
+Definition proof_of_twoway_strstr_entail_wit_6 := PVbench.Projects.H_two_way_problem.rocq.native_e6.proof_of_twoway_strstr_entail_wit_6.
+Definition proof_of_twoway_strstr_entail_wit_7 := PVbench.Projects.H_two_way_problem.rocq.native_e7.proof_of_twoway_strstr_entail_wit_7.
+Definition proof_of_twoway_strstr_entail_wit_8_1 := PVbench.Projects.H_two_way_problem.rocq.native_e8_1.proof_of_twoway_strstr_entail_wit_8_1.
+Definition proof_of_twoway_strstr_entail_wit_8_2 := PVbench.Projects.H_two_way_problem.rocq.native_e8_2.proof_of_twoway_strstr_entail_wit_8_2.
+Definition proof_of_twoway_strstr_entail_wit_8_3 := PVbench.Projects.H_two_way_problem.rocq.native_e8_3.proof_of_twoway_strstr_entail_wit_8_3.
+Definition proof_of_twoway_strstr_entail_wit_8_4 := PVbench.Projects.H_two_way_problem.rocq.native_e8_4.proof_of_twoway_strstr_entail_wit_8_4.
+Definition proof_of_twoway_strstr_entail_wit_9 := PVbench.Projects.H_two_way_problem.rocq.native_e9.proof_of_twoway_strstr_entail_wit_9.
+Definition proof_of_twoway_strstr_entail_wit_10 := PVbench.Projects.H_two_way_problem.rocq.native_e10.proof_of_twoway_strstr_entail_wit_10.
+Definition proof_of_twoway_strstr_entail_wit_11_1 := PVbench.Projects.H_two_way_problem.rocq.native_e11_1.proof_of_twoway_strstr_entail_wit_11_1.
+Definition proof_of_twoway_strstr_entail_wit_11_2 := PVbench.Projects.H_two_way_problem.rocq.native_e11_2.proof_of_twoway_strstr_entail_wit_11_2.
+Definition proof_of_twoway_strstr_entail_wit_11_3 := PVbench.Projects.H_two_way_problem.rocq.native_e11_3.proof_of_twoway_strstr_entail_wit_11_3.
+Definition proof_of_twoway_strstr_entail_wit_11_4 := PVbench.Projects.H_two_way_problem.rocq.native_e11_4.proof_of_twoway_strstr_entail_wit_11_4.
+Definition proof_of_twoway_strstr_entail_wit_12_1 := PVbench.Projects.H_two_way_problem.rocq.native_e12_1.proof_of_twoway_strstr_entail_wit_12_1.
+Definition proof_of_twoway_strstr_entail_wit_12_2 := PVbench.Projects.H_two_way_problem.rocq.native_e12_2.proof_of_twoway_strstr_entail_wit_12_2.
+Definition proof_of_twoway_strstr_entail_wit_13_1 := PVbench.Projects.H_two_way_problem.rocq.native_e13_1.proof_of_twoway_strstr_entail_wit_13_1.
+Definition proof_of_twoway_strstr_entail_wit_13_2 := PVbench.Projects.H_two_way_problem.rocq.native_e13_2.proof_of_twoway_strstr_entail_wit_13_2.
+Definition proof_of_twoway_strstr_entail_wit_14_1 := PVbench.Projects.H_two_way_problem.rocq.native_e14_1.proof_of_twoway_strstr_entail_wit_14_1.
+Definition proof_of_twoway_strstr_entail_wit_14_2 := PVbench.Projects.H_two_way_problem.rocq.native_e14_2.proof_of_twoway_strstr_entail_wit_14_2.
+Definition proof_of_twoway_strstr_entail_wit_15_1 := PVbench.Projects.H_two_way_problem.rocq.native_e15_1.proof_of_twoway_strstr_entail_wit_15_1.
+Definition proof_of_twoway_strstr_entail_wit_15_2 := PVbench.Projects.H_two_way_problem.rocq.native_e15_2.proof_of_twoway_strstr_entail_wit_15_2.
+Definition proof_of_twoway_strstr_entail_wit_15_3 := PVbench.Projects.H_two_way_problem.rocq.native_e15_3.proof_of_twoway_strstr_entail_wit_15_3.
+Definition proof_of_twoway_strstr_entail_wit_16 := PVbench.Projects.H_two_way_problem.rocq.native_e16.proof_of_twoway_strstr_entail_wit_16.
+Definition proof_of_twoway_strstr_entail_wit_17 := PVbench.Projects.H_two_way_problem.rocq.native_e17.proof_of_twoway_strstr_entail_wit_17.
+Definition proof_of_twoway_strstr_entail_wit_18_1 := PVbench.Projects.H_two_way_problem.rocq.native_e18_1.proof_of_twoway_strstr_entail_wit_18_1.
+Definition proof_of_twoway_strstr_entail_wit_18_2 := PVbench.Projects.H_two_way_problem.rocq.native_e18_2.proof_of_twoway_strstr_entail_wit_18_2.
+Definition proof_of_twoway_strstr_entail_wit_19_1 := PVbench.Projects.H_two_way_problem.rocq.native_e19_1.proof_of_twoway_strstr_entail_wit_19_1.
+Definition proof_of_twoway_strstr_entail_wit_19_2 := PVbench.Projects.H_two_way_problem.rocq.native_e19_2.proof_of_twoway_strstr_entail_wit_19_2.
+Definition proof_of_twoway_strstr_entail_wit_20_1 := PVbench.Projects.H_two_way_problem.rocq.native_e20_1.proof_of_twoway_strstr_entail_wit_20_1.
+Definition proof_of_twoway_strstr_entail_wit_20_2 := PVbench.Projects.H_two_way_problem.rocq.native_e20_2.proof_of_twoway_strstr_entail_wit_20_2.
+Definition proof_of_twoway_strstr_entail_wit_20_3 := PVbench.Projects.H_two_way_problem.rocq.native_e20_3.proof_of_twoway_strstr_entail_wit_20_3.
+Definition proof_of_twoway_strstr_entail_wit_20_4 := PVbench.Projects.H_two_way_problem.rocq.native_e20_4.proof_of_twoway_strstr_entail_wit_20_4.
+Definition proof_of_twoway_strstr_entail_wit_21_1 := PVbench.Projects.H_two_way_problem.rocq.native_e21_1.proof_of_twoway_strstr_entail_wit_21_1.
+Definition proof_of_twoway_strstr_entail_wit_21_2 := PVbench.Projects.H_two_way_problem.rocq.native_e21_2.proof_of_twoway_strstr_entail_wit_21_2.
+Definition proof_of_twoway_strstr_entail_wit_22 := PVbench.Projects.H_two_way_problem.rocq.native_e22.proof_of_twoway_strstr_entail_wit_22.
+Definition proof_of_twoway_strstr_entail_wit_23_1 := PVbench.Projects.H_two_way_problem.rocq.native_e23_1.proof_of_twoway_strstr_entail_wit_23_1.
+Definition proof_of_twoway_strstr_entail_wit_23_2 := PVbench.Projects.H_two_way_problem.rocq.native_e23_2.proof_of_twoway_strstr_entail_wit_23_2.
+Definition proof_of_twoway_strstr_entail_wit_24_1 := PVbench.Projects.H_two_way_problem.rocq.native_e24_1.proof_of_twoway_strstr_entail_wit_24_1.
+Definition proof_of_twoway_strstr_entail_wit_24_2 := PVbench.Projects.H_two_way_problem.rocq.native_e24_2.proof_of_twoway_strstr_entail_wit_24_2.
+Definition proof_of_twoway_strstr_entail_wit_25 := PVbench.Projects.H_two_way_problem.rocq.native_e25.proof_of_twoway_strstr_entail_wit_25.
+Definition proof_of_twoway_strstr_entail_wit_26 := PVbench.Projects.H_two_way_problem.rocq.native_e26.proof_of_twoway_strstr_entail_wit_26.
+Definition proof_of_twoway_strstr_entail_wit_27_1 := PVbench.Projects.H_two_way_problem.rocq.native_e27_1.proof_of_twoway_strstr_entail_wit_27_1.
+Definition proof_of_twoway_strstr_entail_wit_27_2 := PVbench.Projects.H_two_way_problem.rocq.native_e27_2.proof_of_twoway_strstr_entail_wit_27_2.
+Definition proof_of_twoway_strstr_entail_wit_27_3 := PVbench.Projects.H_two_way_problem.rocq.native_e27_3.proof_of_twoway_strstr_entail_wit_27_3.
+Definition proof_of_twoway_strstr_entail_wit_27_4 := PVbench.Projects.H_two_way_problem.rocq.native_e27_4.proof_of_twoway_strstr_entail_wit_27_4.
+Definition proof_of_twoway_strstr_entail_wit_27_5 := PVbench.Projects.H_two_way_problem.rocq.native_e27_5.proof_of_twoway_strstr_entail_wit_27_5.
+Definition proof_of_twoway_strstr_return_wit_1 := PVbench.Projects.H_two_way_problem.rocq.native_r1.proof_of_twoway_strstr_return_wit_1.
+Definition proof_of_twoway_strstr_return_wit_2 := PVbench.Projects.H_two_way_problem.rocq.native_r2.proof_of_twoway_strstr_return_wit_2.
+Definition proof_of_twoway_strstr_return_wit_3 := PVbench.Projects.H_two_way_problem.rocq.native_r3.proof_of_twoway_strstr_return_wit_3.

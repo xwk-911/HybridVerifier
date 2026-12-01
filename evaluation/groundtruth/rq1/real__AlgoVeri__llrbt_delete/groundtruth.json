@@ -1,0 +1,16 @@
+{
+  "case_id": "real__AlgoVeri__llrbt_delete",
+  "source_subset": "real_first_export",
+  "origin_case": "AlgoVeri/llrbt_delete",
+  "first_export": "call-0017",
+  "bugs": [
+    {
+      "target_function": "fixup_rb",
+      "clause": "Assert",
+      "category": "pure_logic",
+      "description": "Pre-rotation Assert omits color/child guard, yielding an inconsistent obligation (1 == 0) on a 2-node black tree.",
+      "failing_vc": "fixup_rb_entail_wit_2_1",
+      "rocq_evidence": "Freeze call-0017. A black root at slot 0 with a black right child at slot 1 makes the VC demand 1=0. The Assert before the rotation forgot its guard. Call-0019 first changed C; call-0020 successfully re-exported. The 38 nonblank lines of vc_helpers.v at the first edit were still present verbatim in the subsequent proof workspace. Zero discarded lines observed at that repair."
+    }
+  ]
+}

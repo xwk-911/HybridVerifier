@@ -1,0 +1,12 @@
+{
+  "case_id": "mut__insertion_missing_return_sll",
+  "source_subset": "controlled_hybrid_mutation",
+  "bugs": [
+    {
+      "target_function": "insertion",
+      "clause": "Ensure",
+      "category": "memory_ownership",
+      "description": "Ensure returns emp instead of returning sll(__return, l0) ownership to caller."
+    }
+  ]
+}

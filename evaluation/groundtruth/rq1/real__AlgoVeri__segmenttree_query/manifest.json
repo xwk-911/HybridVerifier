@@ -1,0 +1,119 @@
+{
+  "id": "segmenttree_query",
+  "source": {
+    "dataset": "AlgoVeri local C adaptation",
+    "problem_id": "segmenttree_query",
+    "upstream_spec_commit": "f08d46801a3af9031747f2c7769cde38f0683fa1",
+    "files": {
+      "segmenttree_query.c": {
+        "path": "algoveri-dafny-verus-lean-c/segmenttree_query/segmenttree_query.c",
+        "sha256": "1531b8cd159bb1d6728dd2bcb3cd0674ad297520e714879eab374ed8471dd98a"
+      },
+      "problem.txt": {
+        "path": "algoveri-dafny-verus-lean-c/segmenttree_query/problem.txt",
+        "sha256": "90d9d4660f1d40f70c396ebf9c55e5046f66bf9ee0c21e61d32a042cd34cc058"
+      },
+      "dafny_spec.dfy": {
+        "path": "algoveri-dafny-verus-lean-c/segmenttree_query/dafny_spec.dfy",
+        "sha256": "4d8865c9ffef9dd4d70ee5164aaaed94d86a45d6bfef8493107acc870661e46f"
+      },
+      "verus_spec.rs": {
+        "path": "algoveri-dafny-verus-lean-c/segmenttree_query/verus_spec.rs",
+        "sha256": "0ba7cc05befee34f649e6f81e35a376e4518ff749ab4c2e2641dafad3eb7b6bd"
+      },
+      "lean_spec.lean": {
+        "path": "algoveri-dafny-verus-lean-c/segmenttree_query/lean_spec.lean",
+        "sha256": "b431253a88ce369eec270623ed324c1fb2e989b4b9b2b73eee4af0cafaaea673"
+      }
+    }
+  },
+  "stratification": {
+    "band": "algorithm_extension",
+    "interactive": false,
+    "multi_test": false
+  },
+  "verification": {
+    "status": "qcp_rocq_reference_verified",
+    "symbolic_execution_passed": true,
+    "rocq_proof_checked": true,
+    "frontend_checked": true,
+    "frontend_evidence": {
+      "path": "evaluation/checks/extension-20261114T084655Z-b0f814f5/result.json",
+      "sha256": "884359d76f1bb077684b702cac309077fbade2bffd2d5501ab4c4e6d0dc7f2d1"
+    },
+    "native_export_evidence": {
+      "path": "evaluation/checks/extension-20261112T205305Z-0af74052/result.json",
+      "sha256": "dff58e90e16e983fcf68c1d22c1488d645e7a0910d9ed4e151483f4efdacb0e8"
+    },
+    "vc_typechecked": true,
+    "vc_typecheck_evidence": {
+      "path": "evaluation/checks/extension-20261112T205305Z-0af74052/result.json",
+      "sha256": "dff58e90e16e983fcf68c1d22c1488d645e7a0910d9ed4e151483f4efdacb0e8"
+    },
+    "proof_evidence": {
+      "path": "evaluation/checks/extension-20261112T205305Z-0af74052/result.json",
+      "sha256": "dff58e90e16e983fcf68c1d22c1488d645e7a0910d9ed4e151483f4efdacb0e8"
+    },
+    "proof_scope": "Every native VC interface field, including safety/automatic fields; no admitted task proofs. QCP source-to-VC translation and framework primitives remain trusted.",
+    "framework_assumptions": [
+      "CNotation.eval_addr_expr",
+      "CNotation.sizeof_alias_type",
+      "CNotation.sizeof_enum_type",
+      "CNotation.sizeof_struct_type",
+      "CNotation.sizeof_union_type",
+      "FunctionalExtensionality.functional_extensionality_dep",
+      "PropExtensionality.propositional_extensionality"
+    ]
+  },
+  "entry_functions": [
+    "algoveri_segmenttree_query"
+  ],
+  "function_count": 4,
+  "body_functions": [
+    "imax",
+    "new_segment_node",
+    "algoveri_segmenttree_build_from_array",
+    "algoveri_segmenttree_query"
+  ],
+  "call_edges": [
+    [
+      "algoveri_segmenttree_build_from_array",
+      "new_segment_node"
+    ],
+    [
+      "algoveri_segmenttree_build_from_array",
+      "algoveri_segmenttree_build_from_array"
+    ],
+    [
+      "algoveri_segmenttree_build_from_array",
+      "imax"
+    ],
+    [
+      "algoveri_segmenttree_query",
+      "algoveri_segmenttree_query"
+    ],
+    [
+      "algoveri_segmenttree_query",
+      "imax"
+    ]
+  ],
+  "specification_mapping": {
+    "upstream": "dafny_spec.dfy: Node.view, Node.is_segment_tree, and query(node,ql,qr).",
+    "input_domain": "Any finite owned valid max segment tree, arbitrary live node IDs, nonnegative local C int values and ql<qr. No construction-history, preorder, balanced-ID or artificial small-length assumption.",
+    "functional_result": "QueryResult gives a dominating and attained nonnegative result on every nonempty intersection; exactly INT_MIN for an empty intersection. query_upstream derives every source postcondition on Low(tree)<=ql<qr<=High(tree).",
+    "semantic_equivalence": "valid_source_equivalence proves both directions between the public recursive Valid predicate and SourceValid with every source structural/max/domain/value-consistency condition. valid_view_unique proves that the finite leaf view is a function of index.",
+    "frame": "All query root and descendant fields are returned unchanged. The array builder returns the full input array and free-pool suffix; older disjoint nodes/storage remain framed.",
+    "implemented_dependencies": "All three additional bodies are fully specified and proved. The builder accepts any nonempty array subinterval with nonnegative values within that subinterval, consumes exactly 2*(high-low)-1 pool nodes, and proves exact leaf correspondence to the input array.",
+    "capacity": "For the builder only, 0<=low<high<=n<=INT_MAX and initial_used+2*(high-low)-1<=cap<=INT_MAX are the actual C array/counter capacity requirements; there is no arbitrary small bound. Query needs no pool/counter/input-array parameters.",
+    "proof_scope": "All 56 native fields, including complete spatial branches, both short-circuit paths, both recursive algorithms, exact max/tightness semantics, every field operation and allocation counter. The QCP source-to-VC translation and framework primitives remain trusted."
+  },
+  "internal_proof_reuse": {
+    "source": "PV-bench-algoveri/benchmarks/AlgoVeri/segmenttree_build/rocq/helper_lib.v",
+    "mode": "The general pool_open and midpoint lemmas are copied into this task and independently recompiled; no prior task contract, proof result or library implementation is assumed.",
+    "lemmas": [
+      "pool_open",
+      "midpoint"
+    ],
+    "sha256": "b7494113a8e489b69fe8d5f169b402602a617d5bfdbe1c77676ff97478dc3b7d"
+  }
+}

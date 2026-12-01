@@ -1,0 +1,103 @@
+{
+  "source": {
+    "dataset": "VST intrusive FIFO with paired integer batch client",
+    "repository": "https://github.com/PrincetonUniversity/VST",
+    "commit": "c082fe210ec501219abe52b9d0f25541d7c97e59",
+    "proof_files": [
+      "progs/verif_queue.v"
+    ],
+    "reference_artifacts": [
+      {
+        "repository": "PrincetonUniversity/VST",
+        "commit": "c082fe210ec501219abe52b9d0f25541d7c97e59",
+        "source_path": "progs/queue.c",
+        "url": "https://raw.githubusercontent.com/PrincetonUniversity/VST/c082fe210ec501219abe52b9d0f25541d7c97e59/progs/queue.c",
+        "local_path": "records/project-reference-sources-20261114/VST/progs/queue.c",
+        "sha256": "4f4209265e96b60beebe391c5b7fdee0a931a2f4217ec3382d407949db91cb70",
+        "bytes": 1241
+      },
+      {
+        "repository": "PrincetonUniversity/VST",
+        "commit": "c082fe210ec501219abe52b9d0f25541d7c97e59",
+        "source_path": "progs/verif_queue.v",
+        "url": "https://raw.githubusercontent.com/PrincetonUniversity/VST/c082fe210ec501219abe52b9d0f25541d7c97e59/progs/verif_queue.v",
+        "local_path": "records/project-reference-sources-20261114/VST/progs/verif_queue.v",
+        "sha256": "cc83e81cb5d3d6e171808ce8e66b8915f6c6d099c3db38ff681a4615139a7fae",
+        "bytes": 16595
+      }
+    ],
+    "local_reference_manifest": "records/project-reference-sources-20261114/manifest.json"
+  },
+  "dry_c_line_range": [
+    80,
+    120
+  ],
+  "verification": {
+    "status": "symbolic_execution_passed_proof_pending",
+    "symbolic_execution_passed": true,
+    "rocq_proof_checked": false,
+    "native_export_evidence": {
+      "path": "evaluation/checks/extension-20261114T104858Z-b6766957/result.json",
+      "sha256": "f87b9929b739237d86b6518a43cb7b978fc74ee8f6a34aace1dc3a7768647cf5"
+    },
+    "vc_typechecked": true,
+    "vc_typecheck_evidence": {
+      "path": "evaluation/checks/extension-20261114T104858Z-b6766957/result.json",
+      "sha256": "f87b9929b739237d86b6518a43cb7b978fc74ee8f6a34aace1dc3a7768647cf5"
+    },
+    "proof_policy": "skip_for_project_tasks"
+  },
+  "adaptations": [
+    "Preserve two payload fields, intrusive enqueue/dequeue, and empty versus nonempty enqueue branches.",
+    "Keep the original stale tail value after the last dequeue; empty disposal does not dereference it.",
+    "Use typed successful-allocation interfaces and add fill/drain/dispose plus an exact two-array client.",
+    "Typed allocation initializes fields; the unused initial next field is overwritten by fifo_put before it is linked.",
+    "The new batch composition is not covered by a claimed upstream implementation proof."
+  ],
+  "environment_assumptions": [
+    "Typed element and FIFO allocations succeed on normal-return executions.",
+    "All four integer buffers are disjoint and have length at most10000.",
+    "The pinned VST source and proof are retained; the VST proof was not replayed."
+  ],
+  "id": "vst_fifo_batch",
+  "entry_functions": [
+    "fifo_batch_client"
+  ],
+  "function_count": 9,
+  "dry_c_lines": 94,
+  "call_edges": [
+    [
+      "fifo_batch_client",
+      "fifo_dispose"
+    ],
+    [
+      "fifo_batch_client",
+      "fifo_drain"
+    ],
+    [
+      "fifo_batch_client",
+      "fifo_fill"
+    ],
+    [
+      "fifo_batch_client",
+      "fifo_new"
+    ],
+    [
+      "fifo_drain",
+      "fifo_empty"
+    ],
+    [
+      "fifo_drain",
+      "fifo_get"
+    ],
+    [
+      "fifo_fill",
+      "fifo_put"
+    ],
+    [
+      "fifo_fill",
+      "make_elem"
+    ]
+  ],
+  "vc_interface_field_count": 51
+}

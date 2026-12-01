@@ -1,0 +1,16 @@
+{
+  "case_id": "real__Projects__vst_fifo_batch",
+  "source_subset": "real_first_export",
+  "origin_case": "Projects/vst_fifo_batch",
+  "first_export": "call-0005",
+  "bugs": [
+    {
+      "target_function": "fifo_fill",
+      "clause": "Inv",
+      "category": "memory_ownership",
+      "description": "Loop invariant drops entry pointer link q == q@pre, so loop exit cannot satisfy postcondition fifo ownership at q@pre.",
+      "failing_vc": "fifo_fill_return_wit_1",
+      "rocq_evidence": "At loop exit the actual q and both arrays are owned and i=n. The postcondition demands fifo_rep q_pre and arrays at first_pre and second_pre. All are unconstrained. Choose distinct disjoint entry pointers and a nonempty concrete FIFO and arrays."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "case": "Algorithms/sll_merge_sort",
+  "entry_functions": [
+    "merge_sort"
+  ],
+  "source": "rocq/solution.c",
+  "fixed": [
+    "C tokens",
+    "entry contracts",
+    "external library interfaces",
+    "public mathematical definitions"
+  ],
+  "fixed_contracts": [
+    {
+      "text": "/*@ With l\n    Require sll(x, l)\n    Ensure exists l0,\n      Permutation(l, l0) && incr(l0) &&\n      sll(__return, l0)\n */",
+      "function": "merge_sort",
+      "role": "entry"
+    }
+  ],
+  "public_definitions": [
+    "rocq/spec_lib.v"
+  ],
+  "allowed_later": [
+    "internal annotations",
+    "helper specifications",
+    "new helper definitions"
+  ],
+  "task_specific_strategies": "removed",
+  "pending_mode": "off",
+  "status": "initial_task_only_no_writer_run"
+}

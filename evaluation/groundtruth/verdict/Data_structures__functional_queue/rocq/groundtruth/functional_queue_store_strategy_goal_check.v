@@ -1,0 +1,5 @@
+From PVbench.Data_structures.functional_queue.rocq.groundtruth Require Import functional_queue_store_strategy_goal functional_queue_store_strategy_proof.
+
+Module functional_queue_store_Strategy_Correctness : functional_queue_store_Strategy_Correct.
+  Include functional_queue_store_strategy_proof.
+End functional_queue_store_Strategy_Correctness.

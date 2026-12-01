@@ -1,0 +1,19 @@
+{
+  "id": "functional_queue",
+  "source": {
+    "dataset": "classical_data_structure",
+    "problem_id": "functional_queue",
+    "title": "Queue from Two Stacks",
+    "tags": [
+      "data structures",
+      "queue",
+      "linked list"
+    ]
+  },
+  "stratification": {
+    "band": "unclassified",
+    "output_mode": "CONSTRUCT",
+    "interactive": false,
+    "multi_test": false
+  }
+}

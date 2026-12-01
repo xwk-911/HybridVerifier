@@ -1,0 +1,5 @@
+{
+  "case_id": "neg__singly_linked_list_hybrid",
+  "source_subset": "clean_hybrid_negative",
+  "bugs": []
+}

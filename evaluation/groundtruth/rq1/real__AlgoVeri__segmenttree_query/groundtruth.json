@@ -1,0 +1,16 @@
+{
+  "case_id": "real__AlgoVeri__segmenttree_query",
+  "source_subset": "real_first_export",
+  "origin_case": "AlgoVeri/segmenttree_query",
+  "first_export": "call-0010",
+  "bugs": [
+    {
+      "target_function": "algoveri_segmenttree_build_from_array",
+      "clause": "Ensure",
+      "category": "memory_ownership",
+      "description": "Build return postcondition requires array ownership at a@pre and nodes@pre without retaining equality to current pointers.",
+      "failing_vc": "algoveri_segmenttree_build_from_array_return_wit_1",
+      "rocq_evidence": "After a successful internal-node build, the result owns arrays at a_pre and nodes_pre even though neither address occurs on the left. An otherwise valid two-leaf tree and distinct entry base pointers refute that entailment."
+    }
+  ]
+}

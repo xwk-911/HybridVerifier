@@ -1,0 +1,31 @@
+{
+  "case": "Algorithms/non_overlapping_intervals",
+  "entry_functions": [
+    "eraseOverlapIntervals"
+  ],
+  "source": "rocq/solution.c",
+  "fixed": [
+    "C tokens",
+    "entry contracts",
+    "external library interfaces",
+    "public mathematical definitions"
+  ],
+  "fixed_contracts": [
+    {
+      "text": "/*@ With st_l ed_l ps\n    Require\n      0 <= intervalsSize && intervalsSize <= 1000 &&\n      PairIntervals(st_l, ed_l, ps) &&\n      Forall(Z::le(-10000), st_l) &&\n      Forall2(Z::lt, st_l, ed_l) &&\n      Forall(Z::ge(10000), ed_l) &&\n      IntArray::full(st, intervalsSize, st_l) *\n      IntArray::full(ed, intervalsSize, ed_l)\n    Ensure\n      MinimumRemovals(ps, __return) &&\n      exists st1 ed1,\n        IntArray::full(st, intervalsSize, st1) *\n        IntArray::full(ed, intervalsSize, ed1)\n*/",
+      "function": "eraseOverlapIntervals",
+      "role": "entry"
+    }
+  ],
+  "public_definitions": [
+    "rocq/spec_lib.v"
+  ],
+  "allowed_later": [
+    "internal annotations",
+    "helper specifications",
+    "new helper definitions"
+  ],
+  "task_specific_strategies": "removed",
+  "pending_mode": "off",
+  "status": "initial_task_only_no_writer_run"
+}

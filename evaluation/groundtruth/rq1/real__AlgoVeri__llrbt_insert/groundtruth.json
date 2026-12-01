@@ -1,0 +1,16 @@
+{
+  "case_id": "real__AlgoVeri__llrbt_insert",
+  "source_subset": "real_first_export",
+  "origin_case": "AlgoVeri/llrbt_insert",
+  "first_export": "call-0017",
+  "bugs": [
+    {
+      "target_function": "fixup_rb",
+      "clause": "Ensure",
+      "category": "memory_ownership",
+      "description": "fixup_rb return VCs require HeapTree at unconstrained nodes@pre while ownership is only held at current nodes.",
+      "failing_vc": "fixup_rb_return_wit_1",
+      "rocq_evidence": "Take a nonempty tree satisfying the native fixup branch premises; the updated representation is owned at nodes. The conclusion requires HeapTree nodes_pre (Fixup t); nodes_pre is unconstrained and may be disjoint. This occurs in three fixup return VCs."
+    }
+  ]
+}

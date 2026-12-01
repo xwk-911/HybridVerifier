@@ -1,0 +1,105 @@
+{
+  "id": "edmond_karp",
+  "source": {
+    "dataset": "AlgoVeri local C adaptation",
+    "problem_id": "edmond_karp",
+    "upstream_spec_commit": "f08d46801a3af9031747f2c7769cde38f0683fa1",
+    "files": {
+      "edmond_karp.c": {
+        "path": "algoveri-dafny-verus-lean-c/edmond_karp/edmond_karp.c",
+        "sha256": "0725c64e6de54a24b9a60de57c94043ae0480e741ea40680d825dac0e4079cc6"
+      },
+      "problem.txt": {
+        "path": "algoveri-dafny-verus-lean-c/edmond_karp/problem.txt",
+        "sha256": "5a4a32ef1f14ed370049a69f33fc5972b7571cf37e6b103639c907ebc2e3a65d"
+      },
+      "dafny_spec.dfy": {
+        "path": "algoveri-dafny-verus-lean-c/edmond_karp/dafny_spec.dfy",
+        "sha256": "260d34301a06fcf70615a7ad14a7a592504c8daa132411e9131c9c45f1605ccb"
+      },
+      "verus_spec.rs": {
+        "path": "algoveri-dafny-verus-lean-c/edmond_karp/verus_spec.rs",
+        "sha256": "15075703b18c0af85fa16ca3eb715b1ff947c6ac53ad4bca5f10f8736e5a1935"
+      },
+      "lean_spec.lean": {
+        "path": "algoveri-dafny-verus-lean-c/edmond_karp/lean_spec.lean",
+        "sha256": "b0806fd9e5395cdc5c320e0750a09f0b4fd24a4976aa2e166a569468a2cea6ca"
+      }
+    }
+  },
+  "stratification": {
+    "band": "algorithm_extension",
+    "interactive": false,
+    "multi_test": false
+  },
+  "verification": {
+    "status": "qcp_rocq_reference_verified",
+    "symbolic_execution_passed": true,
+    "rocq_proof_checked": true,
+    "frontend_checked": true,
+    "frontend_evidence": {
+      "path": "evaluation/checks/extension-20261114T084655Z-b0f814f5/result.json",
+      "sha256": "884359d76f1bb077684b702cac309077fbade2bffd2d5501ab4c4e6d0dc7f2d1"
+    },
+    "vc_typechecked": true,
+    "native_export_evidence": {
+      "path": "evaluation/checks/extension-20261114T215235Z-1b233a93/result.json",
+      "sha256": "2c91d46ece4c72d4065ef7407c38baab4fcf70bd88a44743e0db9f917c890a53"
+    },
+    "vc_typecheck_evidence": {
+      "path": "evaluation/checks/extension-20261114T215235Z-1b233a93/result.json",
+      "sha256": "2c91d46ece4c72d4065ef7407c38baab4fcf70bd88a44743e0db9f917c890a53"
+    },
+    "reference_progress": {
+      "phase": "complete_native_reference",
+      "closed_component_lemmas": 146,
+      "closed_independent_audit_theorems": 3,
+      "total_native_fields": 122,
+      "proved_native_fields": 122,
+      "remaining_native_fields": 0,
+      "proved_safety_fields": 41,
+      "finite_c_calls": 130356,
+      "original_c_unchanged": true,
+      "native_implementation_proof_checked": true,
+      "complete_reference": true,
+      "model_components_evidence": {
+        "path": "evaluation/checks/edmond-karp-reference-20261114/model.json",
+        "sha256": "672a55d278909776a2bf29d13035dfcff865eb18fa9eaeffb32b5f8000056a8a"
+      },
+      "finite_evidence": {
+        "path": "evaluation/checks/edmond-karp-reference-20261114/finite.json",
+        "sha256": "cfcdb9c0b99b41109444ec0920e2a217b6181775b7933460e3d4d943e5ebf978"
+      },
+      "partial_native_evidence": {
+        "path": "evaluation/checks/edmond-karp-reference-20261114/partial.json",
+        "sha256": "543294a3b355226471e4cdbbeeacedba77aacf25063827cbf56e6221e0c3b9a2"
+      },
+      "public_evidence": {
+        "path": "evaluation/checks/edmond-karp-reference-20261114/public.json",
+        "sha256": "885f8a2730ac0e1614a260f9ffe4603c4fce7985205523e8daf03c1317b80bbe"
+      },
+      "annotation_generator": {
+        "path": "evaluation/maintenance/annotate_edmond_karp.py",
+        "sha256": "1c7a10753ad0cf985319c07a88e790786ae036598e1e4ee135da2a3183264984"
+      },
+      "reference_binder": {
+        "path": "evaluation/maintenance/bind_edmond_karp_reference.py",
+        "sha256": "1fc55269f2bc165f28344ce812720c1bd660b19d62682dc028adbffb1de28d76"
+      },
+      "next_required": null,
+      "full_evidence": {
+        "path": "evaluation/checks/edmond-karp-reference-20261114/current-audit.json",
+        "sha256": "cd5e6e239c5840eae4abedc0b83c84f2287f180092b64baa35beecc3273fea03"
+      }
+    },
+    "proof_evidence": {
+      "path": "evaluation/checks/extension-20261114T215235Z-1b233a93/result.json",
+      "sha256": "2c91d46ece4c72d4065ef7407c38baab4fcf70bd88a44743e0db9f917c890a53"
+    }
+  },
+  "entry_functions": [
+    "algoveri_edmond_karp"
+  ],
+  "function_count": 1,
+  "vc_interface_field_count": 122
+}

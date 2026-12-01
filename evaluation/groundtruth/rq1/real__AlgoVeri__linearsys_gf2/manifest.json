@@ -1,0 +1,83 @@
+{
+  "id": "linearsys_gf2",
+  "source": {
+    "dataset": "AlgoVeri local C adaptation",
+    "problem_id": "linearsys_gf2",
+    "upstream_spec_commit": "f08d46801a3af9031747f2c7769cde38f0683fa1",
+    "files": {
+      "linearsys_gf2.c": {
+        "path": "algoveri-dafny-verus-lean-c/linearsys_gf2/linearsys_gf2.c",
+        "sha256": "7b6938a40721eed5e220c7016e1393c4787de070d6eff83678f1e9d42ac65498"
+      },
+      "problem.txt": {
+        "path": "algoveri-dafny-verus-lean-c/linearsys_gf2/problem.txt",
+        "sha256": "128c99ff02b392eed83fde39a1d60d8732fc4a2871881ace69405d35d242d118"
+      },
+      "dafny_spec.dfy": {
+        "path": "algoveri-dafny-verus-lean-c/linearsys_gf2/dafny_spec.dfy",
+        "sha256": "ea76806b239d3f70fd11f554654391864d3103163ce84a7baabc51488a496ddb"
+      },
+      "verus_spec.rs": {
+        "path": "algoveri-dafny-verus-lean-c/linearsys_gf2/verus_spec.rs",
+        "sha256": "21ed3cb010cc255df3e3fc31cd0da4484e21f46bc7cedd06dfb956519f5acac1"
+      },
+      "lean_spec.lean": {
+        "path": "algoveri-dafny-verus-lean-c/linearsys_gf2/lean_spec.lean",
+        "sha256": "7d0b993a18b7905bea069bf41d4669a75fb4f84979bbc528748dd4264e002e0b"
+      }
+    }
+  },
+  "stratification": {
+    "band": "algorithm_extension",
+    "interactive": false,
+    "multi_test": false
+  },
+  "verification": {
+    "status": "qcp_rocq_reference_verified",
+    "symbolic_execution_passed": true,
+    "rocq_proof_checked": true,
+    "native_export_evidence": {
+      "path": "evaluation/checks/extension-20261113T051344Z-dd3b43b6/result.json",
+      "sha256": "3051ad79350161db47f4141b33e38a19a1a79e44735c2a0e74a5e8f80421a1ce"
+    },
+    "vc_typechecked": true,
+    "vc_typecheck_evidence": {
+      "path": "evaluation/checks/extension-20261113T051344Z-dd3b43b6/result.json",
+      "sha256": "3051ad79350161db47f4141b33e38a19a1a79e44735c2a0e74a5e8f80421a1ce"
+    },
+    "proof_evidence": {
+      "path": "evaluation/checks/extension-20261113T051344Z-dd3b43b6/result.json",
+      "sha256": "3051ad79350161db47f4141b33e38a19a1a79e44735c2a0e74a5e8f80421a1ce"
+    },
+    "proof_scope": "Every native VC interface field, including safety/automatic fields; no admitted task proofs. QCP source-to-VC translation and framework primitives remain trusted.",
+    "framework_assumptions": [
+      "CNotation.eval_addr_expr",
+      "CNotation.sizeof_alias_type",
+      "CNotation.sizeof_enum_type",
+      "CNotation.sizeof_struct_type",
+      "CNotation.sizeof_union_type",
+      "FunctionalExtensionality.functional_extensionality_dep"
+    ],
+    "frontend_checked": true,
+    "frontend_evidence": {
+      "path": "evaluation/checks/extension-20261114T084655Z-b0f814f5/result.json",
+      "sha256": "884359d76f1bb077684b702cac309077fbade2bffd2d5501ab4c4e6d0dc7f2d1"
+    }
+  },
+  "entry_functions": [
+    "algoveri_linearsys_gf2"
+  ],
+  "normalization": {
+    "kind": "compound_statement_for_proof_annotations",
+    "source_sha256": "7b6938a40721eed5e220c7016e1393c4787de070d6eff83678f1e9d42ac65498",
+    "adapted_sha256": "d1c200fee6c32b6773cfd79e8591bf5d17ba15cff5eb41f6370f8533b795c438",
+    "patch": "normalization.patch",
+    "scope": "Wrap the existing pivot search, elimination row scan, XOR assignment and output pivot search bodies in compound statements for logical address assertions. No C expression, guard, declaration, call or evaluation order changes.",
+    "side_conditions": "Each added block encloses exactly the original single statement and introduces no declarations or labels. Existing break and continue statements still target the same loops; all source-domain binary matrices remain allowed.",
+    "validation": "Complete current-source QCP export and all 120 native VC proofs, independent fresh module check, 114 closed mathematical theorems, zero-fuzz patch replay, frozen public parse, and 39552 finite source-domain C comparisons passed."
+  },
+  "reference_audit": {
+    "path": "evaluation/checks/gf2-reference-20261113/reference-audit.json",
+    "sha256": "37203acba1eada2946e10f880f1495a46eefc4117127b8dbba80c1de0e2e82f8"
+  }
+}

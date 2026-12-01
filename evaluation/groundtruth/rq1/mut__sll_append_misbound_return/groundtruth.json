@@ -1,0 +1,12 @@
+{
+  "case_id": "mut__sll_append_misbound_return",
+  "source_subset": "controlled_hybrid_mutation",
+  "bugs": [
+    {
+      "target_function": "append",
+      "clause": "Ensure",
+      "category": "memory_ownership",
+      "description": "Ensure binds returned list ownership to fresh existential h instead of __return."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "case_id": "real__Algorithms__kosaraju",
+  "source_subset": "real_first_export",
+  "origin_case": "Algorithms/kosaraju",
+  "first_export": "call-0014",
+  "bugs": [
+    {
+      "target_function": "kosaraju",
+      "clause": "Inv",
+      "category": "pure_logic",
+      "description": "Invariant allows visited record from one vertex ordering to be reused for a different ordering (4-vertex counterexample).",
+      "failing_vc": "kosaraju_entail_wit_9_2_split_goal_1",
+      "rocq_evidence": "Four vertices with edges 0↔1. At k=2 orders [0,2,1,3] and [0,3,1,2] agree on root 1 and admit distinct valid prefixes. The fresh order requires visiting 3, but the old marks cover 0,1,2. See witnesses/kosaraju/skip-result.json. Origin independently retained the witnesses using Given at its second export. External DFS assumptions are documented separately."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "case": "Data_structures/sll_queue",
+  "entry_functions": [
+    "enqueue",
+    "dequeue",
+    "init_empty_queue"
+  ],
+  "source": "rocq/solution.c",
+  "fixed": [
+    "C tokens",
+    "entry contracts",
+    "external library interfaces",
+    "public mathematical definitions"
+  ],
+  "fixed_contracts": [
+    {
+      "text": "/*@ With l\n    Require store_queue(q, l)\n    Ensure store_queue(q, app(l, cons(x, nil)))\n */",
+      "function": "enqueue",
+      "role": "entry"
+    },
+    {
+      "text": "/*@ With x l\n    Require store_queue(q, cons(x, l))\n    Ensure __return == x && store_queue(q, l)\n */",
+      "function": "dequeue",
+      "role": "entry"
+    },
+    {
+      "text": "/*@ Require emp\n    Ensure store_queue(__return, nil)\n */",
+      "function": "init_empty_queue",
+      "role": "entry"
+    }
+  ],
+  "public_definitions": [
+    "rocq/spec_lib.v"
+  ],
+  "allowed_later": [
+    "internal annotations",
+    "helper specifications",
+    "new helper definitions"
+  ],
+  "task_specific_strategies": "removed",
+  "pending_mode": "off",
+  "status": "initial_task_only_no_writer_run"
+}

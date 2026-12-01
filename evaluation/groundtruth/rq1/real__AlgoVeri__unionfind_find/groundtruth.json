@@ -1,0 +1,16 @@
+{
+  "case_id": "real__AlgoVeri__unionfind_find",
+  "source_subset": "real_first_export",
+  "origin_case": "AlgoVeri/unionfind_find",
+  "first_export": "call-0002",
+  "bugs": [
+    {
+      "target_function": "algoveri_unionfind_find",
+      "clause": "Inv",
+      "category": "pure_logic",
+      "description": "Invariant drops n == n@pre and allows negative n@pre = -1 on a 1-element forest.",
+      "failing_vc": "algoveri_unionfind_find_return_wit_1",
+      "rocq_evidence": "Take the one-element forest pp=current=rr=[0], i=i_pre=root=0, n=1, and n_pre=-1. The antecedent holds on an allocated one-cell parent array; the conclusion requires a list of negative length."
+    }
+  ]
+}

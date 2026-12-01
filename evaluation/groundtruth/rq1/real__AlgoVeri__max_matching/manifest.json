@@ -1,0 +1,105 @@
+{
+  "id": "max_matching",
+  "source": {
+    "dataset": "AlgoVeri local C adaptation",
+    "problem_id": "max_matching",
+    "upstream_spec_commit": "f08d46801a3af9031747f2c7769cde38f0683fa1",
+    "files": {
+      "max_matching.c": {
+        "path": "algoveri-dafny-verus-lean-c/max_matching/max_matching.c",
+        "sha256": "7a4c0d606e4f47194625ff2309672911986269c29f0b868f3f1bb4d74f1776b0"
+      },
+      "problem.txt": {
+        "path": "algoveri-dafny-verus-lean-c/max_matching/problem.txt",
+        "sha256": "fef60504c87295cf2b72923a18e6bebd886719b0510a6d60d1fab91d215bfe60"
+      },
+      "dafny_spec.dfy": {
+        "path": "algoveri-dafny-verus-lean-c/max_matching/dafny_spec.dfy",
+        "sha256": "5183a36ae70fb347580e74cca1bf98d3e680377681bc2a625ac7d7e04ec6557b"
+      },
+      "verus_spec.rs": {
+        "path": "algoveri-dafny-verus-lean-c/max_matching/verus_spec.rs",
+        "sha256": "68dd34088f088eaebe5248b0a6236e927a68ce9e00983690f47b78e6024a19b7"
+      },
+      "lean_spec.lean": {
+        "path": "algoveri-dafny-verus-lean-c/max_matching/lean_spec.lean",
+        "sha256": "d6695c97be4acfb0a3118e02756f4c81da3886f49718a112ed1a41226c2f1894"
+      }
+    }
+  },
+  "stratification": {
+    "band": "algorithm_extension",
+    "interactive": false,
+    "multi_test": false
+  },
+  "verification": {
+    "status": "qcp_rocq_reference_verified",
+    "symbolic_execution_passed": true,
+    "rocq_proof_checked": true,
+    "frontend_checked": true,
+    "frontend_evidence": {
+      "path": "evaluation/checks/extension-20261114T084655Z-b0f814f5/result.json",
+      "sha256": "884359d76f1bb077684b702cac309077fbade2bffd2d5501ab4c4e6d0dc7f2d1"
+    },
+    "reference_progress": {
+      "phase": "complete_native_reference",
+      "closed_component_lemmas": 145,
+      "closed_independent_audit_theorems": 3,
+      "total_native_fields": 137,
+      "proved_native_fields": 137,
+      "remaining_native_fields": 0,
+      "proved_safety_fields": 51,
+      "finite_c_calls": 154976,
+      "original_c_unchanged": true,
+      "native_implementation_proof_checked": true,
+      "complete_reference": true,
+      "model_components_evidence": {
+        "path": "evaluation/checks/max-matching-reference-20261114/model.json",
+        "sha256": "3273968adbef31665ae56526896bbbf2c42dfa3b82d78074204c31aba16c4078"
+      },
+      "finite_evidence": {
+        "path": "evaluation/checks/max-matching-reference-20261114/finite.json",
+        "sha256": "255959e0520b23881b5882458d59e3d71455677fb1d9488c66e111d99d583cf5"
+      },
+      "partial_native_evidence": {
+        "path": "evaluation/checks/max-matching-reference-20261114/partial.json",
+        "sha256": "90b4f76c7f6b1401dfac675531ce0c9149d7ab3402fb64212b75d42862bf4c0b"
+      },
+      "public_evidence": {
+        "path": "evaluation/checks/max-matching-reference-20261114/public.json",
+        "sha256": "270a49d51fdd893a41723534eb4bf55d118f530c458cbf1effcdc76be4ec4316"
+      },
+      "annotation_generator": {
+        "path": "evaluation/maintenance/annotate_max_matching.py",
+        "sha256": "f09032bb5ee842f83d420937677e22fd70840a7a264aee83fa96a9ea1a3c01b2"
+      },
+      "reference_binder": {
+        "path": "evaluation/maintenance/bind_max_matching_reference.py",
+        "sha256": "12076214d24374a5bf9d7fe96eae1cfd6af3b1393406e21b260b817f1936a0d0"
+      },
+      "next_required": null,
+      "full_evidence": {
+        "path": "evaluation/checks/max-matching-reference-20261114/current-audit.json",
+        "sha256": "1adccd2a59d2520baa72a0058d051d1c210ff86c90f3a3e3d01723b4c47e8efc"
+      }
+    },
+    "vc_typechecked": true,
+    "native_export_evidence": {
+      "path": "evaluation/checks/extension-20261114T195347Z-9c448d31/result.json",
+      "sha256": "3525f6f2682595dc24a0a4abd182214e98488158997a1ce2c224b9e6cf5a828f"
+    },
+    "vc_typecheck_evidence": {
+      "path": "evaluation/checks/extension-20261114T195347Z-9c448d31/result.json",
+      "sha256": "3525f6f2682595dc24a0a4abd182214e98488158997a1ce2c224b9e6cf5a828f"
+    },
+    "proof_evidence": {
+      "path": "evaluation/checks/extension-20261114T195347Z-9c448d31/result.json",
+      "sha256": "3525f6f2682595dc24a0a4abd182214e98488158997a1ce2c224b9e6cf5a828f"
+    }
+  },
+  "entry_functions": [
+    "algoveri_max_matching"
+  ],
+  "function_count": 1,
+  "vc_interface_field_count": 137
+}

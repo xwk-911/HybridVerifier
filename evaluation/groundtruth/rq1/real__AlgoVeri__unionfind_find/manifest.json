@@ -1,0 +1,79 @@
+{
+  "id": "unionfind_find",
+  "source": {
+    "dataset": "AlgoVeri local C adaptation",
+    "problem_id": "unionfind_find",
+    "upstream_spec_commit": "f08d46801a3af9031747f2c7769cde38f0683fa1",
+    "files": {
+      "unionfind_find.c": {
+        "path": "algoveri-dafny-verus-lean-c/unionfind_find/unionfind_find.c",
+        "sha256": "5fd0d9b662834607ed941cd9853608c335efd0a90610184baf90fd0cea8fa3b0"
+      },
+      "problem.txt": {
+        "path": "algoveri-dafny-verus-lean-c/unionfind_find/problem.txt",
+        "sha256": "7c4ca287e49ad14ec031926b05dc5a6c41424a6d00c2a586a44b647298bef06f"
+      },
+      "dafny_spec.dfy": {
+        "path": "algoveri-dafny-verus-lean-c/unionfind_find/dafny_spec.dfy",
+        "sha256": "7810e4d737c69be0e82443e78fe7b8616707a6af410c8b9140960ff16fed3851"
+      },
+      "verus_spec.rs": {
+        "path": "algoveri-dafny-verus-lean-c/unionfind_find/verus_spec.rs",
+        "sha256": "fd02fbd32d042d4b60c9bef5183fc1ea2c4a292cf2d5bb5cb3613401316cef23"
+      },
+      "lean_spec.lean": {
+        "path": "algoveri-dafny-verus-lean-c/unionfind_find/lean_spec.lean",
+        "sha256": "55c9b18eeb01f4c71a692182e78747593e20308da96ec85708dcdb02ec10316a"
+      }
+    }
+  },
+  "stratification": {
+    "band": "algorithm_extension",
+    "interactive": false,
+    "multi_test": false
+  },
+  "verification": {
+    "status": "qcp_rocq_reference_verified",
+    "symbolic_execution_passed": true,
+    "rocq_proof_checked": true,
+    "frontend_checked": true,
+    "frontend_evidence": {
+      "path": "evaluation/checks/extension-20261114T084655Z-b0f814f5/result.json",
+      "sha256": "884359d76f1bb077684b702cac309077fbade2bffd2d5501ab4c4e6d0dc7f2d1"
+    },
+    "native_export_evidence": {
+      "path": "evaluation/checks/extension-20261112T192542Z-4880a3d9/result.json",
+      "sha256": "c9dac83c09d409c5996eb5b74d916c1f5aeae8be87c40cb66596b6aa9de36fe6"
+    },
+    "vc_typechecked": true,
+    "vc_typecheck_evidence": {
+      "path": "evaluation/checks/extension-20261112T192542Z-4880a3d9/result.json",
+      "sha256": "c9dac83c09d409c5996eb5b74d916c1f5aeae8be87c40cb66596b6aa9de36fe6"
+    },
+    "proof_evidence": {
+      "path": "evaluation/checks/extension-20261112T192542Z-4880a3d9/result.json",
+      "sha256": "c9dac83c09d409c5996eb5b74d916c1f5aeae8be87c40cb66596b6aa9de36fe6"
+    },
+    "proof_scope": "Every native VC interface field, including safety/automatic fields; no admitted task proofs. QCP source-to-VC translation and framework primitives remain trusted.",
+    "framework_assumptions": [
+      "CNotation.eval_addr_expr",
+      "CNotation.sizeof_alias_type",
+      "CNotation.sizeof_enum_type",
+      "CNotation.sizeof_struct_type",
+      "CNotation.sizeof_union_type",
+      "FunctionalExtensionality.functional_extensionality_dep"
+    ]
+  },
+  "entry_functions": [
+    "algoveri_unionfind_find"
+  ],
+  "specification_mapping": {
+    "upstream": "dafny_spec.dfy: UnionFind.is_valid, guarded spec_find and find with path compression.",
+    "input_bounds": "Input node lies in the nonempty parent array; n<=INT_MAX is the C type range. Parent and abstract unchanged rank sequences satisfy the full original is_valid invariant.",
+    "c_representation": "The C adaptation accepts only the parent array, node and length. The immutable mathematical rank sequence is a ghost parameter, not an additional C allocation or an assumed answer. Valid encodes the original rank conditions and excludes cyclic parent chains exactly as upstream.",
+    "functional_result": "Returned root equals both pre/post exact spec_find(input); output preserves Valid, parent length, immutable ranks and representatives of every original node, not just the searched node.",
+    "semantic_equivalence": "OuterGuard/InnerGuard copy the Dafny recursive guards. UpstreamFind follows that recursion; findfuel_upstream, upstream_find_unique and representative_upstream prove the finite evaluator complete and unique on every valid input.",
+    "compression_proof": "representative_rank proves rank increase to the root; valid_redirect preserves the invariant; redirect_eval transforms every old find derivation under a shortcut; compress_stable proves global representative preservation and stable_trans connects every loop iteration.",
+    "proof_scope": "All 19 native fields, including root traversal, path compression, all parent-array read/write permissions, both loops, exact returned root and global post-state stability; executable C unchanged."
+  }
+}

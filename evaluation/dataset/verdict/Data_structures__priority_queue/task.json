@@ -1,0 +1,49 @@
+{
+  "case": "Data_structures/priority_queue",
+  "entry_functions": [
+    "push",
+    "build",
+    "pop",
+    "heap_sort"
+  ],
+  "source": "rocq/solution.c",
+  "fixed": [
+    "C tokens",
+    "entry contracts",
+    "external library interfaces",
+    "public mathematical definitions"
+  ],
+  "fixed_contracts": [
+    {
+      "text": "/*@ With (S_before : multiset Z)\n    Require\n      n < heap_capacity &&\n      store_heap(heap, S_before, n) *\n      IntArray::undef_seg(heap, n, n + 1)\n    Ensure\n      store_heap(\n        heap, multiset_insert(S_before, x), n + 1\n      )\n */",
+      "function": "push",
+      "role": "entry"
+    },
+    {
+      "text": "/*@ With (input : list Z)\n    Require\n      0 <= n &&\n      n <= heap_capacity &&\n      Zlength(input) == n &&\n      IntArray::full(heap, n, input)\n    Ensure\n      store_heap(heap, list_to_multiset(input), n)\n */",
+      "function": "build",
+      "role": "entry"
+    },
+    {
+      "text": "/*@ With (S_before : multiset Z)\n    Require\n      1 <= n &&\n      store_heap(heap, S_before, n)\n    Ensure\n      __return == multiset_max(S_before) &&\n      multiset_maximum(S_before, __return) &&\n      store_heap(\n        heap,\n        multiset_remove(S_before, multiset_max(S_before)),\n        n - 1\n      ) *\n      IntArray::undef_seg(heap, n - 1, n)\n */",
+      "function": "pop",
+      "role": "entry"
+    },
+    {
+      "text": "/*@ With (input : list Z)\n    Require\n      0 <= n &&\n      n <= heap_capacity &&\n      Zlength(input) == n &&\n      IntArray::full(heap, n, input)\n    Ensure\n      exists output,\n        Zlength(output) == n &&\n        Permutation(input, output) &&\n        increasing(output) &&\n        IntArray::full(heap, n, output)\n */",
+      "function": "heap_sort",
+      "role": "entry"
+    }
+  ],
+  "public_definitions": [
+    "rocq/spec_lib.v"
+  ],
+  "allowed_later": [
+    "internal annotations",
+    "helper specifications",
+    "new helper definitions"
+  ],
+  "task_specific_strategies": "removed",
+  "pending_mode": "off",
+  "status": "initial_task_only_no_writer_run"
+}

@@ -1,0 +1,16 @@
+{
+  "case_id": "real__AlgoVeri__bst_zigzig",
+  "source_subset": "real_first_export",
+  "origin_case": "AlgoVeri/bst_zigzig",
+  "first_export": "call-0003",
+  "bugs": [
+    {
+      "target_function": "rotate_right",
+      "clause": "Ensure",
+      "category": "memory_ownership",
+      "description": "Return goal leaves nodes@pre/root@pre unconstrained relative to current nodes base, making required heap ownership unreachable.",
+      "failing_vc": "rotate_right_return_wit_1",
+      "rocq_evidence": "The native return goal constrains the current nodes base and node indices but never mentions nodes_pre or root_pre in its antecedent. A concrete nonempty tree on allocated nodes satisfies the left side. Choose a disjoint entry base: heap ownership required at the entry base in the conclusion is absent. The related tree-rotation cases share this failure mechanism."
+    }
+  ]
+}

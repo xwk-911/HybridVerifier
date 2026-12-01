@@ -1,0 +1,16 @@
+{
+  "case_id": "real__AlgoVeri__bst_zigzag",
+  "source_subset": "real_first_export",
+  "origin_case": "AlgoVeri/bst_zigzag",
+  "first_export": "call-0003",
+  "bugs": [
+    {
+      "target_function": "rotate_right",
+      "clause": "Ensure",
+      "category": "memory_ownership",
+      "description": "Return postcondition requires HeapTree at nodes@pre/root@pre, but premises only constrain updated nodes without linking nodes == nodes@pre.",
+      "failing_vc": "rotate_right_return_wit_1",
+      "rocq_evidence": "After rotation, the premises own the updated cells at nodes and two concrete valid indices. Set nodes_pre to a disjoint address; neither it nor root_pre occurs in the antecedent. The requested HeapTree at nodes_pre cannot be obtained."
+    }
+  ]
+}

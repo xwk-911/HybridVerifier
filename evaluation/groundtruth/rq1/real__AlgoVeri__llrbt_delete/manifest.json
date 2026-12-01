@@ -1,0 +1,152 @@
+{
+  "id": "llrbt_delete",
+  "source": {
+    "dataset": "AlgoVeri local C adaptation",
+    "problem_id": "llrbt_delete",
+    "upstream_spec_commit": "f08d46801a3af9031747f2c7769cde38f0683fa1",
+    "files": {
+      "llrbt_delete.c": {
+        "path": "algoveri-dafny-verus-lean-c/llrbt_delete/llrbt_delete.c",
+        "sha256": "44be9379a347c3202e0abffc9351988a229c4c37b5a6b398d5bcc48dac38cab8"
+      },
+      "problem.txt": {
+        "path": "algoveri-dafny-verus-lean-c/llrbt_delete/problem.txt",
+        "sha256": "51137c7bd61863d9798db5940a91664c9a4917cd7632c9c2a891a5875bff2701"
+      },
+      "dafny_spec.dfy": {
+        "path": "algoveri-dafny-verus-lean-c/llrbt_delete/dafny_spec.dfy",
+        "sha256": "4b63e38bd54caa3d684a536349a59aad83417c7f42f8647a09cbb6dfe292a56c"
+      },
+      "verus_spec.rs": {
+        "path": "algoveri-dafny-verus-lean-c/llrbt_delete/verus_spec.rs",
+        "sha256": "1fb865a161b48e9b16802b9ee72c1c5f3fa6b4d86ab0912fb21ccf88e0bdab5e"
+      },
+      "lean_spec.lean": {
+        "path": "algoveri-dafny-verus-lean-c/llrbt_delete/lean_spec.lean",
+        "sha256": "ec39c981285f1dbe96d5cdb48d076907a627ca73f5ac96cb68a7a4f28eb92a8b"
+      }
+    }
+  },
+  "stratification": {
+    "band": "algorithm_extension",
+    "interactive": false,
+    "multi_test": false
+  },
+  "verification": {
+    "status": "qcp_rocq_reference_verified",
+    "symbolic_execution_passed": true,
+    "rocq_proof_checked": true,
+    "frontend_checked": true,
+    "frontend_evidence": {
+      "path": "evaluation/checks/extension-20261114T084655Z-b0f814f5/result.json",
+      "sha256": "884359d76f1bb077684b702cac309077fbade2bffd2d5501ab4c4e6d0dc7f2d1"
+    },
+    "native_export_evidence": {
+      "path": "evaluation/checks/extension-20261114T172340Z-0ee264d0/result.json",
+      "sha256": "799677c00ffad89b7f5f5a8449ee021306c7ea420c899ac6f10b58568702c637"
+    },
+    "vc_typechecked": true,
+    "vc_typecheck_evidence": {
+      "path": "evaluation/checks/extension-20261114T172340Z-0ee264d0/result.json",
+      "sha256": "799677c00ffad89b7f5f5a8449ee021306c7ea420c899ac6f10b58568702c637"
+    },
+    "proof_evidence": {
+      "path": "evaluation/checks/extension-20261114T172340Z-0ee264d0/result.json",
+      "sha256": "799677c00ffad89b7f5f5a8449ee021306c7ea420c899ac6f10b58568702c637"
+    },
+    "proof_scope": "Every native VC interface field, including safety/automatic fields; no admitted task proofs. QCP source-to-VC translation and framework primitives remain trusted.",
+    "framework_assumptions": [
+      "CNotation.eval_addr_expr",
+      "CNotation.sizeof_alias_type",
+      "CNotation.sizeof_enum_type",
+      "CNotation.sizeof_struct_type",
+      "CNotation.sizeof_union_type",
+      "FunctionalExtensionality.functional_extensionality_dep",
+      "PropExtensionality.propositional_extensionality"
+    ]
+  },
+  "entry_functions": [
+    "algoveri_llrbt_delete"
+  ],
+  "reference_progress": {
+    "complete_reference": true,
+    "native_implementation_proof_checked": true,
+    "finite_evidence": {
+      "path": "evaluation/checks/llrbt-delete-reference-20261114/finite.json",
+      "sha256": "852a4357586f70d1bcfe028206f563624f17b91a8fd9e77ed29b2d06ebce916e"
+    },
+    "finite_cases": 8927,
+    "direct_deletion_histories": 101,
+    "direct_deletion_steps": 45933,
+    "scope": "All 15 unchanged original C bodies exported and all 317 native fields proved. Complete fresh VC_Correct interface audit passed. Exact set difference, strict BST order, full LLRBT balance, black root, live/retired ownership and original allocation counter verified.",
+    "remaining": [],
+    "reused_insertion_foundation": [
+      {
+        "source": "PV-bench/benchmarks/AlgoVeri/llrbt_insert/rocq/spec_lib.v",
+        "source_sha256": "38b2cf76adc7ae87fa3912d186239364da0d25935f29add093d8f4946dd97620",
+        "destination": "rocq/spec_lib.v",
+        "adaptation": "Case namespace changed; existing insertion definitions and closed proof bodies retained."
+      },
+      {
+        "source": "PV-bench/benchmarks/AlgoVeri/llrbt_insert/rocq/math_audit.v",
+        "source_sha256": "a10dca42ceee89158076edbfb56499c27e084496227285832d258a34001213a6",
+        "destination": "rocq/math_audit.v",
+        "adaptation": "Case namespace changed; existing insertion definitions and closed proof bodies retained."
+      },
+      {
+        "source": "PV-bench/benchmarks/AlgoVeri/llrbt_insert/rocq/balance_audit.v",
+        "source_sha256": "8c2236aa5c299bf079100fb9e90af06c3794dccb792a71c1d2137855af2f635a",
+        "destination": "rocq/balance_audit.v",
+        "adaptation": "Case namespace changed; existing insertion definitions and closed proof bodies retained."
+      }
+    ],
+    "model_evidence": {
+      "path": "evaluation/checks/llrbt-delete-reference-20261114/model.json",
+      "sha256": "819052d6631dade75d282baaa41401fe9ca030992103aa98496b1894e9b38522"
+    },
+    "model_replay_evidence": {
+      "path": "evaluation/checks/llrbt-delete-reference-20261114/model-replay.json",
+      "sha256": "d35322f5843b7c432abe743135c5d98b38af997b04e2c6fb23793df25bb64667"
+    },
+    "closed_model_lemmas": 161,
+    "closed_independent_audit_theorems": 2,
+    "universal_full_delete_result_checked": true,
+    "exact_actual_C_model_replay_cases": 251,
+    "all_fifteen_bodies_exported": true,
+    "native_goal_typechecked": true,
+    "native_interface_field_count": 317,
+    "proved_native_fields": 317,
+    "remaining_native_fields": 0,
+    "fully_proved_functions": [
+      "new_rb_node",
+      "is_red",
+      "left_of",
+      "rotate_left_rb",
+      "rotate_right_rb",
+      "flip_colors_rb",
+      "fixup_rb",
+      "llrbt_insert_node",
+      "move_red_left",
+      "move_red_right",
+      "min_node",
+      "delete_min_node",
+      "llrbt_delete_node",
+      "preorder_rb_pairs",
+      "algoveri_llrbt_delete"
+    ],
+    "partial_native_evidence": {
+      "path": "evaluation/checks/llrbt-delete-reference-20261114/partial.json",
+      "sha256": "fbc4031ff0081fb4958e52329adca84f1f6e6c6b0c945dbb8df9d62523b2e129"
+    },
+    "public_task_evidence": {
+      "path": "evaluation/checks/llrbt-delete-reference-20261114/public.json",
+      "sha256": "23dc15f4976f21d2aae23ac99c3d5a32ef70f7061a0a1ea134ab82b1ef626db9"
+    },
+    "full_evidence": {
+      "path": "evaluation/checks/llrbt-delete-reference-20261114/current-audit.json",
+      "sha256": "5157722e6a6b609d5235f909bf9e6a6ed02daa8b5b60ee40aa04fe5a41813ca2"
+    }
+  },
+  "function_count": 15,
+  "vc_interface_field_count": 317
+}

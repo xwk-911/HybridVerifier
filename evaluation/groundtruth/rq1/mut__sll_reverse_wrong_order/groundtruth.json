@@ -1,0 +1,12 @@
+{
+  "case_id": "mut__sll_reverse_wrong_order",
+  "source_subset": "controlled_hybrid_mutation",
+  "bugs": [
+    {
+      "target_function": "reverse",
+      "clause": "Ensure",
+      "category": "pure_logic",
+      "description": "Ensure claims sll(__return, l) instead of reversed list sll(__return, rev(l))."
+    }
+  ]
+}

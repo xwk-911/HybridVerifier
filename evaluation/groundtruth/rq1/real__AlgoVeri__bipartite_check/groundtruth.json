@@ -1,0 +1,16 @@
+{
+  "case_id": "real__AlgoVeri__bipartite_check",
+  "source_subset": "real_first_export",
+  "origin_case": "AlgoVeri/bipartite_check",
+  "first_export": "call-0009",
+  "bugs": [
+    {
+      "target_function": "algoveri_bipartite_check",
+      "clause": "Assert",
+      "category": "pure_logic",
+      "description": "Post-BFS cutpoint admits s == n instead of strict s < n required by the next outer iteration.",
+      "failing_vc": "algoveri_bipartite_check_entail_wit_14_1_split_goal_1",
+      "rocq_evidence": "The post-BFS cutpoint admits s=n on an already closed coloring, while the next outer iteration requires s+1<=n. The original C loop guard had the strict inequality. The blind proof worker restored s<n at call-0011 before adding any proof script."
+    }
+  ]
+}

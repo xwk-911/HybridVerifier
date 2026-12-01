@@ -1,0 +1,16 @@
+{
+  "case_id": "real__AlgoVeri__max_matching",
+  "source_subset": "real_first_export",
+  "origin_case": "AlgoVeri/max_matching",
+  "first_export": "call-0007",
+  "bugs": [
+    {
+      "target_function": "algoveri_max_matching",
+      "clause": "Inv",
+      "category": "pure_logic",
+      "description": "Invariant allows a free right vertex to be marked visited while reporting augmenting-path failure.",
+      "failing_vc": "algoveri_max_matching_entail_wit_12_1",
+      "rocq_evidence": "One left vertex, one right vertex and a connecting edge: root=0, mr=[-1], seen=[1], parent=[0], sl=sn=[], top=0, augment=-1. The singleton parent path satisfies Search. The empty matching cannot be optimal on both vertices. Origin independently identified this at proof trace line 38. The only added Rocq lines in the first revised snapshot defined a repair predicate, not a discarded proof."
+    }
+  ]
+}

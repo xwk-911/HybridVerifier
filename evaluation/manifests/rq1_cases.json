@@ -1,0 +1,456 @@
+{
+  "schema": "hybrid-eval.rq1-manifest.v1",
+  "description": "30-case RQ1 spec-bug localization benchmark (18 real Rocq-refuted first-export bugs + 6 controlled hybrid mutations + 6 clean negative samples).",
+  "summary": {
+    "total_cases": 30,
+    "real_first_export": 18,
+    "controlled_hybrid_mutation": 6,
+    "clean_hybrid_negative": 6,
+    "total_bugs": 25,
+    "memory_ownership_bugs": 14,
+    "pure_logic_bugs": 11
+  },
+  "cases": [
+    {
+      "case_id": "real__AlgoVeri__bst_zigzag",
+      "source_subset": "real_first_export",
+      "origin_case": "AlgoVeri/bst_zigzag",
+      "source_file": "dataset/rq1/real__AlgoVeri__bst_zigzag/solution.c",
+      "groundtruth_dir": "groundtruth/rq1/real__AlgoVeri__bst_zigzag",
+      "bugs": [
+        {
+          "target_function": "rotate_right",
+          "clause": "Ensure",
+          "category": "memory_ownership",
+          "description": "Return postcondition requires HeapTree at nodes@pre/root@pre, but premises only constrain updated nodes without linking nodes == nodes@pre.",
+          "failing_vc": "rotate_right_return_wit_1",
+          "rocq_evidence": "After rotation, the premises own the updated cells at nodes and two concrete valid indices. Set nodes_pre to a disjoint address; neither it nor root_pre occurs in the antecedent. The requested HeapTree at nodes_pre cannot be obtained."
+        }
+      ]
+    },
+    {
+      "case_id": "real__AlgoVeri__bst_zigzig",
+      "source_subset": "real_first_export",
+      "origin_case": "AlgoVeri/bst_zigzig",
+      "source_file": "dataset/rq1/real__AlgoVeri__bst_zigzig/solution.c",
+      "groundtruth_dir": "groundtruth/rq1/real__AlgoVeri__bst_zigzig",
+      "bugs": [
+        {
+          "target_function": "rotate_right",
+          "clause": "Ensure",
+          "category": "memory_ownership",
+          "description": "Return goal leaves nodes@pre/root@pre unconstrained relative to current nodes base, making required heap ownership unreachable.",
+          "failing_vc": "rotate_right_return_wit_1",
+          "rocq_evidence": "The native return goal constrains the current nodes base and node indices but never mentions nodes_pre or root_pre in its antecedent. A concrete nonempty tree on allocated nodes satisfies the left side. Choose a disjoint entry base: heap ownership required at the entry base in the conclusion is absent. The related tree-rotation cases share this failure mechanism."
+        }
+      ]
+    },
+    {
+      "case_id": "real__AlgoVeri__llrbt_insert",
+      "source_subset": "real_first_export",
+      "origin_case": "AlgoVeri/llrbt_insert",
+      "source_file": "dataset/rq1/real__AlgoVeri__llrbt_insert/solution.c",
+      "groundtruth_dir": "groundtruth/rq1/real__AlgoVeri__llrbt_insert",
+      "bugs": [
+        {
+          "target_function": "fixup_rb",
+          "clause": "Ensure",
+          "category": "memory_ownership",
+          "description": "fixup_rb return VCs require HeapTree at unconstrained nodes@pre while ownership is only held at current nodes.",
+          "failing_vc": "fixup_rb_return_wit_1",
+          "rocq_evidence": "Take a nonempty tree satisfying the native fixup branch premises; the updated representation is owned at nodes. The conclusion requires HeapTree nodes_pre (Fixup t); nodes_pre is unconstrained and may be disjoint. This occurs in three fixup return VCs."
+        }
+      ]
+    },
+    {
+      "case_id": "real__AlgoVeri__llrbt_flipcolor",
+      "source_subset": "real_first_export",
+      "origin_case": "AlgoVeri/llrbt_flipcolor",
+      "source_file": "dataset/rq1/real__AlgoVeri__llrbt_flipcolor/solution.c",
+      "groundtruth_dir": "groundtruth/rq1/real__AlgoVeri__llrbt_flipcolor",
+      "bugs": [
+        {
+          "target_function": "algoveri_llrbt_flipcolor",
+          "clause": "Ensure",
+          "category": "memory_ownership",
+          "description": "Return postcondition demands heap ownership at unconstrained nodes@pre/root@pre.",
+          "failing_vc": "algoveri_llrbt_flipcolor_return_wit_1",
+          "rocq_evidence": "The native return goal constrains the current nodes base and node indices but never mentions nodes_pre or root_pre in its antecedent. A concrete nonempty tree on allocated nodes satisfies the left side. Choose a disjoint entry base: heap ownership required at the entry base in the conclusion is absent. The related tree-rotation cases share this failure mechanism."
+        }
+      ]
+    },
+    {
+      "case_id": "real__AlgoVeri__llrbt_rotateright",
+      "source_subset": "real_first_export",
+      "origin_case": "AlgoVeri/llrbt_rotateright",
+      "source_file": "dataset/rq1/real__AlgoVeri__llrbt_rotateright/solution.c",
+      "groundtruth_dir": "groundtruth/rq1/real__AlgoVeri__llrbt_rotateright",
+      "bugs": [
+        {
+          "target_function": "algoveri_llrbt_rotateright",
+          "clause": "Ensure",
+          "category": "memory_ownership",
+          "description": "Return postcondition demands heap ownership at unconstrained nodes@pre/root@pre.",
+          "failing_vc": "algoveri_llrbt_rotateright_return_wit_1",
+          "rocq_evidence": "The native return goal constrains the current nodes base and node indices but never mentions nodes_pre or root_pre in its antecedent. A concrete nonempty tree on allocated nodes satisfies the left side. Choose a disjoint entry base: heap ownership required at the entry base in the conclusion is absent. The related tree-rotation cases share this failure mechanism."
+        }
+      ]
+    },
+    {
+      "case_id": "real__AlgoVeri__linearsys_gf2",
+      "source_subset": "real_first_export",
+      "origin_case": "AlgoVeri/linearsys_gf2",
+      "source_file": "dataset/rq1/real__AlgoVeri__linearsys_gf2/solution.c",
+      "groundtruth_dir": "groundtruth/rq1/real__AlgoVeri__linearsys_gf2",
+      "bugs": [
+        {
+          "target_function": "algoveri_linearsys_gf2",
+          "clause": "Ensure",
+          "category": "memory_ownership",
+          "description": "Return goals quantify over unlinked current array pointers and entry pointers, failing to return ownership at entry addresses.",
+          "failing_vc": "algoveri_linearsys_gf2_return_wit_1 and _2",
+          "rocq_evidence": "Both return goals quantify over unlinked current pointers/dimensions and the entry values of Ensure. Arrays owned through the current pointers alone cannot return ownership at arbitrary distinct entry pointers. The blind writer diagnosed this at proof.jsonl line 34. No authored .v changes in call-0005 inputs."
+        }
+      ]
+    },
+    {
+      "case_id": "real__AlgoVeri__segmenttree_query",
+      "source_subset": "real_first_export",
+      "origin_case": "AlgoVeri/segmenttree_query",
+      "source_file": "dataset/rq1/real__AlgoVeri__segmenttree_query/solution.c",
+      "groundtruth_dir": "groundtruth/rq1/real__AlgoVeri__segmenttree_query",
+      "bugs": [
+        {
+          "target_function": "algoveri_segmenttree_build_from_array",
+          "clause": "Ensure",
+          "category": "memory_ownership",
+          "description": "Build return postcondition requires array ownership at a@pre and nodes@pre without retaining equality to current pointers.",
+          "failing_vc": "algoveri_segmenttree_build_from_array_return_wit_1",
+          "rocq_evidence": "After a successful internal-node build, the result owns arrays at a_pre and nodes_pre even though neither address occurs on the left. An otherwise valid two-leaf tree and distinct entry base pointers refute that entailment."
+        }
+      ]
+    },
+    {
+      "case_id": "real__Projects__verifast_sentinel_splice",
+      "source_subset": "real_first_export",
+      "origin_case": "Projects/verifast_sentinel_splice",
+      "source_file": "dataset/rq1/real__Projects__verifast_sentinel_splice/solution.c",
+      "groundtruth_dir": "groundtruth/rq1/real__Projects__verifast_sentinel_splice",
+      "bugs": [
+        {
+          "target_function": "queue_splice",
+          "clause": "Inv",
+          "category": "memory_ownership",
+          "description": "Loop invariant owns current sentinel queues but omits first == first@pre, breaking return ownership at first@pre.",
+          "failing_vc": "queue_splice_return_wit_1",
+          "rocq_evidence": "The left side owns the two current sentinel queues, while first_pre is absent from its premises. Choose first_pre=0 on a valid concrete queue splice branch; sentinel_queue first_pre requires a nonzero queue object."
+        }
+      ]
+    },
+    {
+      "case_id": "real__Projects__vst_fifo_batch",
+      "source_subset": "real_first_export",
+      "origin_case": "Projects/vst_fifo_batch",
+      "source_file": "dataset/rq1/real__Projects__vst_fifo_batch/solution.c",
+      "groundtruth_dir": "groundtruth/rq1/real__Projects__vst_fifo_batch",
+      "bugs": [
+        {
+          "target_function": "fifo_fill",
+          "clause": "Inv",
+          "category": "memory_ownership",
+          "description": "Loop invariant drops entry pointer link q == q@pre, so loop exit cannot satisfy postcondition fifo ownership at q@pre.",
+          "failing_vc": "fifo_fill_return_wit_1",
+          "rocq_evidence": "At loop exit the actual q and both arrays are owned and i=n. The postcondition demands fifo_rep q_pre and arrays at first_pre and second_pre. All are unconstrained. Choose distinct disjoint entry pointers and a nonempty concrete FIFO and arrays."
+        }
+      ]
+    },
+    {
+      "case_id": "real__Algorithms__prim_adjacency_matrix_return_matrix",
+      "source_subset": "real_first_export",
+      "origin_case": "Algorithms/prim_adjacency_matrix_return_matrix",
+      "source_file": "dataset/rq1/real__Algorithms__prim_adjacency_matrix_return_matrix/solution.c",
+      "groundtruth_dir": "groundtruth/rq1/real__Algorithms__prim_adjacency_matrix_return_matrix",
+      "bugs": [
+        {
+          "target_function": "prim_adjacency_matrix_return_matrix",
+          "clause": "Inv",
+          "category": "memory_ownership",
+          "description": "Missing 0 <= i < n guard allows empty segment i == n while demanding an owned pointer cell at mst + i * sizeof(PTR).",
+          "failing_vc": "prim_adjacency_matrix_return_matrix_which_implies_wit_1",
+          "rocq_evidence": "Set i=n=1. The only precondition is PtrArray.undef_seg mst i n, the empty segment. Both alternatives in the native entailment require an owned pointer cell at mst+i*sizeof(PTR). The empty heap refutes them. The blind worker added 0<=i and i<n at its first re-export. All 30 pre-edit proof lines were still present at the last sample."
+        }
+      ]
+    },
+    {
+      "case_id": "real__AlgoVeri__bipartite_check",
+      "source_subset": "real_first_export",
+      "origin_case": "AlgoVeri/bipartite_check",
+      "source_file": "dataset/rq1/real__AlgoVeri__bipartite_check/solution.c",
+      "groundtruth_dir": "groundtruth/rq1/real__AlgoVeri__bipartite_check",
+      "bugs": [
+        {
+          "target_function": "algoveri_bipartite_check",
+          "clause": "Assert",
+          "category": "pure_logic",
+          "description": "Post-BFS cutpoint admits s == n instead of strict s < n required by the next outer iteration.",
+          "failing_vc": "algoveri_bipartite_check_entail_wit_14_1_split_goal_1",
+          "rocq_evidence": "The post-BFS cutpoint admits s=n on an already closed coloring, while the next outer iteration requires s+1<=n. The original C loop guard had the strict inequality. The blind proof worker restored s<n at call-0011 before adding any proof script."
+        }
+      ]
+    },
+    {
+      "case_id": "real__AlgoVeri__edmond_karp",
+      "source_subset": "real_first_export",
+      "origin_case": "AlgoVeri/edmond_karp",
+      "source_file": "dataset/rq1/real__AlgoVeri__edmond_karp/solution.c",
+      "groundtruth_dir": "groundtruth/rq1/real__AlgoVeri__edmond_karp",
+      "bugs": [
+        {
+          "target_function": "algoveri_edmond_karp",
+          "clause": "Inv",
+          "category": "pure_logic",
+          "description": "Invariant omits source-parent constraint on path array ps, admitting a 2-node counterexample.",
+          "failing_vc": "algoveri_edmond_karp_entail_wit_13_1_split_goal_6",
+          "rocq_evidence": "Frozen call-0006: n=2, s=0, t=y=1, ps=[-1,0], single arc of capacity one. Rocq proves the negation of the split goal. No unsplit spatial resource constrains the missing source parent. The same list can occupy a valid array. Proof trace item at line 31 identifies the missing fact independently. First saved changed C at 129 s; call-0007/inputs/manual skeleton byte-identical to call-0006 native manual skeleton. No authored .v changes observed before repair; 3-s sampling resolution."
+        }
+      ]
+    },
+    {
+      "case_id": "real__AlgoVeri__llrbt_delete",
+      "source_subset": "real_first_export",
+      "origin_case": "AlgoVeri/llrbt_delete",
+      "source_file": "dataset/rq1/real__AlgoVeri__llrbt_delete/solution.c",
+      "groundtruth_dir": "groundtruth/rq1/real__AlgoVeri__llrbt_delete",
+      "bugs": [
+        {
+          "target_function": "fixup_rb",
+          "clause": "Assert",
+          "category": "pure_logic",
+          "description": "Pre-rotation Assert omits color/child guard, yielding an inconsistent obligation (1 == 0) on a 2-node black tree.",
+          "failing_vc": "fixup_rb_entail_wit_2_1",
+          "rocq_evidence": "Freeze call-0017. A black root at slot 0 with a black right child at slot 1 makes the VC demand 1=0. The Assert before the rotation forgot its guard. Call-0019 first changed C; call-0020 successfully re-exported. The 38 nonblank lines of vc_helpers.v at the first edit were still present verbatim in the subsequent proof workspace. Zero discarded lines observed at that repair."
+        }
+      ]
+    },
+    {
+      "case_id": "real__AlgoVeri__max_matching",
+      "source_subset": "real_first_export",
+      "origin_case": "AlgoVeri/max_matching",
+      "source_file": "dataset/rq1/real__AlgoVeri__max_matching/solution.c",
+      "groundtruth_dir": "groundtruth/rq1/real__AlgoVeri__max_matching",
+      "bugs": [
+        {
+          "target_function": "algoveri_max_matching",
+          "clause": "Inv",
+          "category": "pure_logic",
+          "description": "Invariant allows a free right vertex to be marked visited while reporting augmenting-path failure.",
+          "failing_vc": "algoveri_max_matching_entail_wit_12_1",
+          "rocq_evidence": "One left vertex, one right vertex and a connecting edge: root=0, mr=[-1], seen=[1], parent=[0], sl=sn=[], top=0, augment=-1. The singleton parent path satisfies Search. The empty matching cannot be optimal on both vertices. Origin independently identified this at proof trace line 38. The only added Rocq lines in the first revised snapshot defined a repair predicate, not a discarded proof."
+        }
+      ]
+    },
+    {
+      "case_id": "real__AlgoVeri__unionfind_find",
+      "source_subset": "real_first_export",
+      "origin_case": "AlgoVeri/unionfind_find",
+      "source_file": "dataset/rq1/real__AlgoVeri__unionfind_find/solution.c",
+      "groundtruth_dir": "groundtruth/rq1/real__AlgoVeri__unionfind_find",
+      "bugs": [
+        {
+          "target_function": "algoveri_unionfind_find",
+          "clause": "Inv",
+          "category": "pure_logic",
+          "description": "Invariant drops n == n@pre and allows negative n@pre = -1 on a 1-element forest.",
+          "failing_vc": "algoveri_unionfind_find_return_wit_1",
+          "rocq_evidence": "Take the one-element forest pp=current=rr=[0], i=i_pre=root=0, n=1, and n_pre=-1. The antecedent holds on an allocated one-cell parent array; the conclusion requires a list of negative length."
+        }
+      ]
+    },
+    {
+      "case_id": "real__Projects__verifast_composite_count",
+      "source_subset": "real_first_export",
+      "origin_case": "Projects/verifast_composite_count",
+      "source_file": "dataset/rq1/real__Projects__verifast_composite_count/solution.c",
+      "groundtruth_dir": "groundtruth/rq1/real__Projects__verifast_composite_count",
+      "bugs": [
+        {
+          "target_function": "subtree_get_count",
+          "clause": "Ensure",
+          "category": "pure_logic",
+          "description": "Helper return contract mismatches count/tree relation on a 1-node tree.",
+          "failing_vc": "subtree_get_count_return_wit_2",
+          "rocq_evidence": "Let t be a one-node tree whose allocated node address is nonzero, both children empty, count one, and let node_pre=0. The unfolded current node fields satisfy the antecedent. The postcondition requires a nonempty Subtree at address zero."
+        }
+      ]
+    },
+    {
+      "case_id": "real__Algorithms__kosaraju",
+      "source_subset": "real_first_export",
+      "origin_case": "Algorithms/kosaraju",
+      "source_file": "dataset/rq1/real__Algorithms__kosaraju/solution.c",
+      "groundtruth_dir": "groundtruth/rq1/real__Algorithms__kosaraju",
+      "bugs": [
+        {
+          "target_function": "kosaraju",
+          "clause": "Inv",
+          "category": "pure_logic",
+          "description": "Invariant allows visited record from one vertex ordering to be reused for a different ordering (4-vertex counterexample).",
+          "failing_vc": "kosaraju_entail_wit_9_2_split_goal_1",
+          "rocq_evidence": "Four vertices with edges 0↔1. At k=2 orders [0,2,1,3] and [0,3,1,2] agree on root 1 and admit distinct valid prefixes. The fresh order requires visiting 3, but the old marks cover 0,1,2. See witnesses/kosaraju/skip-result.json. Origin independently retained the witnesses using Given at its second export. External DFS assumptions are documented separately."
+        }
+      ]
+    },
+    {
+      "case_id": "real__Algorithms__concatenating_numbers",
+      "source_subset": "real_first_export",
+      "origin_case": "Algorithms/concatenating_numbers",
+      "source_file": "dataset/rq1/real__Algorithms__concatenating_numbers/solution.c",
+      "groundtruth_dir": "groundtruth/rq1/real__Algorithms__concatenating_numbers",
+      "bugs": [
+        {
+          "target_function": "quicksort_numbers",
+          "clause": "Inv",
+          "category": "pure_logic",
+          "description": "Partition invariant omits scan < high, allowing scan == high and failing scan + 1 <= high.",
+          "failing_vc": "quicksort_numbers_entail_wit_11_3_split_goal_2",
+          "rocq_evidence": "Use one single-digit row [[1]] and length [1], count=width=1, low=high=scan=0, boundary=-1, pivot_length=current_length=1, total_length=2 and comparison=0. The partition has no classified elements, and comparison with the same pivot yields equality. All old premises hold, but scan+1<=high requires 1<=0. The blind worker independently restored scan<high and later retained the row count. No pre-edit proof-body lines were observed."
+        }
+      ]
+    },
+    {
+      "case_id": "mut__motivating_insertion_sort_detach",
+      "source_subset": "controlled_hybrid_mutation",
+      "source_file": "dataset/rq1/mut__motivating_insertion_sort_detach/solution.c",
+      "groundtruth_dir": "groundtruth/rq1/mut__motivating_insertion_sort_detach",
+      "bugs": [
+        {
+          "target_function": "detach_head",
+          "clause": "Ensure",
+          "category": "memory_ownership",
+          "description": "Detached node fields are bound to existential h instead of __return."
+        },
+        {
+          "target_function": "insertion",
+          "clause": "Ensure",
+          "category": "pure_logic",
+          "description": "Postcondition omits sortedness preservation (increasing(R) => increasing(T))."
+        }
+      ]
+    },
+    {
+      "case_id": "mut__insertion_missing_next_perm",
+      "source_subset": "controlled_hybrid_mutation",
+      "source_file": "dataset/rq1/mut__insertion_missing_next_perm/solution.c",
+      "groundtruth_dir": "groundtruth/rq1/mut__insertion_missing_next_perm",
+      "bugs": [
+        {
+          "target_function": "insertion",
+          "clause": "Require",
+          "category": "memory_ownership",
+          "description": "Require omits writable permission undef_data_at(&(node->next), struct list *)."
+        }
+      ]
+    },
+    {
+      "case_id": "mut__insertion_missing_return_sll",
+      "source_subset": "controlled_hybrid_mutation",
+      "source_file": "dataset/rq1/mut__insertion_missing_return_sll/solution.c",
+      "groundtruth_dir": "groundtruth/rq1/mut__insertion_missing_return_sll",
+      "bugs": [
+        {
+          "target_function": "insertion",
+          "clause": "Ensure",
+          "category": "memory_ownership",
+          "description": "Ensure returns emp instead of returning sll(__return, l0) ownership to caller."
+        }
+      ]
+    },
+    {
+      "case_id": "mut__insertion_strict_order",
+      "source_subset": "controlled_hybrid_mutation",
+      "source_file": "dataset/rq1/mut__insertion_strict_order/solution.c",
+      "groundtruth_dir": "groundtruth/rq1/mut__insertion_strict_order",
+      "bugs": [
+        {
+          "target_function": "insertion",
+          "clause": "Ensure",
+          "category": "pure_logic",
+          "description": "Ensure falsely claims strict ordering (<), refuted when inserting duplicate values (e.g., 1 into [1])."
+        }
+      ]
+    },
+    {
+      "case_id": "mut__sll_append_misbound_return",
+      "source_subset": "controlled_hybrid_mutation",
+      "source_file": "dataset/rq1/mut__sll_append_misbound_return/solution.c",
+      "groundtruth_dir": "groundtruth/rq1/mut__sll_append_misbound_return",
+      "bugs": [
+        {
+          "target_function": "append",
+          "clause": "Ensure",
+          "category": "memory_ownership",
+          "description": "Ensure binds returned list ownership to fresh existential h instead of __return."
+        }
+      ]
+    },
+    {
+      "case_id": "mut__sll_reverse_wrong_order",
+      "source_subset": "controlled_hybrid_mutation",
+      "source_file": "dataset/rq1/mut__sll_reverse_wrong_order/solution.c",
+      "groundtruth_dir": "groundtruth/rq1/mut__sll_reverse_wrong_order",
+      "bugs": [
+        {
+          "target_function": "reverse",
+          "clause": "Ensure",
+          "category": "pure_logic",
+          "description": "Ensure claims sll(__return, l) instead of reversed list sll(__return, rev(l))."
+        }
+      ]
+    },
+    {
+      "case_id": "neg__motivating_insertion_sort_fixed",
+      "source_subset": "clean_hybrid_negative",
+      "source_file": "dataset/rq1/neg__motivating_insertion_sort_fixed/solution.c",
+      "groundtruth_dir": "groundtruth/rq1/neg__motivating_insertion_sort_fixed",
+      "bugs": []
+    },
+    {
+      "case_id": "neg__sll_insertion_sort_hybrid",
+      "source_subset": "clean_hybrid_negative",
+      "source_file": "dataset/rq1/neg__sll_insertion_sort_hybrid/solution.c",
+      "groundtruth_dir": "groundtruth/rq1/neg__sll_insertion_sort_hybrid",
+      "bugs": []
+    },
+    {
+      "case_id": "neg__singly_linked_list_hybrid",
+      "source_subset": "clean_hybrid_negative",
+      "source_file": "dataset/rq1/neg__singly_linked_list_hybrid/solution.c",
+      "groundtruth_dir": "groundtruth/rq1/neg__singly_linked_list_hybrid",
+      "bugs": []
+    },
+    {
+      "case_id": "neg__Data_structures__sll_queue",
+      "source_subset": "clean_hybrid_negative",
+      "origin_case": "Data_structures/sll_queue",
+      "source_file": "dataset/rq1/neg__Data_structures__sll_queue/solution.c",
+      "groundtruth_dir": "groundtruth/rq1/neg__Data_structures__sll_queue",
+      "bugs": []
+    },
+    {
+      "case_id": "neg__Data_structures__dll_queue",
+      "source_subset": "clean_hybrid_negative",
+      "origin_case": "Data_structures/dll_queue",
+      "source_file": "dataset/rq1/neg__Data_structures__dll_queue/solution.c",
+      "groundtruth_dir": "groundtruth/rq1/neg__Data_structures__dll_queue",
+      "bugs": []
+    },
+    {
+      "case_id": "neg__Data_structures__stack",
+      "source_subset": "clean_hybrid_negative",
+      "origin_case": "Data_structures/stack",
+      "source_file": "dataset/rq1/neg__Data_structures__stack/solution.c",
+      "groundtruth_dir": "groundtruth/rq1/neg__Data_structures__stack",
+      "bugs": []
+    }
+  ]
+}

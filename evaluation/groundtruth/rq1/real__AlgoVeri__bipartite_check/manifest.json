@@ -1,0 +1,118 @@
+{
+  "id": "bipartite_check",
+  "source": {
+    "dataset": "AlgoVeri local C adaptation",
+    "problem_id": "bipartite_check",
+    "upstream_spec_commit": "f08d46801a3af9031747f2c7769cde38f0683fa1",
+    "files": {
+      "bipartite_check.c": {
+        "path": "algoveri-dafny-verus-lean-c/bipartite_check/bipartite_check.c",
+        "sha256": "731484752e68d54a99af3b28a645c0953749fd3bdededd96533e326e6d6f2953"
+      },
+      "problem.txt": {
+        "path": "algoveri-dafny-verus-lean-c/bipartite_check/problem.txt",
+        "sha256": "effcbc216e15b6f73578e3d38a54f1d2fce205b752a3badc4b8cbd3c7b8095ed"
+      },
+      "dafny_spec.dfy": {
+        "path": "algoveri-dafny-verus-lean-c/bipartite_check/dafny_spec.dfy",
+        "sha256": "a6caaaee243f86ac2693dabc20a75443d3acf47993034761b80b8b1022b36c9c"
+      },
+      "verus_spec.rs": {
+        "path": "algoveri-dafny-verus-lean-c/bipartite_check/verus_spec.rs",
+        "sha256": "534f663ad11917d359edcee8ca95e5da910d1fcb02f78a1b00377a5b665d18e7"
+      },
+      "lean_spec.lean": {
+        "path": "algoveri-dafny-verus-lean-c/bipartite_check/lean_spec.lean",
+        "sha256": "daa6b150360675e6a4baef98cbf574e1e9a0d407a58ae4b282ffafe9e81b14af"
+      }
+    }
+  },
+  "stratification": {
+    "band": "algorithm_extension",
+    "interactive": false,
+    "multi_test": false
+  },
+  "verification": {
+    "status": "qcp_rocq_reference_verified",
+    "symbolic_execution_passed": true,
+    "rocq_proof_checked": true,
+    "native_export_evidence": {
+      "path": "evaluation/checks/extension-20261113T022301Z-f9a068b7/result.json",
+      "sha256": "7f0dd3312865a4b76145b019816e4966c15d93e1ac5629d00f055f351c46789a"
+    },
+    "vc_typechecked": true,
+    "vc_typecheck_evidence": {
+      "path": "evaluation/checks/extension-20261113T022301Z-f9a068b7/result.json",
+      "sha256": "7f0dd3312865a4b76145b019816e4966c15d93e1ac5629d00f055f351c46789a"
+    },
+    "proof_evidence": {
+      "path": "evaluation/checks/extension-20261113T022301Z-f9a068b7/result.json",
+      "sha256": "7f0dd3312865a4b76145b019816e4966c15d93e1ac5629d00f055f351c46789a"
+    },
+    "proof_scope": "Every native VC interface field, including safety/automatic fields; no admitted task proofs. QCP source-to-VC translation and framework primitives remain trusted.",
+    "framework_assumptions": [
+      "CNotation.eval_addr_expr",
+      "CNotation.sizeof_alias_type",
+      "CNotation.sizeof_enum_type",
+      "CNotation.sizeof_struct_type",
+      "CNotation.sizeof_union_type",
+      "FunctionalExtensionality.functional_extensionality_dep",
+      "PropExtensionality.propositional_extensionality"
+    ],
+    "frontend_checked": true,
+    "frontend_evidence": {
+      "path": "evaluation/checks/extension-20261114T084655Z-b0f814f5/result.json",
+      "sha256": "884359d76f1bb077684b702cac309077fbade2bffd2d5501ab4c4e6d0dc7f2d1"
+    }
+  },
+  "normalization": {
+    "kind": "explicit_sequencing_and_compound_bodies",
+    "source_sha256": "731484752e68d54a99af3b28a645c0953749fd3bdededd96533e326e6d6f2953",
+    "adapted_sha256": "9a6451c201e65c6a655fa61c6bee18899fefa4543e73d79b2e807b6e588ac7dc",
+    "patch": "normalization.patch",
+    "scope": "Retain documented queue-index sequencing and wrap the existing initialization, component-scan and row-scan single-statement bodies in compound statements for logical assertions. No algorithm, guard or expression changes.",
+    "side_conditions": "Added blocks introduce no C declarations or labels and keep their original statements. Queue/work arrays and counters obey the separation contract used for the original sequencing adaptation.",
+    "validation": "Exact zero-fuzz patch replay from original C; archived prior sequencing hashes and brace-only migration checked; original/normalized UBSan comparisons pass. All 85 native fields qualify with complete fresh-interface QCP/Rocq proofs."
+  },
+  "entry_functions": [
+    "algoveri_bipartite_check"
+  ],
+  "function_count": 1,
+  "body_functions": [
+    "algoveri_bipartite_check"
+  ],
+  "call_edges": [],
+  "specification_mapping": {
+    "upstream": "dafny_spec.dfy: Graph/well_formed/has_edge/is_valid_coloring/is_bipartite/check_bipartite. The source permits any well-formed directed adjacency graph, including the empty graph.",
+    "input_domain": "All well-formed edge-array graphs with representable nonnegative C-int sizes and n*n<=INT_MAX for actual matrix arithmetic; separated valid u/v, color, adjacency and exact n-slot queue buffers. No symmetry, degree, distinct-edge, connectedness or arbitrary small-size precondition is imposed.",
+    "source_equivalence": "Proper preserves the source Boolean coloring sequence, exact length and endpoint constraints. sym_edge/proper_sym/bipartite_sym prove that C symmetric adjacency has exactly the same valid colorings and bipartiteness as the directed source graph.",
+    "functional_result": "BipartiteAnswer encodes Some(colors) as return 1 with a source-valid Boolean conversion of actual output colors, and None as return 0 with no possible valid source coloring.",
+    "correctness": "Extendible relates current assignments to any existing proper coloring. flip_proper/root_extension justify zero at each new component; opposite_extension justifies discoveries; coloring_conflict proves non-bipartiteness on equal adjacent colors. Component, Processed and RowClosed establish all actual C transitions; component_finish and outer_answer connect exhaustion to both source result branches.",
+    "capacity": "Distinct valid component queue entries plus a still-unseen valid vertex derive strict remaining room in the original n slots. No extra queue capacity or oracle answer is assumed.",
+    "memory": "Input edge arrays are preserved. Full color and symmetric adjacency arrays and queue ownership are returned. Each component resets its queue indices, so no untouched queue suffix is promised across components; forget_queue soundly forgets previous prefix values.",
+    "proof_scope": "All 85 actual native fields: 38 safety, 19 array permission, 28 state/return. Fresh native bytes, current proof/header hashes, full compile and independent complete interface checks pass. No admitted task proofs or task-local axioms; QCP translation/framework primitives remain trusted.",
+    "code_fidelity": "Original queue postfix side effects are lowered into explicit local sequencing. Further changes only add compound bodies; prior adaptation is hash-bound, and all current runtime tokens agree with that adaptation after removing braces. Raw/public/annotated executable C tokens agree."
+  },
+  "internal_proof_reuse": {
+    "sources": [
+      {
+        "path": "PV-bench-algoveri/benchmarks/AlgoVeri/bfs/rocq/spec_lib.v",
+        "sha256": "6ae493c8c2b8ba7850752f0e55824a6ff1ab0e35783ddac6a82cd36904a5efb6"
+      },
+      {
+        "path": "PV-bench-algoveri/benchmarks/AlgoVeri/bfs/rocq/helper_lib.v",
+        "sha256": "ca386fbea3b3d24c89bb048b8c9ed6f22def79808199e983fd62b6527d849bec"
+      }
+    ],
+    "mode": "Copy selected proved finite-queue, initialization and matrix lemmas into the local namespace. Add graph symmetrization, component coloring-extension/conflict and all bipartite-specific state/transition proofs. Compile independently against the actual C VC interface."
+  },
+  "reference_progress": {
+    "native_interface_fields": 85,
+    "checked_component_fields": 85,
+    "remaining_fields": 0,
+    "audited_closed_kernel_theorems": 28,
+    "complete_reference": true,
+    "qualification_receipt": "evaluation/checks/extension-20261113T022301Z-f9a068b7/result.json",
+    "reference_audit": "evaluation/checks/bipartite-check-reference-20261113/reference-audit.json"
+  }
+}

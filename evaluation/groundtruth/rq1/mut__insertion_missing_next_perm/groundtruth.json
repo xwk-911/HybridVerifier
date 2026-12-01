@@ -1,0 +1,12 @@
+{
+  "case_id": "mut__insertion_missing_next_perm",
+  "source_subset": "controlled_hybrid_mutation",
+  "bugs": [
+    {
+      "target_function": "insertion",
+      "clause": "Require",
+      "category": "memory_ownership",
+      "description": "Require omits writable permission undef_data_at(&(node->next), struct list *)."
+    }
+  ]
+}

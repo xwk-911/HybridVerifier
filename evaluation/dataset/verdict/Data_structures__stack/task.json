@@ -1,0 +1,43 @@
+{
+  "case": "Data_structures/stack",
+  "entry_functions": [
+    "push",
+    "pop",
+    "build"
+  ],
+  "source": "rocq/solution.c",
+  "fixed": [
+    "C tokens",
+    "entry contracts",
+    "external library interfaces",
+    "public mathematical definitions"
+  ],
+  "fixed_contracts": [
+    {
+      "text": "/*@ With (before : sll)\n    Require\n      n < stack_capacity &&\n      store_stack(stack, before, n) *\n      IntArray::undef_seg(stack, n, n + 1)\n    Ensure\n      store_stack(stack, sll_cons(x, before), n + 1)\n */",
+      "function": "push",
+      "role": "entry"
+    },
+    {
+      "text": "/*@ With (top : Z) (rest : sll)\n    Require\n      1 <= n &&\n      store_stack(stack, sll_cons(top, rest), n)\n    Ensure\n      __return == top &&\n      store_stack(stack, rest, n - 1) *\n      IntArray::undef_seg(stack, n - 1, n)\n */",
+      "function": "pop",
+      "role": "entry"
+    },
+    {
+      "text": "/*@ With (input : list Z)\n    Require\n      0 <= n &&\n      n <= stack_capacity &&\n      Zlength(input) == n &&\n      IntArray::full(stack, n, input)\n    Ensure\n      store_stack(stack, sll_from_array(input), n)\n */",
+      "function": "build",
+      "role": "entry"
+    }
+  ],
+  "public_definitions": [
+    "rocq/spec_lib.v"
+  ],
+  "allowed_later": [
+    "internal annotations",
+    "helper specifications",
+    "new helper definitions"
+  ],
+  "task_specific_strategies": "removed",
+  "pending_mode": "off",
+  "status": "initial_task_only_no_writer_run"
+}

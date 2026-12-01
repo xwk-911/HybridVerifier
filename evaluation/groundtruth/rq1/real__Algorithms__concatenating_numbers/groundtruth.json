@@ -1,0 +1,16 @@
+{
+  "case_id": "real__Algorithms__concatenating_numbers",
+  "source_subset": "real_first_export",
+  "origin_case": "Algorithms/concatenating_numbers",
+  "first_export": "call-0011",
+  "bugs": [
+    {
+      "target_function": "quicksort_numbers",
+      "clause": "Inv",
+      "category": "pure_logic",
+      "description": "Partition invariant omits scan < high, allowing scan == high and failing scan + 1 <= high.",
+      "failing_vc": "quicksort_numbers_entail_wit_11_3_split_goal_2",
+      "rocq_evidence": "Use one single-digit row [[1]] and length [1], count=width=1, low=high=scan=0, boundary=-1, pivot_length=current_length=1, total_length=2 and comparison=0. The partition has no classified elements, and comparison with the same pivot yields equality. All old premises hold, but scan+1<=high requires 1<=0. The blind worker independently restored scan<high and later retained the row count. No pre-edit proof-body lines were observed."
+    }
+  ]
+}
