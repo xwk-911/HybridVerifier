@@ -1,0 +1,104 @@
+{
+  "source": {
+    "dataset": "VST BST update/lookup/free with last-write-wins batch client",
+    "repository": "https://github.com/PrincetonUniversity/VST",
+    "commit": "c082fe210ec501219abe52b9d0f25541d7c97e59",
+    "proof_files": [
+      "progs/verif_bst.v"
+    ],
+    "reference_artifacts": [
+      {
+        "repository": "PrincetonUniversity/VST",
+        "commit": "c082fe210ec501219abe52b9d0f25541d7c97e59",
+        "source_path": "progs/bst.c",
+        "url": "https://raw.githubusercontent.com/PrincetonUniversity/VST/c082fe210ec501219abe52b9d0f25541d7c97e59/progs/bst.c",
+        "local_path": "records/project-reference-sources-20261114/VST/progs/bst.c",
+        "sha256": "31226bb496badf06c0790657c64067ec975394b70f8b77d25c0c5616fe49ca9b",
+        "bytes": 2068
+      },
+      {
+        "repository": "PrincetonUniversity/VST",
+        "commit": "c082fe210ec501219abe52b9d0f25541d7c97e59",
+        "source_path": "progs/verif_bst.v",
+        "url": "https://raw.githubusercontent.com/PrincetonUniversity/VST/c082fe210ec501219abe52b9d0f25541d7c97e59/progs/verif_bst.v",
+        "local_path": "records/project-reference-sources-20261114/VST/progs/verif_bst.v",
+        "sha256": "ed2fdf5a927ddae89b52ffa0c16b34824aeb97b82310e99dc0272abe3ec05255",
+        "bytes": 28637
+      }
+    ],
+    "local_reference_manifest": "records/project-reference-sources-20261114/manifest.json"
+  },
+  "dry_c_line_range": [
+    80,
+    120
+  ],
+  "verification": {
+    "status": "symbolic_execution_passed_proof_pending",
+    "symbolic_execution_passed": true,
+    "rocq_proof_checked": false,
+    "native_export_evidence": {
+      "path": "evaluation/checks/extension-20261114T113411Z-3f511696/result.json",
+      "sha256": "18a465a744fe18c24a4bbc7d6aee8ae860b137c12bcfb1c33bc1f9a65f272052"
+    },
+    "vc_typechecked": true,
+    "vc_typecheck_evidence": {
+      "path": "evaluation/checks/extension-20261114T113411Z-3f511696/result.json",
+      "sha256": "18a465a744fe18c24a4bbc7d6aee8ae860b137c12bcfb1c33bc1f9a65f272052"
+    },
+    "proof_policy": "skip_for_project_tasks"
+  },
+  "adaptations": [
+    "Retain iterative pointer-to-pointer insertion, duplicate-key value replacement, routed lookup and recursive disposal.",
+    "Use typed successful allocation/release interfaces for nodes and root boxes.",
+    "A defined heap cursor frame preserves every ancestor and sibling while the pointer-to-pointer cursor descends.",
+    "The new client specification uses a separate linear last-write-wins oracle, including null pointer values and missing queries.",
+    "Batch build/query and the full client are new compositions; no upstream proof is claimed for them."
+  ],
+  "environment_assumptions": [
+    "Typed tree and root-box allocations succeed on normal-return executions.",
+    "All four input/output buffers are disjoint; insertion/query counts are at most10000.",
+    "Payload pointers are opaque, never dereferenced or freed. Duplicate keys overwrite earlier values.",
+    "Pinned VST sources and proof are retained; their original proof toolchain has not been replayed."
+  ],
+  "id": "vst_bst_update_lookup",
+  "entry_functions": [
+    "bst_update_lookup_client"
+  ],
+  "function_count": 8,
+  "dry_c_lines": 106,
+  "call_edges": [
+    [
+      "bst_build",
+      "insert"
+    ],
+    [
+      "bst_query",
+      "lookup"
+    ],
+    [
+      "bst_update_lookup_client",
+      "bst_build"
+    ],
+    [
+      "bst_update_lookup_client",
+      "bst_query"
+    ],
+    [
+      "bst_update_lookup_client",
+      "treebox_free"
+    ],
+    [
+      "bst_update_lookup_client",
+      "treebox_new"
+    ],
+    [
+      "tree_free",
+      "tree_free"
+    ],
+    [
+      "treebox_free",
+      "tree_free"
+    ]
+  ],
+  "vc_interface_field_count": 66
+}

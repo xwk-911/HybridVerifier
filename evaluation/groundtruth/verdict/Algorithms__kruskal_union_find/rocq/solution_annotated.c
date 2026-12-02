@@ -1,5 +1,5 @@
 #include "safeexec_def.h"
-#include "Data_structures/union_find/union_find_def.h"
+#include "union_find_def.h"
 
 /*@ Extern Coq (G :: *) */
 /*@ Extern Coq (KruskalEnv : G -> Prop) */

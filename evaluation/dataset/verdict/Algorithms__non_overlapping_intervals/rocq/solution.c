@@ -16,10 +16,20 @@
 /*@ Extern Coq
       (Forall : {A} -> (A -> Prop) -> list A -> Prop)
       (Forall2 : {A B} -> (A -> B -> Prop) -> list A -> list B -> Prop)
+      (Permutation : {A} -> list A -> list A -> Prop)
+      (Znth : {A} -> Z -> list A -> A -> A)
+      (Zlength : {A} -> list A -> Z)
       (Z::le : Z -> Z -> Prop)
       (Z::ge : Z -> Z -> Prop)
       (Z::lt : Z -> Z -> Prop)
+      (mk_interval : Z -> Z -> interval)
+      (interval_start : interval -> Z)
+      (interval_end : interval -> Z)
+      (default_interval : interval)
       (PairIntervals : list Z -> list Z -> list interval -> Prop)
+      (NonOverlappingSchedule : list interval -> Prop)
+      (IntervalSelection : list interval -> list interval -> Prop)
+      (FeasibleRemovalCount : list interval -> Z -> Prop)
       (MinimumRemovals : list interval -> Z -> Prop)
  */
 /*@ Import Coq Require Import PVbench.Algorithms.non_overlapping_intervals.rocq.spec_lib */

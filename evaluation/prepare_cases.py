@@ -19,7 +19,8 @@ import re
 import shutil
 from typing import Any
 
-from lib.common import EVAL_ROOT, extract_c_call_graph, save_json
+from lib.functions import annotations, call_graph, contracts, external_declarations, fixed_interfaces, scan
+from lib.common import EVAL_ROOT, save_json
 
 WORKSPACE_ROOT = EVAL_ROOT.parent.parent  # /home/kevinx/sac-c-parser-cloud
 ORIG_EVAL = WORKSPACE_ROOT / "evaluation"
@@ -78,13 +79,13 @@ VERDICT_SELECTION: list[tuple[str, str]] = [
     ("Data_structures/singly_linked_list", "data_structure_heap"),
     ("Data_structures/sll_queue", "data_structure_heap"),
     ("Data_structures/dll_queue", "data_structure_heap"),
-    ("Data_structures/functional_queue", "data_structure_heap"),
     ("Data_structures/stack", "data_structure_heap"),
     ("Data_structures/priority_queue", "data_structure_heap"),
-    ("Data_structures/priority_queue_decrease_key", "data_structure_heap"),
     ("Data_structures/binary_indexed_tree", "data_structure_array"),
-    ("Engineering/minisat/vec", "engineering_heap"),
-    ("Projects/H_two_way_problem", "project_multi_func"),
+    ("Projects/verifast_two_stack_queue", "project_multi_func"),
+    ("Projects/verifast_composite_count", "project_multi_func"),
+    ("Projects/vst_bst_update_lookup", "project_multi_func"),
+    ("Projects/verifast_sentinel_splice", "project_multi_func"),
     # Multi-function Algorithms (6)
     ("Algorithms/sll_insertion_sort", "algorithm_heap"),
     ("Algorithms/sll_merge_sort", "algorithm_heap"),
@@ -100,6 +101,88 @@ VERDICT_SELECTION: list[tuple[str, str]] = [
 ]
 
 
+def prepare_project(rel, src, dest):
+    # PV-bench supplies an entry-only specification with the original executable C.
+    rocq = dest / "rocq"
+    rocq.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(src / "problem.md", dest)
+    shutil.copy2(src / "rocq/solution_spec.c", rocq / "solution.c")
+    definitions = ["rocq/spec_lib.v", "rocq/helper_lib.v"]
+    if (src / "rocq/math_audit.v").is_file():
+        definitions.append("rocq/math_audit.v")
+    for name in definitions:
+        shutil.copy2(src / name, dest / name)
+    manifest = json.loads((src / "manifest.json").read_text())
+    text = (rocq / "solution.c").read_text()
+    interfaces = contracts(text)
+    entries = manifest["entry_functions"]
+    if set(fn for fn, value in interfaces.items() if value) != set(entries):
+        raise ValueError("Expected an entry-contract-only project task")
+    save_json(dest / "task.json", {"case": rel, "source": "rocq/solution.c",
+        "entry_functions": entries, "public_definitions": definitions,
+        "fixed_contracts": [{"function":fn, "role":"entry", "text":interfaces[fn]} for fn in entries],
+        "fixed":["C tokens", "entry contracts", "external library interfaces", "public mathematical definitions"]})
+
+
+# Keep the original controls reproducible and repair their public interfaces too.
+VERDICT_CONTROLS = [
+    ("Engineering/minisat/vec", "engineering_heap"),
+    ("Data_structures/functional_queue", "data_structure_heap"),
+    ("Data_structures/priority_queue_decrease_key", "data_structure_heap"),
+]
+
+
+def restore_external_interfaces(public, reference):
+    path = public / "rocq/solution.c"
+    source = path.read_text()
+    metadata = json.loads((public / "task.json").read_text())
+    annotated = reference / "rocq/solution_annotated.c"
+    by_name = {}
+    def collect(path):
+        text = path.read_text()
+        definitions, declarations = scan(text)
+        for name, start, end in declarations:
+            values = annotations(text[start:end])
+            if values and name not in definitions:
+                choices = by_name.setdefault(name, [])
+                if values not in choices:
+                    choices.append(values)
+    collect(annotated)
+    pending = [annotated]
+    visited = {annotated}
+    while pending:
+        including = pending.pop()
+        for rel in re.findall(r'^\s*#\s*include\s+"([^"]+)"', including.read_text(), re.M):
+            header = including.parent / rel
+            if header.is_file() and header not in visited:
+                collect(header)
+                visited.add(header)
+                pending.append(header)
+    fixed = [item for item in metadata["fixed_contracts"] if item["role"] != "external_interface"]
+    changes = []
+    for name, start, end in external_declarations(source):
+        choices = by_name.get(name, [])
+        if not choices:
+            raise ValueError(f"{reference.name}: ambiguous or missing reference for {name}")
+        values = tuple(dict.fromkeys(a for group in choices for a in group))
+        fixed.extend({"function": name, "role": "external_interface", "text": a} for a in values)
+        if annotations(source[start:end]) != values:
+            changes.append((start, end, "\n" + "\n".join(values) + "\n"))
+    for start, end, replacement in reversed(changes):
+        source = source[:start] + replacement + source[end:]
+    # Preserve the existing order and records for already-correct interfaces.
+    ordered = []
+    for item in metadata["fixed_contracts"]:
+        if item in fixed:
+            ordered.append(item)
+            fixed.remove(item)
+    metadata["fixed_contracts"] = ordered + fixed
+    fixed_interfaces(source, metadata)
+    if changes:
+        path.write_text(source)
+    save_json(public / "task.json", metadata)
+
+
 def prepare_verdict_dataset() -> list[dict[str, Any]]:
     entries: list[dict[str, Any]] = []
     ds_root = EVAL_ROOT / "dataset" / "verdict"
@@ -107,7 +190,7 @@ def prepare_verdict_dataset() -> list[dict[str, Any]]:
     ds_root.mkdir(parents=True, exist_ok=True)
     gt_root.mkdir(parents=True, exist_ok=True)
 
-    for rel, category in VERDICT_SELECTION:
+    for rel, category in VERDICT_SELECTION + VERDICT_CONTROLS:
         case_id = slugify(rel)
         src_ds = ORIG_EVAL / "dataset" / rel
         if rel.startswith("Projects/"):
@@ -115,22 +198,26 @@ def prepare_verdict_dataset() -> list[dict[str, Any]]:
         else:
             src_gt = ORIG_EVAL / "groundtruth" / rel
 
-        if not src_ds.exists():
+        if not src_ds.exists() and not rel.startswith("Projects/"):
             raise FileNotFoundError(f"Missing cleaned source dataset: {src_ds}")
         if not src_gt.exists():
             raise FileNotFoundError(f"Missing groundtruth source: {src_gt}")
 
         dst_ds = ds_root / case_id
         dst_gt = gt_root / case_id
-        copy_clean_tree(src_ds, dst_ds)
+        if src_ds.is_dir():
+            copy_clean_tree(src_ds, dst_ds)
+        else:
+            prepare_project(rel, src_gt, dst_ds)
         copy_clean_tree(src_gt, dst_gt)
 
+        restore_external_interfaces(dst_ds, dst_gt)
         task_meta = json.loads((dst_ds / "task.json").read_text(encoding="utf-8"))
         c_path = dst_ds / "rocq" / "solution.c"
-        call_graph = extract_c_call_graph(c_path.read_text(encoding="utf-8"))
+        graph = call_graph(c_path.read_text(encoding="utf-8"))
 
         entry_fns = task_meta.get("entry_functions") or (
-            [task_meta["entry_function"]] if task_meta.get("entry_function") else list(call_graph.keys())[-1:]
+            [task_meta["entry_function"]] if task_meta.get("entry_function") else list(graph.keys())[-1:]
         )
 
         # Ensure header files referenced by #include "..." exist alongside solution.c
@@ -144,17 +231,24 @@ def prepare_verdict_dataset() -> list[dict[str, Any]]:
                         copy_header_with_deps(cand, target_h.parent)
                         break
 
+        if (rel, category) in VERDICT_CONTROLS:
+            continue
+        pending = json.loads((dst_gt / "manifest.json").read_text()).get("verification", {}).get("rocq_proof_checked") is False
+        status = "pending" if pending else "complete"
+        if not pending and not list((dst_gt / "rocq/groundtruth").glob("*_proof_manual.v")):
+            raise ValueError("Missing reference proof: " + rel)
         entries.append(
             {
                 "case_id": case_id,
                 "origin_case": rel,
+                "reference_proof_status": status,
                 "category": category,
                 "source_file": str(c_path.relative_to(EVAL_ROOT)),
                 "spec_lib": str((dst_ds / "rocq" / "spec_lib.v").relative_to(EVAL_ROOT)),
                 "entry_functions": entry_fns,
-                "function_count": len(call_graph),
-                "functions": list(call_graph.keys()),
-                "call_graph": call_graph,
+                "function_count": len(graph),
+                "functions": list(graph.keys()),
+                "call_graph": graph,
                 "groundtruth_dir": str(dst_gt.relative_to(EVAL_ROOT)),
                 "groundtruth_spec": str((dst_gt / "rocq" / "solution_spec.c").relative_to(EVAL_ROOT))
                 if (dst_gt / "rocq" / "solution_spec.c").exists()
@@ -169,7 +263,7 @@ def prepare_verdict_dataset() -> list[dict[str, Any]]:
         EVAL_ROOT / "manifests" / "verdict_cases.json",
         {
             "schema": "hybrid-eval.verdict-manifest.v1",
-            "description": "20 verified multi-function C benchmarks with cleaned initial tasks and host-side Rocq ground truth.",
+            "description": "Multi-function C benchmarks with cleaned initial tasks and host-side reference artifacts. Project reference proofs may be pending.",
             "total_cases": len(entries),
             "cases": entries,
         },

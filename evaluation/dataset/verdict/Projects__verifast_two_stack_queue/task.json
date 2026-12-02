@@ -1,0 +1,44 @@
+{
+  "case": "Projects/verifast_two_stack_queue",
+  "source": "rocq/solution.c",
+  "entry_functions": [
+    "two_stack_queue_client"
+  ],
+  "public_definitions": [
+    "rocq/spec_lib.v",
+    "rocq/helper_lib.v"
+  ],
+  "fixed_contracts": [
+    {
+      "function": "two_stack_queue_client",
+      "role": "entry",
+      "text": "/*@ With xs old Require 0 <= n && n <= 10000 && Zlength(xs) == n && Zlength(old) == n &&\n    IntArray::full(values,n,xs) * IntArray::full(out,n,old)\n Ensure __return == n && IntArray::full(values,n,xs) * IntArray::full(out,n,xs) */"
+    },
+    {
+      "function": "alloc_node",
+      "role": "external_interface",
+      "text": "/*@ Require emp\n    Ensure __return != 0 && __return->data == 0 && __return->next == 0 */"
+    },
+    {
+      "function": "release_node",
+      "role": "external_interface",
+      "text": "/*@ Require exists value next, p->data == value && p->next == next && emp\n    Ensure emp */"
+    },
+    {
+      "function": "alloc_stack",
+      "role": "external_interface",
+      "text": "/*@ Require emp Ensure __return != 0 && __return->head == 0 */"
+    },
+    {
+      "function": "release_stack",
+      "role": "external_interface",
+      "text": "/*@ Require exists head, p->head == head && emp Ensure emp */"
+    }
+  ],
+  "fixed": [
+    "C tokens",
+    "entry contracts",
+    "external library interfaces",
+    "public mathematical definitions"
+  ]
+}

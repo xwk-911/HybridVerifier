@@ -15,8 +15,15 @@
 
 /*@ Import Coq Require Import PVbench.Codeforces.examples_shard01.P081_432E_square_tiling.rocq.spec_lib */
 /*@ Extern Coq
+      (Pre : Z -> Z -> Prop)
+      (SquareTiling : Z -> Z -> list(list Z) -> Prop)
+      (Flatten : list(list Z) -> list Z)
       (Spec : Z -> Z -> list(list Z) -> Prop)
       (concat : {A} -> list(list A) -> list A)
+      (Znth : {A} -> Z -> list A -> A -> A)
+      (Zlength : {A} -> list A -> Z)
+      (Forall : {A} -> (A -> Prop) -> list A -> Prop)
+      (Permutation : {A} -> list A -> list A -> Prop)
 */
 
                                                                                                           

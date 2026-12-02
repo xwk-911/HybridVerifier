@@ -15,6 +15,21 @@
       "text": "/*@ With orig_u orig_v orig_w (g : G)\n\t\tRequire 2 <= n && n < INT_MAX &&\n\t\t\t\t1 <= m && m < INT_MAX &&\n\t\t\t\tarray_graph(n, m, orig_u, orig_v, orig_w, g) &&\n\t\t\t\tKruskalEnv(g) &&\n\t\t\t\tedge_arrays_ordered_by(m, orig_u, orig_v, orig_w,\n\t\t\t\torig_u, orig_v, orig_w, Zrange(0, m)) &&\n\t\t\tIntArray::full(u, m, orig_u) *\n\t\t\tIntArray::full(v, m, orig_v) *\n\t\t\tIntArray::full(w, m, orig_w)\n\t\tEnsure exists l_u l_v l_w edge_order lru lrv lrw rg,\n\t\t\t\treturn_is_mst(g, rg) &&\n\t\t\t\tafter_sorted_edge_of_input(m, orig_u, orig_v, orig_w,\n\t\t\t\t\tl_u, l_v, l_w, edge_order) &&\n\t\t\t\tkruskal_result_graph_matches_array(lru, lrv, lrw, g, rg) &&\n\t\t\t\t__return != 0 &&\n\t\t\t\tIntArray::full(u, m, l_u) *\n\t\t\t\tIntArray::full(v, m, l_v) *\n\t\t\t\tIntArray::full(w, m, l_w) *\n\t\t\t\tIntArray::full(__return -> ru, n - 1, lru) *\n\t\t\tIntArray::full(__return -> rv, n - 1, lrv) *\n\t\t\tIntArray::full(__return -> rw, n - 1, lrw)\n*/",
       "function": "kruskal",
       "role": "entry"
+    },
+    {
+      "function": "malloc_int_array",
+      "role": "external_interface",
+      "text": "/*@ Require n > 0 && emp\n\tEnsure IntArray::undef_full(__return, n)\n*/"
+    },
+    {
+      "function": "free_int_array",
+      "role": "external_interface",
+      "text": "/*@ With n l\n\tRequire IntArray::full(a, n, l)\n\tEnsure emp\n*/"
+    },
+    {
+      "function": "malloc_mst_tree",
+      "role": "external_interface",
+      "text": "/*@ Require emp\n\tEnsure __return != 0 &&\n\t\thas_permission(&(__return -> ru)) *\n\t\thas_permission(&(__return -> rv)) *\n\t\thas_permission(&(__return -> rw))\n*/"
     }
   ],
   "public_definitions": [

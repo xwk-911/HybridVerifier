@@ -1,38 +1,78 @@
 # HybridVerifier Evaluation
 
-用于评估混合规约验证器的三项核心研究问题（详见 `/home/kevinx/sac-c-parser-cloud/eval-plan.md`）：
+The evaluation covers three research questions from the [evaluation plan](../../eval-plan.md).
 
-- **RQ1（规约缺陷定位）**：`configs/rq1_localize.json` + `rq1_runner.py`
-- **RQ2（端到端 Verdict 并行验证）**：`configs/verdict_formal.json` vs `configs/verdict_hybrid.json` + `verdict_runner.py`
-- **RQ3（HoarePrompt 消融）**：`configs/verdict_hoareprompt.json` 及 RQ1 的 `hoareprompt` 分支
+- **RQ1 — Contract defect localization.** Compare HybridVerifier and HoarePrompt on the same defects using [rq1_runner.py](rq1_runner.py) and the [RQ1 configuration](configs/rq1_localize.json).
+- **RQ2 — End-to-end parallel verification.** Compare the [formal](configs/verdict_formal.json) and [hybrid](configs/verdict_hybrid.json) Verdict configurations using [verdict_runner.py](verdict_runner.py).
+- **RQ3 — HoarePrompt ablation.** Use the `hoareprompt` method in RQ1 and the [HoarePrompt configuration](configs/verdict_hoareprompt.json) for Verdict.
 
-默认模型配置均为 **`codex-personal` / `gpt-6.2-sol`（GPT-6.2 Sol, reasoning=high）**，可在 `configs/*.json` 中统一修改。
+All configurations default to `codex-personal` with `gpt-6.2-sol` and `reasoning=high`.
 
-## 目录结构
+## Directory layout
 
-- `configs/`：独立实验参数配置（模型、并发槽位 $N$、超时、容器配额、updater 参数）
-- `prompts/`：独立启动提示词（`verdict_worker.md`、`align_hybrid.md`、`align_hoareprompt.md`、`rq1_hybrid.md`、`rq1_hoareprompt.md`）
-- `skills/`：轻量专用 Skill（`hybrid-align/SKILL.md`、`hoareprompt-align/SKILL.md`）
-- `runtime/`：Docker 隔离运行时（`Experiment.Dockerfile`、`run_container.py`、`verification_client.py`）
-- `manifests/`：样本与真值清单模板（复制 `*.example.json` 为 `rq1_cases.json` / `verdict_cases.json` 后填入具体案例）
-- `dataset/`：清理后的初始任务输入（不含参考证明）
-- `runs/`、`checks/`、`results/`、`controller/`：运行产物，默认已被 `.gitignore` 忽略
+- [configs/](configs/) contains model settings, worker counts, timeouts, container limits, and updater settings.
+- [prompts/](prompts/) contains the RQ1, Verdict worker, and alignment prompts.
+- [skills/](skills/) contains the HybridVerifier and HoarePrompt alignment skills.
+- [runtime/](runtime/) contains the experiment Dockerfile, container launcher, and verification client.
+- [manifests/](manifests/) contains host-side case lists and RQ1 labels.
+- [dataset/](dataset/) contains the public inputs used to initialize clean workspaces. Reference proofs are kept separately.
+- Git ignores generated artifacts under `runs/`, `checks/`, `results/`, and `controller/`.
 
-## 快速检查（不启动真实实验）
+## Working directory
+
+From the root of the `HybridVerifier` repository, enter the evaluation directory once. Run all subsequent commands from there.
 
 ```bash
-cd /home/kevinx/sac-c-parser-cloud/HybridVerifier
-
-# 校验 RQ1 与三套 Verdict 配置、Prompt、Skill 与 Docker 隔离命令
-python3 evaluation/rq1_runner.py --config evaluation/configs/rq1_localize.json --dry-run
-python3 evaluation/verdict_runner.py --config evaluation/configs/verdict_formal.json --dry-run
-python3 evaluation/verdict_runner.py --config evaluation/configs/verdict_hybrid.json --dry-run
-python3 evaluation/verdict_runner.py --config evaluation/configs/verdict_hoareprompt.json --dry-run
+cd evaluation
 ```
 
-## 构建隔离镜像（需要运行实验时）
+## Validate the configurations
+
+These dry runs check the configurations, prompts, and skills and print the planned Docker commands. They do not start containers or call a model.
 
 ```bash
-cd /home/kevinx/sac-c-parser-cloud/HybridVerifier
-docker build -f evaluation/runtime/Experiment.Dockerfile -t hybridverifier-eval:latest .
+python3 rq1_runner.py --config configs/rq1_localize.json --dry-run
+python3 verdict_runner.py --config configs/verdict_formal.json --dry-run
+python3 verdict_runner.py --config configs/verdict_hybrid.json --dry-run
+python3 verdict_runner.py --config configs/verdict_hoareprompt.json --dry-run
+```
+
+## Build the experiment image
+
+Live runs require Docker, Python 3.11 or later, `jsonschema`, and a working `codex-personal` account. Build the experiment image using the locally cached base image specified in [build.json](configs/build.json).
+
+```bash
+python3 build_image.py
+```
+
+## Run a single case
+
+Choose a fresh run ID when creating a run. Each method and each verification attempt starts from a fresh copy of the public inputs.
+
+### RQ1
+
+Create the run, evaluate both localization methods, and score the results. To run the methods separately, pass `--method hybrid` or `--method hoareprompt` to the runner and reuse the same run ID for the remaining method.
+
+```bash
+python3 create_run.py --config configs/rq1_localize.json --run-id rq1-local --case mut__motivating_insertion_sort_detach
+python3 rq1_runner.py --config configs/rq1_localize.json --run-id rq1-local --case mut__motivating_insertion_sort_detach
+python3 rq1_runner.py --score runs/rq1-local
+```
+
+### Verdict
+
+Create a run for insertion sort, check its frozen inputs, and run the smoke test.
+
+```bash
+python3 create_run.py --config configs/verdict_formal.json --run-id verdict-local --case Algorithms__sll_insertion_sort
+python3 check_run_ready.py --run-id verdict-local --skip-completed
+python3 verdict_smoke.py --run-id verdict-local --case Algorithms__sll_insertion_sort
+```
+
+For function-level parallel verification, use `verdict_runner.py` with `--case` for each selected case or `--screen` for the configured screening subset. Add `--dry-run` to preview the selection. The formal runner checks readiness for the entire selection before its first model call. To resume a run, use the same run ID and `--skip-completed`. The runner reuses matching preflight records and skips cases with valid proof certificates. See the [Verdict protocol](VERDICT_PROTOCOL.md) for scheduling and reconciliation details.
+
+To run a command in the frozen workspace, use its generated launcher. For example, list the files for the insertion sort case with
+
+```bash
+python3 runs/verdict-local/container.py --case Algorithms__sll_insertion_sort -- ls
 ```

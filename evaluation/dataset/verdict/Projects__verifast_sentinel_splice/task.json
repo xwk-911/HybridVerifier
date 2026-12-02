@@ -1,0 +1,44 @@
+{
+  "case": "Projects/verifast_sentinel_splice",
+  "source": "rocq/solution.c",
+  "entry_functions": [
+    "sentinel_splice_client"
+  ],
+  "public_definitions": [
+    "rocq/spec_lib.v",
+    "rocq/helper_lib.v"
+  ],
+  "fixed_contracts": [
+    {
+      "function": "sentinel_splice_client",
+      "role": "entry",
+      "text": "/*@ With xs ys old Require 0 <= n && 0 <= m && n+m <= 10000 &&\n    Zlength(xs) == n && Zlength(ys) == m && Zlength(old) == n+m &&\n    IntArray::full(left,n,xs) * IntArray::full(right,m,ys) * IntArray::full(out,n+m,old)\n Ensure __return == n+m && IntArray::full(left,n,xs) * IntArray::full(right,m,ys) *\n    IntArray::full(out,n+m,app(xs,ys)) */"
+    },
+    {
+      "function": "alloc_node",
+      "role": "external_interface",
+      "text": "/*@ Require emp Ensure __return != 0 && __return->data == 0 && __return->next == 0 */"
+    },
+    {
+      "function": "release_node",
+      "role": "external_interface",
+      "text": "/*@ Require exists value next, p->data == value && p->next == next && emp Ensure emp */"
+    },
+    {
+      "function": "alloc_queue",
+      "role": "external_interface",
+      "text": "/*@ Require emp Ensure __return != 0 && __return->first == 0 && __return->last == 0 */"
+    },
+    {
+      "function": "release_queue",
+      "role": "external_interface",
+      "text": "/*@ Require exists first last, q->first == first && q->last == last && emp Ensure emp */"
+    }
+  ],
+  "fixed": [
+    "C tokens",
+    "entry contracts",
+    "external library interfaces",
+    "public mathematical definitions"
+  ]
+}

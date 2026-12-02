@@ -1,0 +1,109 @@
+{
+  "source": {
+    "dataset": "VeriFast stack composed into an amortized two-stack FIFO",
+    "repository": "https://github.com/verifast/verifast",
+    "commit": "0a83dba42db7ce0b445034ece5298afe980e57dc",
+    "proof_files": [
+      "examples/tutorial/solutions/stack_solution.c"
+    ],
+    "reference_artifacts": [
+      {
+        "repository": "verifast/verifast",
+        "commit": "0a83dba42db7ce0b445034ece5298afe980e57dc",
+        "source_path": "examples/tutorial/solutions/stack_solution.c",
+        "url": "https://raw.githubusercontent.com/verifast/verifast/0a83dba42db7ce0b445034ece5298afe980e57dc/examples/tutorial/solutions/stack_solution.c",
+        "local_path": "records/project-reference-sources-20261114/VeriFast/examples/tutorial/solutions/stack_solution.c",
+        "sha256": "f06966d607adef38c7fa36a43715686e8afbb69594a7b0cf18c7cc544b1e247e",
+        "bytes": 2511
+      }
+    ],
+    "local_reference_manifest": "records/project-reference-sources-20261114/manifest.json"
+  },
+  "dry_c_line_range": [
+    80,
+    120
+  ],
+  "verification": {
+    "status": "symbolic_execution_passed_proof_pending",
+    "symbolic_execution_passed": true,
+    "rocq_proof_checked": false,
+    "native_export_evidence": {
+      "path": "evaluation/checks/extension-20261114T104104Z-75ed12eb/result.json",
+      "sha256": "4ccd430219ea54b490c644f249f6ac888cd954c04f4789f4df080cfac66ed2e3"
+    },
+    "vc_typechecked": true,
+    "vc_typecheck_evidence": {
+      "path": "evaluation/checks/extension-20261114T104104Z-75ed12eb/result.json",
+      "sha256": "4ccd430219ea54b490c644f249f6ac888cd954c04f4789f4df080cfac66ed2e3"
+    },
+    "proof_policy": "skip_for_project_tasks"
+  },
+  "adaptations": [
+    "Retain the typed create/push/pop/dispose translation of the existing stack proof.",
+    "Compose two stacks with logical queue sequence front++rev(back); transfer only when front is empty.",
+    "Transfer frees old nodes and allocates replacements via the unchanged stack APIs.",
+    "The two-stack queue and array client are new compositions and have no claimed upstream implementation proof."
+  ],
+  "environment_assumptions": [
+    "Typed stack and node allocations succeed on normal-return executions.",
+    "Input and output integer buffers are disjoint and have length at most10000.",
+    "The original pinned VeriFast proof annotations are retained, not replayed."
+  ],
+  "id": "verifast_two_stack_queue",
+  "entry_functions": [
+    "two_stack_queue_client"
+  ],
+  "function_count": 10,
+  "dry_c_lines": 89,
+  "call_edges": [
+    [
+      "queue_drain",
+      "queue_take"
+    ],
+    [
+      "queue_take",
+      "stack_empty"
+    ],
+    [
+      "queue_take",
+      "stack_pop"
+    ],
+    [
+      "queue_take",
+      "stack_reverse_transfer"
+    ],
+    [
+      "stack_fill",
+      "stack_push"
+    ],
+    [
+      "stack_reverse_transfer",
+      "stack_empty"
+    ],
+    [
+      "stack_reverse_transfer",
+      "stack_pop"
+    ],
+    [
+      "stack_reverse_transfer",
+      "stack_push"
+    ],
+    [
+      "two_stack_queue_client",
+      "queue_drain"
+    ],
+    [
+      "two_stack_queue_client",
+      "stack_create"
+    ],
+    [
+      "two_stack_queue_client",
+      "stack_dispose"
+    ],
+    [
+      "two_stack_queue_client",
+      "stack_fill"
+    ]
+  ],
+  "vc_interface_field_count": 64
+}

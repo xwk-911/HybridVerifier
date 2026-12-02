@@ -1,32 +1,24 @@
-#include "Data_structures/union_find/union_find_def.h"
+#include "union_find_def.h"
 
 int* malloc_int_array(int n)
-
+/*@ Require n > 0 && emp
+	Ensure IntArray::undef_full(__return, n)
+*/
 ;
 /*@ Extern Coq (G :: *) */
 /*@ Extern Coq (KruskalEnv : G -> Prop) */
 /*@ Extern Coq (Zrange : Z -> Z -> list Z) */
 /*@ Extern Coq (Permutation : list Z -> list Z -> Prop) */
+/*@ Extern Coq (Znth : {A} -> Z -> list A -> A -> A) */
+/*@ Extern Coq (Zlength : {A} -> list A -> Z) */
+/*@ Extern Coq (Forall : {A} -> (A -> Prop) -> list A -> Prop) */
 /*@ Extern Coq (array_graph : Z -> Z -> list Z -> list Z -> list Z -> G -> Prop) */
 /*@ Extern Coq (edge_arrays_ordered_by : Z -> list Z -> list Z -> list Z -> list Z -> list Z -> list Z -> list Z -> Prop) */
 /*@ Extern Coq (after_sorted_edge_of_input : Z -> list Z -> list Z -> list Z -> list Z -> list Z -> list Z -> list Z -> Prop) */
 /*@ Extern Coq (same_outside_edge_arrays_range : list Z -> list Z -> list Z -> list Z -> list Z -> list Z -> list Z -> list Z -> Z -> Z -> Prop) */
 /*@ Extern Coq (edge_arrays_partitioned_by_weight_at : list Z -> Z -> Z -> Z -> Prop) */
-/*@ Extern Coq (edge_arrays_range_sorted_by_weight : list Z -> Z -> Z -> Prop) */
-/*@ Extern Coq (St :: *) */
-/*@ Extern Coq (kruskal_scan_state : G -> list Z -> Z -> Z -> St -> Prop) */
-/*@ Extern Coq (kruskal_scan_phase : G -> St -> Z -> Prop) */
-/*@ Extern Coq (output_prefix_matches_state : G -> Z -> list Z -> list Z -> list Z -> St -> Prop) */
-/*@ Extern Coq (initStPred : G -> St -> Prop) */
-/*@ Extern Coq (kruskal_state_is : St -> St -> Prop) */
-/*@ Extern Coq (kruskal_state_graph_matches : G -> St -> Prop) */
-/*@ Extern Coq (union_find_connectivity_matches_state : G -> St -> (Z -> Z) -> Prop) */
-/*@ Extern Coq (selected_edge_is_min_edge : G -> list Z -> Z -> St -> Z -> Prop) */
-/*@ Extern Coq (selected_edge_pair : G -> Z -> Z -> Z -> Prop) */
-/*@ Extern Coq (selected_edge_add_to_mst : St -> St -> Z -> Z -> Z -> Prop) */
 /*@ Extern Coq (return_is_mst : G -> G -> Prop) */
 /*@ Extern Coq (kruskal_result_graph_matches_array : list Z -> list Z -> list Z -> G -> G -> Prop) */
-/*@ Import Coq Local Open Scope monad */
 /*@ Import Coq Require Import PVbench.Algorithms.kruskal_union_find.rocq.spec_lib */
 /*@ Import Coq Require Import ListLib.Base.Positional */
 /*@ Import Coq From SumLib Require Import ZRange */
@@ -59,7 +51,10 @@ int* malloc_int_array(int n)
                                                         
                                                    
 void free_int_array(int* a)
-
+/*@ With n l
+	Require IntArray::full(a, n, l)
+	Ensure emp
+*/
 ;
 
 struct mst_tree {
@@ -69,7 +64,12 @@ struct mst_tree {
 };
 
 struct mst_tree* malloc_mst_tree()
-
+/*@ Require emp
+	Ensure __return != 0 &&
+		has_permission(&(__return -> ru)) *
+		has_permission(&(__return -> rv)) *
+		has_permission(&(__return -> rw))
+*/
 ;
 
 void swap_int(int* a, int* b)

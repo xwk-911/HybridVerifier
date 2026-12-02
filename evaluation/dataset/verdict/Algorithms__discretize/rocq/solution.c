@@ -9,6 +9,10 @@
  */
 /*@ Extern Coq
       (discretize_result : list Z -> list Z -> Z -> Prop)
+      (Permutation : {A} -> list A -> list A -> Prop)
+      (Znth : {A} -> Z -> list A -> A -> A)
+      (Zlength : {A} -> list A -> Z)
+      (Forall : {A} -> (A -> Prop) -> list A -> Prop)
  */
 /*@ Import Coq Require Import PVbench.Algorithms.discretize.rocq.spec_lib */
 

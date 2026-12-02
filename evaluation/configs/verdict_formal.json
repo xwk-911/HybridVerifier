@@ -18,7 +18,9 @@
     "reasoning": "high",
     "timeout_seconds": 3600,
     "prompt": "prompts/verdict_worker.md",
-    "skill": "../.agents/skills/hybrid/SKILL.md"
+    "skill": "../.agents/skills/vc-proving/SKILL.md",
+    "tool_output_chars": 16000,
+    "assumption_prompt": "prompts/verdict_assumptions.md"
   },
   "reconciliation": {
     "max_rounds": 12,
@@ -37,5 +39,39 @@
     "tmpfs_size": "256m",
     "network_mode": "none",
     "read_only_root": true
+  },
+  "smoke": {
+    "prompt": "prompts/verdict_smoke.md"
+  },
+  "case_timeout_seconds": 2400,
+  "coq_preludes": {
+    "Algorithms__kruskal_union_find": [
+      "Require Import MonadLib.Monad.",
+      "Import MonadNotation."
+    ]
+  },
+  "screen_cases": [
+    "Projects__verifast_sentinel_splice",
+    "Algorithms__kruskal_union_find",
+    "Codeforces__examples_shard01__P081_432E_square_tiling",
+    "Algorithms__non_overlapping_intervals"
+  ],
+  "tool_timeouts": {
+    "export_seconds": 180,
+    "check_seconds": 240,
+    "bash_seconds": 120
+  },
+  "reference_support": {
+    "Algorithms__kruskal_union_find": "runtime/reference-support/safeexec"
+  },
+  "preflight": {
+    "reference_check_seconds": 1500,
+    "external_predicates": {
+      "Algorithms__kruskal_union_find": {
+        "rocq/helper_lib.v": [
+          "Parameter UF : Z -> Z -> (Z -> Z) -> Assertion."
+        ]
+      }
+    }
   }
 }

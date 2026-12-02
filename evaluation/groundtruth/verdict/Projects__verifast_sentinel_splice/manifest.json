@@ -1,0 +1,103 @@
+{
+  "source": {
+    "dataset": "VeriFast constant-time sentinel list splice with FIFO client",
+    "repository": "https://github.com/verifast/verifast",
+    "commit": "0a83dba42db7ce0b445034ece5298afe980e57dc",
+    "proof_files": [
+      "examples/iter.c",
+      "examples/tutorial/queue.c"
+    ],
+    "reference_artifacts": [
+      {
+        "repository": "verifast/verifast",
+        "commit": "0a83dba42db7ce0b445034ece5298afe980e57dc",
+        "source_path": "examples/iter.c",
+        "url": "https://raw.githubusercontent.com/verifast/verifast/0a83dba42db7ce0b445034ece5298afe980e57dc/examples/iter.c",
+        "local_path": "records/project-reference-sources-20261114/VeriFast/examples/iter.c",
+        "sha256": "00723e35e64d4d6c846ecea88299b005d0c7e366bca4c45e0d90de961aa95aa1",
+        "bytes": 12112
+      },
+      {
+        "repository": "verifast/verifast",
+        "commit": "0a83dba42db7ce0b445034ece5298afe980e57dc",
+        "source_path": "examples/tutorial/queue.c",
+        "url": "https://raw.githubusercontent.com/verifast/verifast/0a83dba42db7ce0b445034ece5298afe980e57dc/examples/tutorial/queue.c",
+        "local_path": "records/project-reference-sources-20261114/VeriFast/examples/tutorial/queue.c",
+        "sha256": "67a4f79c40ecaf4f18d09fa55684d10619ed1e7b45da98657e48a1c57fd69ad4",
+        "bytes": 3003
+      }
+    ],
+    "local_reference_manifest": "records/project-reference-sources-20261114/manifest.json"
+  },
+  "dry_c_line_range": [
+    80,
+    120
+  ],
+  "verification": {
+    "status": "symbolic_execution_passed_proof_pending",
+    "symbolic_execution_passed": true,
+    "rocq_proof_checked": false,
+    "native_export_evidence": {
+      "path": "evaluation/checks/extension-20261114T095707Z-93768c39/result.json",
+      "sha256": "8f807599529bcff08da20c832daa3cc7d8a81be10b642cdf77517db692991290"
+    },
+    "vc_typechecked": true,
+    "vc_typecheck_evidence": {
+      "path": "evaluation/checks/extension-20261114T095707Z-93768c39/result.json",
+      "sha256": "8f807599529bcff08da20c832daa3cc7d8a81be10b642cdf77517db692991290"
+    },
+    "proof_policy": "skip_for_project_tasks"
+  },
+  "adaptations": [
+    "Translate iter.c llist_append to queue_splice, preserving both branches and constant-time sentinel reuse.",
+    "Map node.value/next to list.data/next and llist.first/last to queue.first/last.",
+    "Use the equivalent typed FIFO primitives and explicit successful-allocation interfaces.",
+    "The two-array fill/splice/drain/dispose composition is new; no upstream client proof is claimed."
+  ],
+  "environment_assumptions": [
+    "Typed node and queue allocations succeed on normal-return executions.",
+    "The two input arrays and output own disjoint integer storage, with combined length at most10000.",
+    "Pinned upstream proof annotations are retained; their original verifier has not been replayed."
+  ],
+  "id": "verifast_sentinel_splice",
+  "entry_functions": [
+    "sentinel_splice_client"
+  ],
+  "function_count": 9,
+  "dry_c_lines": 90,
+  "call_edges": [
+    [
+      "queue_drain",
+      "queue_empty"
+    ],
+    [
+      "queue_drain",
+      "queue_get"
+    ],
+    [
+      "queue_fill",
+      "queue_put"
+    ],
+    [
+      "sentinel_splice_client",
+      "queue_create"
+    ],
+    [
+      "sentinel_splice_client",
+      "queue_dispose"
+    ],
+    [
+      "sentinel_splice_client",
+      "queue_drain"
+    ],
+    [
+      "sentinel_splice_client",
+      "queue_fill"
+    ],
+    [
+      "sentinel_splice_client",
+      "queue_splice"
+    ]
+  ],
+  "vc_interface_field_count": 55
+}

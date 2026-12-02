@@ -1,5 +1,0 @@
-From PVbench.Data_structures.sll_queue.rocq.groundtruth Require Import sll_queue_store_strategy_goal sll_queue_store_strategy_proof.
-
-Module sll_queue_store_Strategy_Correctness : sll_queue_store_Strategy_Correct.
-  Include sll_queue_store_strategy_proof.
-End sll_queue_store_Strategy_Correctness.

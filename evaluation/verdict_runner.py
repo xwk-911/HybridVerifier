@@ -12,6 +12,11 @@ and Docker commands without launching any LLM or container runs.
 from __future__ import annotations
 
 import argparse
+import errno
+import math
+import subprocess
+import signal
+import uuid
 from pathlib import Path
 import shlex
 import sys
@@ -19,13 +24,13 @@ from typing import Any
 
 from lib.common import (
     EVAL_ROOT,
-    EventLogger,
-    extract_c_call_graph,
     load_json,
     resolve_eval_path,
-    save_json,
-    utc_now,
 )
+from check_run_ready import check_ready, run_lock
+from create_run import create, safe_name
+from lib.verdict_schedule import run_case
+from lib.rollback_inventory import inventory
 from runtime.run_container import build_docker_command
 
 
@@ -40,6 +45,10 @@ def validate_verdict_config(cfg: dict[str, Any]) -> list[str]:
             f"Invalid concurrency split: total={total}, formal={formal}, align={align}"
         )
 
+    for action in ("export_seconds", "check_seconds", "bash_seconds"):
+        value = cfg.get("tool_timeouts", {}).get(action)
+        if type(value) not in (int, float) or not math.isfinite(value) or value <= 0:
+            errors.append(f"Invalid tool_timeouts.{action}")
     mode = cfg.get("mode")
     if mode not in {"verdict_formal", "verdict_hybrid", "verdict_hoareprompt"}:
         errors.append(f"Unsupported mode: {mode}")
@@ -68,45 +77,66 @@ def validate_verdict_config(cfg: dict[str, Any]) -> list[str]:
     return errors
 
 
-def init_case_layout(run_dir: Path, case_id: str, cfg: dict[str, Any]) -> dict[str, Path]:
-    case_dir = run_dir / "cases" / case_id
-    workspace_dir = case_dir / "workspace"
-    artifacts_dir = case_dir / "artifacts"
-    controller_dir = run_dir / "controller" / case_id
-    for d in (workspace_dir, artifacts_dir, controller_dir):
-        d.mkdir(parents=True, exist_ok=True)
-    registry_path = controller_dir / "contracts.json"
-    if not registry_path.exists():
-        save_json(
-            registry_path,
-            {
-                "case_id": case_id,
-                "version": 0,
-                "created_at": utc_now(),
-                "mode": cfg["mode"],
-                "functions": {},
-                "revisions": [],
-            },
-        )
-    return {
-        "case_dir": case_dir,
-        "workspace": workspace_dir,
-        "artifacts": artifacts_dir,
-        "controller": controller_dir,
-        "registry": registry_path,
-    }
+def completed(run, case):
+    try:
+        return has_certificates(run, case)
+    except (OSError, KeyError, ValueError):
+        return False
+
+
+def has_certificates(run, case):
+    path = run / "controller" / case / "summary.json"
+    if not path.exists():
+        return False
+    summary = load_json(path)
+    certificates = summary.get("certificates", {})
+    if not summary.get("coqchk_passed") or not certificates or set(certificates) != set(summary["versions"]):
+        return False
+    for receipt in certificates.values():
+        path = run / receipt
+        if not path.resolve().is_relative_to(run / "cases" / case) or not path.is_file():
+            return False
+        data = load_json(path)
+        if data.get("status") != "passed" or not data.get("final_interfaces"):
+            return False
+    return True
+
+
+def archive_attempts(run, case):
+    private = run / "controller" / case
+    work = run / "cases" / case / "attempts"
+    if private.exists() or work.exists():
+        archive = run / "controller/history" / case / uuid.uuid4().hex
+        archive.mkdir(parents=True)
+        if private.exists():
+            private.rename(archive / "controller")
+        if work.exists():
+            work.rename(archive / "attempts")
+
+
+def reap(run):
+    from lib.live import remove_container
+    names = subprocess.check_output(["docker", "ps", "-aq", "--filter", "label=hv.eval.run=" + run.name], text=True)
+    for identifier in names.split():
+        remove_container(identifier)
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, required=True, help="Path to verdict_*.json config")
     parser.add_argument("--run-id", default="dry-run-preview", help="Run identifier under runs/")
-    parser.add_argument("--case", help="Optional single case_id filter")
+    parser.add_argument("--case", action="append", help="Optional single case_id filter")
+    parser.add_argument("--skip-completed", action="store_true", help="Reuse passed cases with kernel receipts")
+    parser.add_argument("--screen", action="store_true", help="Use the config screen_cases subset")
     parser.add_argument("--dry-run", action="store_true", help="Validate setup and print execution plan only")
     args = parser.parse_args()
 
     cfg_path = args.config.resolve()
     cfg = load_json(cfg_path)
+    if args.screen:
+        if args.case or not cfg.get("screen_cases"):
+            parser.error("--screen requires config screen_cases and no --case overrides")
+        args.case = cfg["screen_cases"]
     errors = validate_verdict_config(cfg)
     if errors:
         for err in errors:
@@ -116,10 +146,11 @@ def main() -> int:
     manifest = load_json(resolve_eval_path(cfg["manifest"]))
     cases = manifest.get("cases", [])
     if args.case:
-        cases = [c for c in cases if c.get("case_id") == args.case]
-        if not cases:
-            sys.stderr.write(f"[ERROR] Case not found in manifest: {args.case}\n")
-            return 2
+        by_id = {case["case_id"]: case for case in cases}
+        missing = set(args.case) - by_id.keys()
+        if missing:
+            parser.error(f"Unknown cases: {sorted(missing)}")
+        cases = [by_id[name] for name in dict.fromkeys(args.case)]
 
     container_cfg = cfg.get("container", {})
     conc = cfg["concurrency"]
@@ -140,39 +171,52 @@ def main() -> int:
     if args.dry_run:
         sample_ws = EVAL_ROOT / "runs" / args.run_id / "cases" / (cases[0]["case_id"] if cases else "sample") / "workspace"
         docker_cmd = build_docker_command(
-            image=container_cfg.get("image", "hybridverifier-eval:latest"),
+            **container_cfg,
             workspace_dir=sample_ws,
-            cpus=container_cfg.get("cpus", 2),
-            memory=container_cfg.get("memory", "4g"),
-            pids_limit=container_cfg.get("pids_limit", 128),
-            tmpfs_size=container_cfg.get("tmpfs_size", "256m"),
-            network_mode=container_cfg.get("network_mode", "none"),
-            read_only_root=container_cfg.get("read_only_root", True),
             command=["/bin/bash", "-lc", "echo ready"],
         )
         print("Sample Docker isolation command:")
         print("  " + shlex.join(docker_cmd))
         return 0
 
-    run_dir = EVAL_ROOT / "runs" / args.run_id
-    save_json(run_dir / "controller" / "config.snapshot.json", cfg)
-    logger = EventLogger(run_dir / "controller" / "events.jsonl")
-    logger.emit("run_initialized", run_id=args.run_id, mode=cfg["mode"], cases=[c["case_id"] for c in cases])
-
-    for case in cases:
-        case_id = case["case_id"]
-        paths = init_case_layout(run_dir, case_id, cfg)
-        src_path = resolve_eval_path(case["source_file"])
-        call_graph = extract_c_call_graph(src_path.read_text(encoding="utf-8")) if src_path.exists() else {}
-        save_json(paths["controller"] / "call_graph.json", call_graph)
-        logger.emit("case_prepared", case_id=case_id, source_exists=src_path.exists(), functions=list(call_graph.keys()))
-
-    print(
-        f"Initialized run directory at {run_dir}. "
-        "Connect your provider launch adapter in verdict_runner.py before starting live runs."
-    )
-    return 0
+    if cfg["mode"] != "verdict_formal":
+        parser.error("Live alignment backend is not configured")
+    run_dir = EVAL_ROOT / "runs" / safe_name(args.run_id)
+    if not run_dir.exists():
+        try:
+            create(cfg_path, args.run_id, case_ids)
+        except OSError as exc:
+            if exc.errno not in {errno.EEXIST, errno.ENOTEMPTY} or not (run_dir / "run.json").is_file():
+                raise
+    frozen = load_json(run_dir / "run.json")
+    if frozen["config"].get("mode") != cfg["mode"]:
+        parser.error("Frozen mode does not match selected configuration")
+    selected = case_ids if args.case else list(frozen["cases"])
+    if set(selected) - frozen["cases"].keys():
+        parser.error("Case absent from frozen run")
+    with run_lock(run_dir):
+        reap(run_dir)
+        if not check_ready(run_dir, selected, skip_completed=True):
+            return 2
+        passed = True
+        try:
+            for case in selected:
+                if args.skip_completed and completed(run_dir, case):
+                    print(case, "previously passed", flush=True)
+                    continue
+                archive_attempts(run_dir, case)
+                result = run_case(run_dir, case)
+                inventory(run_dir, case)
+                print(case, result["status"], result["reconciliation_round"], flush=True)
+                passed &= result["coqchk_passed"]
+        finally:
+            reap(run_dir)
+    return 0 if passed else 1
 
 
 if __name__ == "__main__":
+    def interrupted(signum, frame):
+        raise KeyboardInterrupt
+
+    signal.signal(signal.SIGTERM, interrupted)
     raise SystemExit(main())

@@ -1,0 +1,34 @@
+{
+  "case": "Projects/verifast_composite_count",
+  "source": "rocq/solution.c",
+  "entry_functions": [
+    "composite_insert_count_client"
+  ],
+  "public_definitions": [
+    "rocq/spec_lib.v",
+    "rocq/helper_lib.v"
+  ],
+  "fixed_contracts": [
+    {
+      "function": "composite_insert_count_client",
+      "role": "entry",
+      "text": "/*@ With ctx rt old Require focus != 0 && n == Depth(ctx)+1 && 1 <= n && n <= 10000 &&\n    Fits(ctx,2+Size(rt)) && Zlength(old) == n && View(focus,ctx,Branch(focus,Empty,rt)) * IntArray::full(counts,n,old)\n Ensure __return == Total(ctx,2+Size(rt)) && IntArray::full(counts,n,CountPath(ctx,2+Size(rt))) */"
+    },
+    {
+      "function": "alloc_node",
+      "role": "external_interface",
+      "text": "/*@ Require emp Ensure __return != 0 && __return->left == 0 && __return->right == 0 && __return->parent == 0 && __return->count == 0 */"
+    },
+    {
+      "function": "release_node",
+      "role": "external_interface",
+      "text": "/*@ Require exists left right parent count, p->left == left && p->right == right && p->parent == parent && p->count == count && emp Ensure emp */"
+    }
+  ],
+  "fixed": [
+    "C tokens",
+    "entry contracts",
+    "external library interfaces",
+    "public mathematical definitions"
+  ]
+}

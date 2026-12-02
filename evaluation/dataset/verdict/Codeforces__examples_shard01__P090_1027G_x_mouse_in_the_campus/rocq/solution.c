@@ -12,8 +12,13 @@
                      
 /*@ Import Coq Require Import PVbench.Codeforces.examples_shard01.P090_1027G_x_mouse_in_the_campus.rocq.spec_lib */
 /*@ Extern Coq
+      (CatchesAll : Z -> Z -> list Z -> Prop)
       (Pre : Z -> Z -> Prop)
       (Spec : Z -> Z -> Z -> Prop)
+      (Znth : {A} -> Z -> list A -> A -> A)
+      (Zlength : {A} -> list A -> Z)
+      (Forall : {A} -> (A -> Prop) -> list A -> Prop)
+      (Permutation : {A} -> list A -> list A -> Prop)
 */
 
                                                                                                                    

@@ -460,8 +460,6 @@ Definition array_graph
     graph_to g e = Znth e to 0 /\
     graph_weight g e = Znth e wt 0).
 
-Definition uf_domain (n : Z) (x : Z) : Prop :=
-  0 <= x < n.
 
 Definition add_edge_graph (g : G) (u v : V) (e : E) : G :=
   mkG
@@ -930,3 +928,26 @@ Definition kruskal_result_graph_matches_array
       In i (Zrange 0 (Zlength (graph_vertices g) - 1)) /\
       step_aux rg e (Znth i ru 0) (Znth i rv 0) /\
       weight g e = Some (Znth i rw 0)).
+
+(* Public Union-Find ADT interface required by union_find_def.h *)
+From MonadLib.Examples Require Export union_find_err.
+
+Definition uf_domain (n : Z) (x : Z) : Prop :=
+  0 <= x < n.
+
+Definition uf_initial (n : Z) (repr_of : Z -> Z) : Prop :=
+  forall x, uf_domain n x -> repr_of x = x.
+
+Definition uf_same_class (repr_of : Z -> Z) (x y : Z) : Prop :=
+  same_class repr_of x y.
+
+Definition uf_different_class (repr_of : Z -> Z) (x y : Z) : Prop :=
+  repr_of x <> repr_of y.
+
+Definition uf_merge
+    (n : Z) (repr_of : Z -> Z) (x y : Z) (repr_of' : Z -> Z) : Prop :=
+  0 <= x < n /\
+  0 <= y < n /\
+  merge (uf_domain n) repr_of x y repr_of'.
+
+Parameter UF : Z -> Z -> (Z -> Z) -> Assertion.

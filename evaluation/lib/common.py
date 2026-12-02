@@ -3,6 +3,8 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 import json
+import os
+import uuid
 from pathlib import Path
 import re
 from typing import Any
@@ -20,7 +22,16 @@ def load_json(path: Path) -> dict[str, Any]:
 
 def save_json(path: Path, data: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    temporary = path.with_name("." + path.name + "." + uuid.uuid4().hex)
+    try:
+        with temporary.open("x", encoding="utf-8") as stream:
+            if path.is_file():
+                os.fchmod(stream.fileno(), path.stat().st_mode & 0o777)
+            json.dump(data, stream, indent=2, ensure_ascii=False)
+            stream.write("\n")
+        os.replace(temporary, path)
+    finally:
+        temporary.unlink(missing_ok=True)
 
 
 def resolve_eval_path(rel_or_abs: str, base: Path = EVAL_ROOT) -> Path:

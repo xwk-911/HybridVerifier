@@ -1,0 +1,44 @@
+{
+  "case": "Projects/vst_bst_update_lookup",
+  "source": "rocq/solution.c",
+  "entry_functions": [
+    "bst_update_lookup_client"
+  ],
+  "public_definitions": [
+    "rocq/spec_lib.v",
+    "rocq/helper_lib.v"
+  ],
+  "fixed_contracts": [
+    {
+      "function": "bst_update_lookup_client",
+      "role": "entry",
+      "text": "/*@ With xs vs qs old Require 0 <= n && n <= 10000 && 0 <= m && m <= 10000 &&\n    Zlength(xs) == n && Zlength(vs) == n && Zlength(qs) == m && Zlength(old) == m &&\n    IntArray::full(keys,n,xs) * PtrArray::full(values,n,vs) * IntArray::full(queries,m,qs) * PtrArray::full(out,m,old)\n Ensure __return == m && IntArray::full(keys,n,xs) * PtrArray::full(values,n,vs) * IntArray::full(queries,m,qs) * PtrArray::full(out,m,Expected(xs,vs,qs)) */"
+    },
+    {
+      "function": "alloc_tree",
+      "role": "external_interface",
+      "text": "/*@ Require emp Ensure __return != 0 && __return->key == 0 && __return->value == 0 && __return->left == 0 && __return->right == 0 */"
+    },
+    {
+      "function": "alloc_box",
+      "role": "external_interface",
+      "text": "/*@ Require emp Ensure __return != 0 && *__return == 0 */"
+    },
+    {
+      "function": "release_tree",
+      "role": "external_interface",
+      "text": "/*@ Require exists key value left right, p->key == key && p->value == value && p->left == left && p->right == right && emp Ensure emp */"
+    },
+    {
+      "function": "release_box",
+      "role": "external_interface",
+      "text": "/*@ Require exists root, store(b,root) Ensure emp */"
+    }
+  ],
+  "fixed": [
+    "C tokens",
+    "entry contracts",
+    "external library interfaces",
+    "public mathematical definitions"
+  ]
+}

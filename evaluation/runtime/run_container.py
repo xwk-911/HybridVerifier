@@ -26,6 +26,10 @@ def build_docker_command(
     interactive: bool = False,
     command: list[str] | None = None,
 ) -> list[str]:
+    for src in [workspace_dir, reports_dir, *(p for p, _ in readonly_mounts or [])]:
+        if src and (set(src.resolve().parts) & {"controller", "groundtruth"} or
+                    any(p.name in {"controller", "groundtruth"} for p in src.glob("*"))):
+            raise ValueError(f"Refusing mount of private data: {src}")
     cmd: list[str] = [
         "docker", "run", "--rm", "--pull=never",
         "--network", network_mode,
@@ -60,6 +64,19 @@ def build_docker_command(
 
 
 def main() -> int:
+    frozen = Path(__file__).resolve().parent / "run.json"
+    if frozen.is_file():
+        parser = argparse.ArgumentParser(description="Open an isolated, frozen public workspace")
+        parser.add_argument("--case", required=True)
+        parser.add_argument("command", nargs=argparse.REMAINDER)
+        args = parser.parse_args()
+        meta = json.loads(frozen.read_text())
+        if args.case not in meta["cases"]:
+            parser.error("Case absent from frozen run")
+        workspace = frozen.parent / "cases" / args.case / "workspace"
+        command = args.command[1:] if args.command[:1] == ["--"] else args.command
+        return subprocess.call(build_docker_command(**meta["config"]["container"], workspace_dir=workspace,
+            interactive=not command and sys.stdin.isatty(), command=command))
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, help="Evaluation JSON config file")
     parser.add_argument("--image", help="Override Docker image")

@@ -12,18 +12,18 @@ struct queue {
                                                              
 
 struct list * malloc_list_cell()
-                 
-                             
-                                     
-                                         
-     
-  ;
+/*@ Require emp
+      Ensure __return != 0 &&
+             __return -> next == 0 &&
+             __return -> data == 0 && emp
+   */
+;
 
 void free_list_cell(struct list * p)
-                                                                 
-                
-     
-  ;
+/*@ Require exists x y, p -> next == x && p -> data == y && emp
+      Ensure emp
+   */
+;
 
 struct list *reverse(struct list *p) 
                     
